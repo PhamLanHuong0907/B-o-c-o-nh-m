@@ -11,7 +11,7 @@ Hệ thống kết nối 1.007 cửa hàng với trụ sở theo mô hình hub-a
 
 Trụ sở có 324 thiết bị đầu cuối, thuộc nhóm campus cỡ vừa (200--1.000 thiết bị) theo phân loại của Teare \cite{teare}. Các cửa hàng dùng chung một thiết kế mẫu, chỉ khác nhau về địa chỉ và mã định danh. Vì vậy, nhóm thiết kế chi tiết trụ sở và một cửa hàng mẫu, sau đó nhân rộng theo quy tắc đánh địa chỉ.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_1_mo_hinh_wan}
     \caption{Mô hình kết nối tổng thể mạng WAN}
@@ -47,7 +47,7 @@ Trong mô hình ba lớp (Hình~\ref{fig:lan-tru-so}), lớp Core chuyển mạc
 
 Với quy mô này, lớp Core và Distribution có thể gộp làm một \cite{collapsed-core}. Nhóm giữ hai lớp riêng để tách kết nối máy chủ và router biên khỏi lớp thực thi chính sách, đồng thời thuận tiện khi mở rộng trụ sở. Đổi lại, thiết kế cần thêm hai switch lớp 3.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_2_lan_tru_so}
     \caption{Sơ đồ mạng LAN trụ sở}
@@ -76,7 +76,7 @@ Với quy mô này, lớp Core và Distribution có thể gộp làm một \cite
 
 Mỗi cửa hàng sử dụng một router và một switch PoE. Bảy VLAN tách các nhóm thiết bị theo chức năng và phạm vi truy cập (Hình~\ref{fig:lan-cua-hang}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_3_lan_cua_hang}
     \caption{Sơ đồ mạng LAN cửa hàng mẫu CH-HN001}
@@ -98,7 +98,7 @@ Router là gateway của cả bảy VLAN và kết nối với switch qua trunk 
 
 Oppenheimer khuyến nghị tập trung kết nối Internet tại lớp Core để đơn giản hóa việc kiểm soát an ninh \cite{oppenheimer2011topdown}. Nhóm chọn local breakout vì Dynamics 365 là dịch vụ SaaS, nếu đi vòng qua trụ sở sẽ tăng độ trễ và tải trên đường truyền trung tâm. Rủi ro an ninh được kiểm soát bằng tường lửa phân vùng tại từng cửa hàng (Mục~\ref{subsec:chinh-sach-cua-hang}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_4_phan_luong_du_lieu}
     \caption{Phân luồng dữ liệu VPN và Internet tại cửa hàng}
@@ -121,7 +121,7 @@ Cả hai đường hầm cùng phụ thuộc vào đường truyền và router 
 
 Hệ thống sử dụng dải địa chỉ IP riêng 10.0.0.0/8. Trụ sở được cấp một khối /16, mỗi miền được cấp một khối /14 và mỗi cửa hàng được cấp một khối /24 (Hình~\ref{fig:cay-dia-chi-ip}). Phương án phân cấp này hỗ trợ tổng hợp tuyến và mở rộng tối đa 1.024 cửa hàng tại mỗi miền.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_5_cay_dia_chi_ip}
     \caption{Cây phân cấp địa chỉ IP}
@@ -358,7 +358,7 @@ Các interface kết nối thiết bị đầu cuối được cấu hình ở c
 
 Khi EDGE1 ngừng hoạt động, cả hai chiều lưu lượng chuyển sang EDGE2. Nếu chỉ ISP 1 hoặc Tunnel0 của CH-HN001 gặp sự cố, EDGE1 vẫn có thể quảng bá tuyến tổng hợp của miền Bắc. Khi đó, lưu lượng từ cửa hàng đi qua EDGE2, còn lưu lượng trả về đi từ EDGE1 qua Tunnel901 tới EDGE2 rồi về cửa hàng (Hình~\ref{fig:du-phong-wan}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_6_du_phong_wan}
     \caption{Đường đi của lưu lượng giữa CH-HN001 và trụ sở trong bốn tình huống}
@@ -409,7 +409,7 @@ Khi DIST1 phục hồi, cơ chế HSRP trì hoãn việc giành lại vai trò A
 
 GRE đóng gói lưu lượng nội bộ và các gói multicast của OSPF thành gói IP unicast giữa hai đầu đường hầm. Ở chế độ đường hầm, IPsec ESP mã hóa toàn bộ gói IP chứa GRE và bổ sung tiêu đề IP ngoài để chuyển tiếp qua Internet (Hình~\ref{fig:gre-ipsec}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_7_gre_over_ipsec}
     \caption{Quá trình đóng gói GRE over IPsec ở chế độ đường hầm}
@@ -494,7 +494,7 @@ Mỗi switch Access và SRV-SW có hai đường lên hai switch độc lập. R
 
 Router cửa hàng sử dụng tường lửa phân vùng (Zone-Based Firewall) \cite{cisco-zbf}. Bảy VLAN thuộc bảy vùng riêng biệt. Cổng WAN thuộc vùng INTERNET, còn Tunnel0 và Tunnel1 cùng thuộc vùng VPN. Router chỉ cho phép các luồng liên vùng phục vụ nghiệp vụ. Với các phiên được kiểm tra trạng thái, tường lửa tự cho phép lưu lượng phản hồi.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{hinh3_8_ma_tran_chinh_sach}
     \caption{Ma trận chính sách truy cập tại cửa hàng (nguồn ở hàng, đích ở cột)}

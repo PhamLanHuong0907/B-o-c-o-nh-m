@@ -26,6 +26,7 @@
 \usepackage{indentfirst}
 \setlength{\parindent}{1.0cm}
 \setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
 
 % --- Hình ảnh, bảng biểu, toán học ---
 \usepackage{graphicx}
@@ -38,6 +39,12 @@
 \usepackage{tabularx}
 \usepackage{amsmath, amssymb}
 \usepackage{xcolor}
+\usepackage{colortbl}
+\definecolor{tableheader}{HTML}{DCE6F5}
+% Cột bảng có độ rộng cố định: L căn trái, R căn phải
+\setlength{\extrarowheight}{2pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \usepackage{caption}
 \usepackage{subcaption}
 \captionsetup{
@@ -45,6 +52,7 @@
     labelfont=bf,
     labelsep=period
 }
+\captionsetup[table]{position=bottom}
 
 % --- Định dạng tiêu đề chương, mục ---
 \usepackage{titlesec}

@@ -1,45 +1,72 @@
 \begin{titlepage}
-    % Khung viền đôi trang bìa
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw[line width=2pt]
-            ($(current page.north west) + (2.5cm,-2.0cm)$)
-            rectangle
-            ($(current page.south east) + (-1.5cm,2.0cm)$);
-        \draw[line width=0.5pt]
-            ($(current page.north west) + (2.65cm,-2.15cm)$)
-            rectangle
-            ($(current page.south east) + (-1.65cm,2.15cm)$);
-    \end{tikzpicture}
+\newgeometry{top=2cm, bottom=2cm, left=3cm, right=2cm}
+\thispagestyle{empty}
 
-    \centering
-    \vspace*{0.5cm}
-    {\large \textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[0.2cm]
-    {\large \textbf{KHOA TOÁN TIN}}\\[0.3cm]
-    \rule{6cm}{0.5pt}
+% --- Khung viền trang bìa (trái 3cm; phải, trên, dưới 2cm) ---
+\begin{tikzpicture}[remember picture, overlay, inner sep=0, outer sep=0]
+    \coordinate (A) at ([xshift=-2cm,yshift=-2cm]current page.north east); % Trên - Phải
+    \coordinate (B) at ([xshift=3cm,yshift=-2cm]current page.north west);  % Trên - Trái
+    \coordinate (C) at ([xshift=3cm,yshift=2cm]current page.south west);   % Dưới - Trái
+    \coordinate (D) at ([xshift=-2cm,yshift=2cm]current page.south east);  % Dưới - Phải
 
-    \vspace{2.0cm}
-    {\Large \textbf{BÁO CÁO DỰ ÁN THIẾT KẾ MẠNG MÁY TÍNH}}\\[1.0cm]
+    % Khung chính
+    \draw[blue!70!black, line width=2.5pt] (A)--(B)--(C)--(D)--cycle;
 
-    {\LARGE \textbf{THIẾT KẾ, KIỂM THỬ MẠNG WAN CHO CHUỖI CỬA HÀNG CÀ PHÊ HIGHLANDS}}\\[0.4cm]
+    % Họa tiết góc bên ngoài
+    \draw ([yshift=0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=0.5cm]B)
+        --([yshift=-0.5cm,xshift=0.5cm]B)--([yshift=-0.5cm,xshift=-0.5cm]B)
+        --([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)
+        --([yshift=-0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=-0.5cm]D)
+        --([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)
+        --([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--cycle;
 
-    \vspace{2.5cm}
+    % Họa tiết góc bên trong
+    \draw ([yshift=-0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=-0.3cm]B)
+        --([yshift=0.3cm,xshift=-0.3cm]B)--([yshift=0.3cm,xshift=0.3cm]B)
+        --([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)
+        --([yshift=0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=0.3cm]D)
+        --([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)
+        --([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--cycle;
+\end{tikzpicture}
 
-    \begin{flushleft}
-        \hspace{1.2cm}
-        \begin{tabular}{@{}p{4.8cm} p{8.5cm}@{}}
-            \textbf{Học phần:}           & Quản trị mạng / Thiết kế mạng máy tính \\[0.3cm]
-            \textbf{Giảng viên hướng dẫn:} & [Họ và tên Giảng viên] \\[0.3cm]
-            \textbf{Nhóm thực hiện:}      & Nhóm [Số nhóm] \\[0.3cm]
-            \textbf{Thành viên nhóm:}     & 1. [Họ và tên thành viên 1] -- [MSSV] \\
-                                         & 2. [Họ và tên thành viên 2] -- [MSSV] \\
-                                         & 3. [Họ và tên thành viên 3] -- [MSSV] \\
-                                         & 4. [Họ và tên thành viên 4] -- [MSSV] \\
-                                         & 5. [Họ và tên thành viên 5] -- [MSSV] \\[0.3cm]
-            \textbf{Thời gian thực hiện:} & 16 tuần \\
-        \end{tabular}
-    \end{flushleft}
+\begin{singlespace}
+% Font Latin Modern (chỉ áp dụng cho trang bìa)
+\fontspec{lmroman12-bold.otf}[BoldFont=lmroman12-bold.otf]
+\centering
+\vspace*{0.9cm}
 
-    \vfill
-    {\large \textbf{HÀ NỘI, NĂM 2026}}
-    \vspace*{0.8cm}
+% --- Tên trường, khoa ---
+{\fontsize{17pt}{24pt}\selectfont ĐẠI HỌC BÁCH KHOA HÀ NỘI\\ KHOA TOÁN TIN\par}
+
+\vspace{1.1cm}
+\includegraphics[height=4.6cm]{HUST_logo}\par
+
+% --- Tên báo cáo ---
+\vspace{1cm}
+{\fontsize{25pt}{30pt}\selectfont BÁO CÁO CUỐI KỲ\par}
+
+% --- Môn học và tên đề tài ---
+\vspace{1cm}
+{\fontsize{18pt}{23pt}\selectfont
+    Môn học: Thiết kế, cài đặt và quản trị mạng\\
+    Thiết kế, kiểm thử mạng WAN\\
+    cho chuỗi cửa hàng cà phê Highlands\par}
+
+% --- Giảng viên và thành viên nhóm ---
+\vspace{2.8cm}
+{\raggedright\fontsize{14pt}{17pt}\selectfont
+    \hspace*{0.75cm}%
+    \begin{tabular}{@{}l@{\hspace{0.4cm}}l@{\hspace{1.5cm}}l@{}}
+        Giảng viên hướng dẫn: & \rlap{[Họ và tên Giảng viên]} & \\[0.15cm]
+        Nhóm 2: & Trần Minh Ánh   & 20237300 \\
+                & Phạm Lan Hương  & 20237342 \\
+                & Nguyễn Duy Hiếu & 20237330 \\
+    \end{tabular}\par}
+
+\vfill
+{\fontsize{13pt}{16pt}\selectfont Hà Nội, 2026\par}
+\vspace*{0.7cm}
+\end{singlespace}
+
+\restoregeometry
 \end{titlepage}

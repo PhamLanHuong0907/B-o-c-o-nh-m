@@ -1,16 +1,364 @@
-\chapter{Cơ sở lý luận và Cách tiếp cận}
+\chapter{Phân tích yêu cầu}
+\label{ch:phan-tich-yeu-cau}
 \label{ch:co-so-ly-luan}
 
-% Nội dung Chương 2 (Đáp ứng yêu cầu báo cáo: Cơ sở lý luận, Cách tiếp cận, Lý do chọn giải pháp)
+Từ sáu bài toán đặt ra ở Chương~\ref{ch:tong-quan}, chương này xác định các yêu cầu kỹ thuật cụ thể kèm phương pháp kiểm chứng cho từng phạm vi. Mỗi yêu cầu được gán mã định danh để đối chiếu trực tiếp trong phần thiết kế và kiểm thử ở các chương sau.
 
-\section{Cơ sở lý luận về thiết kế mạng doanh nghiệp}
-\label{sec:co-so-ly-luan}
-% Trình bày kiến trúc mạng phân lớp (Core - Distribution - Access), chuẩn công nghệ mạng hiện đại...
+% =====================================================================
+\section{Yêu cầu kết nối (BT01)}
+\label{sec:yeu-cau-ket-noi}
 
-\section{Quy trình và cách tiếp cận thiết kế mạng}
-\label{sec:cach-tiep-can}
-% Trình bày phương pháp tiếp cận (ví dụ: Top-Down Network Design, PPDIOO...) và quy trình 2 giai đoạn của dự án.
+Hệ thống mạng phải duy trì thông suốt các kết nối nội bộ cửa hàng, kết nối đồng bộ về trụ sở chính và kết nối ra dịch vụ bên ngoài (Bảng~\ref{tab:yc-ket-noi}).
 
-\section{Lựa chọn công nghệ và lý do chọn giải pháp}
-\label{sec:ly-do-chon-giai-phap}
-% So sánh các phương án công nghệ, giao thức, kiến trúc và trình bày lý do chọn giải pháp đề xuất.
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-KN-01 & Bán hàng tại quầy & Mạng LAN cửa hàng phải chuyển tiếp trực tiếp phiếu pha chế từ POS tới KDS và lệnh in tới máy in hóa đơn. & Ngắt WAN và kiểm tra kết nối nội bộ từ POS tới KDS và máy in. \\ \hline
+        YC-KN-02 & Đồng bộ về trụ sở & Mỗi cửa hàng phải gửi đơn hàng, doanh thu và tồn kho tới Server 3 qua đường hầm VPN. & Từ ba cửa hàng mẫu, kiểm tra tuyến truyền và kết nối tới Server 3 qua VPN. \\ \hline
+        YC-KN-03 & Dịch vụ bên ngoài & Lưu lượng ERP và hóa đơn điện tử đi thẳng ra Internet tại cửa hàng; thiết bị EDC có thể dùng SIM riêng. & Kiểm tra tuyến tới dịch vụ đám mây; xác nhận lưu lượng đi trực tiếp qua WAN cửa hàng. \\ \hline
+        YC-KN-04 & Camera giám sát & Camera ghi hình về đầu ghi NVR tại cửa hàng; máy tính IT tại trụ sở chỉ xem từ xa qua VPN khi được cấp quyền. & Kiểm tra riêng đường ghi hình trong LAN và quyền truy cập xem từ xa từ trụ sở. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu kết nối và cách kiểm tra (BT01)}
+    \label{tab:yc-ket-noi}
+\end{table}
+
+Khi mất Internet, các thiết bị trong mạng LAN cửa hàng (POS, KDS, máy in hóa đơn, camera và NVR) vẫn phải liên lạc được với nhau để không gián đoạn bán hàng tại quầy.
+
+% =====================================================================
+\section{Yêu cầu băng thông và hiệu năng (BT03)}
+\label{sec:yeu-cau-bang-thong}
+
+Đường truyền và cơ chế phân bổ băng thông phải bảo vệ các giao dịch bán hàng trong giờ cao điểm, đồng thời giới hạn các lưu lượng không thiết yếu như Wi-Fi khách và xem camera từ xa (Bảng~\ref{tab:yc-bang-thong}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-BT-01 & WAN cửa hàng & Tối thiểu 30~Mbps, khuyến nghị 50~Mbps. Tải dự trù là 14,5~Mbps và tăng lên 19,5~Mbps khi xem 1 camera từ xa. & Đo riêng hai chiều vào giờ cao điểm; với đường truyền 30~Mbps, tải 19,5~Mbps chiếm 65\% dung lượng. \\ \hline
+        YC-BT-02 & Giao dịch và Wi-Fi & Ưu tiên lưu lượng POS và thanh toán; giới hạn tổng băng thông Wi-Fi khách ở mức 10~Mbps mỗi cửa hàng. & Cho máy khách tải dữ liệu trong lúc quầy thanh toán; đo thời gian phản hồi và mức giới hạn. \\ \hline
+        YC-BT-03 & ERP đám mây & Bảo đảm trên 1~Mbps cho Dynamics 365 (dự trù 1,5~Mbps), mục tiêu độ trễ khứ hồi (RTT) dưới 150~ms \cite{ms-d365-sysreq}. & Đo RTT từ cửa hàng tới điểm truy cập ERP trong giờ cao điểm. \\ \hline
+        YC-BT-04 & WAN trụ sở & Trang bị hai đường truyền 1~Gbps độc lập; khi mất một đường, tải ước tính 880--1.030~Mbps và được kiểm soát bằng giới hạn Internet văn phòng. & Thử hai mức tải trên một đường truyền; kiểm tra giao dịch khi kích hoạt giới hạn Internet văn phòng. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu băng thông và hiệu năng (BT03)}
+    \label{tab:yc-bang-thong}
+\end{table}
+
+\subsection{Cơ sở tính toán băng thông WAN tại cửa hàng}
+\label{subsec:co-so-wan-cua-hang}
+
+\textbf{Phân tách lưu lượng LAN và WAN.} Trước khi tính dung lượng đường truyền, các luồng dữ liệu tại cửa hàng được tách riêng theo phạm vi truyền dẫn:
+\begin{itemize}
+    \item \textbf{Lưu lượng nội bộ cửa hàng (LAN )}
+    \begin{itemize}
+        \item \textit{POS $\rightarrow$ KDS:} Truyền phiếu pha chế trong mạng nội bộ; theo tài liệu của Epson \cite{epson-kds}, hệ thống KDS yêu cầu LAN duy trì tối thiểu 512~kbps trong cùng phân đoạn multicast.
+        \item \textit{POS $\rightarrow$ máy in hóa đơn:} Truyền lệnh in cục bộ tại quầy.
+        \item \textit{Camera IP $\rightarrow$ NVR:} Ba camera ghi hình liên tục về đầu ghi đặt tại cửa hàng, giữ toàn bộ 12~Mbps ($3 \times 4$~Mbps) trong mạng LAN.
+    \end{itemize}
+    \item \textbf{Lưu lượng đi qua WAN (tính vào dung lượng đường truyền cửa hàng):}
+    \begin{itemize}
+        \item \textit{Qua đường hầm VPN về trụ sở:} Đồng bộ dữ liệu nghiệp vụ, lưu lượng quản trị, chi phí đóng gói GRE/IPsec và luồng xem camera từ xa (chỉ phát sinh khi trụ sở truy cập).
+        \item \textit{Đi thẳng ra Internet (local breakout):} ERP Dynamics 365, thanh toán thẻ, hóa đơn điện tử và Wi-Fi khách.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Các thành phần lưu lượng WAN cửa hàng:}
+\begin{itemize}
+    \item \textbf{Đồng bộ nghiệp vụ về trụ sở (2~Mbps):} Luồng này truyền các dữ liệu gồm đơn hàng, doanh thu, tồn kho, voucher, đơn trực tuyến, báo cáo và lưu lượng quản trị \cite{dcorp-highlands,ms-d365-inventory}. Về nguyên tắc, băng thông nghiệp vụ trung bình được xác định theo công thức:
+    \[
+        B_{\text{nghiệp vụ}} = \frac{8 \sum_{i=1}^{n} N_i S_i}{T \times 10^6} \quad (\text{Mbps})
+    \]
+    trong đó $N_i$ là số giao dịch loại $i$, $S_i$ là kích thước trung bình mỗi giao dịch (byte) và $T$ là khoảng thời gian khảo sát (giây).
+
+    Từ biểu thức trên, do chưa có số liệu đo trực tiếp trên hệ thống vận hành thực tế, kịch bản thiết kế chọn mức tải trung bình giờ cao điểm là $0{,}5$~Mbps/cửa hàng (tương đương $3{,}75$~MB/phút). Với một cửa hàng đơn lẻ, khi đơn tại quầy, đơn trực tuyến và đồng bộ tồn kho phát sinh đồng thời, thiết kế áp dụng hệ số đỉnh bằng 4 để dự phòng:
+    \[
+        B_{\text{đỉnh}} = 0{,}5 \times 4 = 2~\text{Mbps} \quad (\text{tương đương } 15~\text{MB/phút}).
+    \]
+    Các thông số đầu vào này đang được giả định dựa theo công thức.
+    \item \textbf{ERP Dynamics 365 (yêu cầu $>1$~Mbps, dự trù 1,5~Mbps, RTT $<150$~ms):}
+    \begin{itemize}
+        \item \textit{Băng thông:} Tài liệu Microsoft Dynamics 365 Finance \& Operations nêu mức tham khảo tối thiểu trên $50$~KB/s \cite{ms-d365-sysreq}:
+        \[
+            50~\text{KB/s} = 50 \times 8 = 400~\text{kbps} = 0{,}4~\text{Mbps}.
+        \]
+        Thiết kế đặt yêu cầu trên $1$~Mbps và dự trù $1{,}5$~Mbps (gấp $1{,}5 / 0{,}4 = 3{,}75$ lần mốc tham khảo) cho các tác vụ tra cứu tồn kho và báo cáo.
+        \item \textit{Độ trễ:} Tài liệu Finance \& Operations quy định ngưỡng 250--300~ms trở xuống \cite{ms-d365-sysreq}. Thiết kế chọn mục tiêu chặt hơn là RTT dưới 150~ms (tham khảo mốc độ trễ của Dynamics 365 for Outlook \cite{ms-d365-outlook}) để giảm thời gian chờ phản hồi.
+    \end{itemize}
+    \item \textbf{Thanh toán và hóa đơn điện tử (0,5~Mbps):} Dữ liệu giao dịch thẻ có dung lượng nhỏ (Square ghi nhận dưới 10~kb/giao dịch thường và tối đa 50~kb khi có chữ ký \cite{square-data-plans}) nhưng cần phản hồi nhanh. Thiết kế dự trù chung $0{,}5$~Mbps ($62{,}5$~KB/s) cho cả giao dịch thanh toán và phát hành hóa đơn điện tử \cite{dcorp-saint-honore}.
+    \item \textbf{Wi-Fi khách (giới hạn 10~Mbps):} Theo báo cáo thường niên năm 2025 của Jollibee Foods Corporation \cite{jollibee-ar2025}, Highlands Coffee phục vụ hơn 100 triệu lượt khách/năm trên 985 cửa hàng cuối năm 2025 \cite{cafef-highlands2025}. Với giờ mở cửa tham khảo 16 giờ/ngày (07:00--23:00 \cite{highlands-capital-place}):
+    \[
+        N_{\text{ngày}} = \frac{100.000.000}{985 \times 365} \approx 278~\text{lượt/ngày}, \qquad
+        N_{\text{giờ}} = \frac{278}{16} \approx 18~\text{lượt/giờ}.
+    \]
+    Theo hướng dẫn của Cisco \cite{cisco-high-density-wifi}, duyệt web cơ bản cần khoảng $0{,}5$~Mbps/thiết bị. Với kịch bản 18 thiết bị đồng thời (thời gian lưu trú giả định 60 phút):
+    \[
+        B_{\text{Wi-Fi}} = 18 \times 0{,}5 = 9~\text{Mbps} \;\longrightarrow\; \text{phân bổ } \mathbf{10~\text{Mbps}} \quad \left(N_{\max} = \frac{10}{0{,}5} = 20~\text{thiết bị}\right).
+    \]
+    Việc đặt trần 10~Mbps là cần thiết vì nếu chỉ 5 khách cùng xem video 1080p ở mức 5~Mbps/thiết bị \cite{cisco-high-density-wifi}:
+    \[
+        B_{\text{video}} = 5 \times 5 = 25~\text{Mbps}, \qquad
+        \frac{25}{30} \times 100\% = 83{,}33\%~\text{đường truyền 30~Mbps.}
+    \]
+    \item \textbf{Camera xem từ xa (4~Mbps trước VPN) và chi phí đóng gói GRE over IPsec (+25\%):}
+    \begin{itemize}
+        \item \textit{Cấu hình camera:} Tham chiếu tài liệu kiểm soát tốc độ bit và Zipstream của Axis \cite{axis-rate-control,axis-zipstream}, cấu hình mục tiêu là 1080p H.264 ở mức 4~Mbps cho tối đa 1 luồng xem từ xa đồng thời tại mỗi cửa hàng.
+        \item \textit{Chi phí đóng gói VPN:} Theo Cisco WAN Design Guide \cite{cisco-wan-design}, GRE over IPsec chế độ Tunnel bổ sung khoảng 76~byte tiêu đề. Với kích thước gói trung bình giả định 352~byte:
+        \[
+            \text{Overhead} = \frac{76}{352} \times 100\% \approx 21{,}59\% \;\longrightarrow\; \text{làm tròn dự phòng } \mathbf{25\%}.
+        \]
+        \item \textit{Băng thông sau đóng gói:}
+        \[
+            B_{\text{nghiệp vụ, VPN}} = 2 \times 1{,}25 = 2{,}5~\text{Mbps}, \qquad
+            B_{\text{camera, VPN}} = 4 \times 1{,}25 = 5~\text{Mbps}.
+        \]
+    \end{itemize}
+\end{itemize}
+
+Tổng hợp tải dự trù tại một cửa hàng được trình bày trong Bảng~\ref{tab:tinh-tai-cua-hang}. Bảng cộng dồn các thành phần theo hướng thận trọng (thực tế Wi-Fi khách thiên về chiều tải xuống, còn camera xem từ xa thiên về chiều tải lên); khi vận hành cần đo tách riêng hai chiều để hiệu chỉnh.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{5.8cm}|L{2.8cm}|R{2.5cm}|R{2.7cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Thành phần lưu lượng} & \textbf{Đường truyền} & \textbf{Không xem camera (Mbps)} & \textbf{Xem 1 camera (Mbps)} \\ \hline
+        Đồng bộ nghiệp vụ (POS, kho, báo cáo) & VPN & 2,0 & 2,0 \\ \hline
+        Chi phí đóng gói GRE/IPsec nghiệp vụ (25\%) & VPN & 0,5 & 0,5 \\ \hline
+        ERP Dynamics 365 & Internet & 1,5 & 1,5 \\ \hline
+        Thanh toán và hóa đơn điện tử & Internet & 0,5 & 0,5 \\ \hline
+        Wi-Fi khách (giới hạn) & Internet & 10,0 & 10,0 \\ \hline
+        Camera xem từ xa (1 luồng) & VPN & 0,0 & 4,0 \\ \hline
+        Chi phí đóng gói GRE/IPsec camera (25\%) & VPN & 0,0 & 1,0 \\ \hline
+        \multicolumn{2}{|l|}{\textbf{Tổng tải dự trù theo kịch bản}} & \textbf{14,5} & \textbf{19,5} \\ \hline
+    \end{tabular}
+    \caption{Tổng hợp tải dự trù WAN tại một cửa hàng tiêu chuẩn}
+    \label{tab:tinh-tai-cua-hang}
+\end{table}
+
+\textbf{Lựa chọn gói đường truyền theo ngưỡng sử dụng 80\%.} Tham chiếu tài liệu lập kế hoạch năng lực của Cisco IT \cite{cisco-capacity-planning}, thiết kế chọn ngưỡng sử dụng tối đa $U_{\max} = 80\%$ để dành 20\% dự phòng cho biến động tải. Với tải đỉnh cơ sở $B_{\text{peak}} = 19{,}5$~Mbps:
+\[
+    B_{\min} = \frac{B_{\text{peak}}}{U_{\max}} = \frac{19{,}5}{0{,}8} = 24{,}375~\text{Mbps}.
+\]
+Tỷ lệ sử dụng băng thông của các gói đường truyền được đối chiếu tại Bảng~\ref{tab:so-sanh-goi-wan}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.5cm}|R{2.4cm}|R{2.4cm}|R{2.4cm}|R{2.4cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Gói đường truyền} & \textbf{0 camera (14,5~Mbps)} & \textbf{1 camera (19,5~Mbps)} & \textbf{2 camera (24,5~Mbps)} & \textbf{3 camera (29,5~Mbps)} \\ \hline
+        20~Mbps & 72,5\% & 97,5\% & 122,5\% & 147,5\% \\ \hline
+        \textbf{30~Mbps (tối thiểu)} & 48,3\% & \textbf{65,0\%} & 81,7\% & 98,3\% \\ \hline
+        \textbf{50~Mbps (khuyến nghị)} & 29,0\% & \textbf{39,0\%} & 49,0\% & 59,0\% \\ \hline
+    \end{tabular}
+    \caption{So sánh tỷ lệ sử dụng băng thông các gói đường truyền WAN cửa hàng}
+    \label{tab:so-sanh-goi-wan}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Gói 20~Mbps:} Vượt ngưỡng 80\% ngay khi xem 1 camera (97,5\%).
+    \item \textbf{Gói 30~Mbps (tối thiểu):} Đáp ứng kịch bản cơ sở (65,0\%) với điều kiện giới hạn tối đa 1 luồng camera từ xa.
+    \item \textbf{Gói 50~Mbps (khuyến nghị):} Đáp ứng tốt nhu cầu mở rộng. Ngay cả khi nâng Wi-Fi khách lên 15~Mbps và xem đồng thời cả 3 camera:
+    \[
+        B_{\text{mở rộng}} = 14{,}5 + 5 + 3 \times 5 = 34{,}5~\text{Mbps}, \qquad
+        U_{50} = \frac{34{,}5}{50} \times 100\% = 69{,}0\%.
+    \]
+\end{itemize}
+
+\subsection{Thứ tự ưu tiên lưu lượng trên đường truyền WAN}
+\label{subsec:thu-tu-uu-tien}
+
+Các nhóm lưu lượng được xếp thứ tự ưu tiên theo độ nhạy độ trễ và mức độ ảnh hưởng đến bán hàng (Bảng~\ref{tab:uu-tien-luu-luong}), làm đầu vào cho chính sách QoS ở Chương~\ref{ch:thiet-ke-logic}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|R{1.1cm}|L{3.5cm}|L{4.5cm}|L{5.1cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mức} & \textbf{Nhóm lưu lượng} & \textbf{Đặc tính lưu lượng} & \textbf{Ảnh hưởng khi bị chậm} \\ \hline
+        1 & POS và thanh toán & Dữ liệu nhỏ, cần phản hồi nhanh & Khách chờ thanh toán, ùn ứ tại quầy \\ \hline
+        2 & Đơn trực tuyến, kho, ERP & Phát sinh theo giao dịch và đồng bộ & Chậm cập nhật đơn hàng và tồn kho \\ \hline
+        3 & Quản trị hệ thống & Giám sát (SNMP, syslog) và cấu hình từ xa & Chậm phát hiện và khoanh vùng sự cố \\ \hline
+        4 & Camera xem từ xa & Tải liên tục, băng thông lớn & Giảm chất lượng hình ảnh giám sát \\ \hline
+        5 & Wi-Fi khách & Tải biến động, dễ chiếm đường truyền & Giảm tốc độ truy cập Internet của khách \\ \hline
+    \end{tabular}
+    \caption{Thứ tự ưu tiên các nhóm lưu lượng trên đường truyền WAN}
+    \label{tab:uu-tien-luu-luong}
+\end{table}
+
+\subsection{Cơ sở tính toán băng thông WAN tại trụ sở chính}
+\label{subsec:co-so-wan-tru-so}
+
+Dựa theo cơ chế local breakout, các lưu lượng Wi-Fi khách, ERP Dynamics 365, thanh toán và hóa đơn điện tử đi thẳng ra Internet tại cửa hàng. Đường WAN trụ sở chỉ tiếp nhận lưu lượng VPN toàn chuỗi và Internet của khối văn phòng:
+\begin{itemize}
+    \item \textbf{Lưu lượng VPN toàn chuỗi:} Gồm 1.007 cửa hàng với mức tải nghiệp vụ trung bình giả định 0,5~Mbps/cửa hàng và kịch bản xem đồng thời 20 luồng camera từ xa:
+    \[
+        B_{\text{nghiệp vụ}} = 1.007 \times 0{,}5 = 503{,}5~\text{Mbps}, \qquad
+        B_{\text{camera}} = 20 \times 4 = 80~\text{Mbps}.
+    \]
+    Cộng thêm 25\% chi phí đóng gói GRE/IPsec, tổng lưu lượng VPN là:
+    \[
+        B_{\text{VPN}} = (503{,}5 + 80) \times 1{,}25 = 729{,}375 \approx 730~\text{Mbps}.
+    \]
+    \item \textbf{Internet văn phòng (300 người dùng):} Giả định trung bình 1~Mbps/người dùng đang hoạt động (tham chiếu Cisco \cite{cisco-high-density-wifi}), lưu lượng ở hai kịch bản 50\% và 100\% người dùng đồng thời là:
+    \[
+        B_{\text{office}} = 300 \times 1 \times 0{,}5 = 150~\text{Mbps}, \qquad
+        B_{\text{office-peak}} = 300 \times 1 \times 1 = 300~\text{Mbps}.
+    \]
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{6.8cm}|R{3.5cm}|R{3.7cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Thành phần lưu lượng trụ sở} & \textbf{Kịch bản cơ sở (Mbps)} & \textbf{Kịch bản tải cao (Mbps)} \\ \hline
+        Đồng bộ nghiệp vụ 1.007 cửa hàng & 503,500 & 503,500 \\ \hline
+        20 luồng camera xem từ xa & 80,000 & 80,000 \\ \hline
+        Chi phí đóng gói GRE/IPsec (25\%) & 145,875 & 145,875 \\ \hline
+        Internet văn phòng (50\% / 100\% đồng thời) & 150,000 & 300,000 \\ \hline
+        \textbf{Tổng tính toán chính xác} & \textbf{879,375} & \textbf{1.029,375} \\ \hline
+        \textbf{Mức làm tròn dự trù} & \textbf{880} & \textbf{1.030} \\ \hline
+    \end{tabular}
+    \caption{Tổng hợp nhu cầu băng thông WAN tại trụ sở chính}
+    \label{tab:tinh-tai-tru-so}
+\end{table}
+
+\textbf{Lựa chọn hai đường truyền 1~Gbps.} Phương án hai đường 1~Gbps đáp ứng nhu cầu theo hai chế độ vận hành:
+\begin{itemize}
+    \item \textbf{Trạng thái bình thường:} ISP~1 phục vụ lưu lượng VPN toàn chuỗi (730~Mbps, chiếm 73\%) và ISP~2 phục vụ Internet văn phòng (150--300~Mbps, chiếm 15--30\%); cả hai đường đều dưới ngưỡng 80\%.
+    \item \textbf{Trạng thái mất một đường truyền (chế độ suy giảm):} Toàn bộ tải dồn về đường còn lại lên tới 880~Mbps (88\%) hoặc 1.030~Mbps (103\%, quá tải). Để giữ mức sử dụng không vượt ngưỡng 80\% (800~Mbps) và ưu tiên 730~Mbps cho VPN toàn chuỗi, hệ thống giới hạn băng thông Internet văn phòng xuống còn:
+    \[
+        B_{\text{office-max}} = 800 - 730 = 70~\text{Mbps}
+        \qquad \left(\frac{70}{300} \approx 0{,}233~\text{Mbps/người}\right).
+    \]
+    \item \textbf{Phương án không suy giảm tải văn phòng:} Nếu cần duy trì đủ 1.030~Mbps khi mất một ISP theo ngưỡng 80\%, mỗi đường truyền phải đạt tối thiểu:
+    \[
+        B_{\min} = \frac{1.030}{0{,}8} = 1.287{,}5~\text{Mbps}
+    \]
+    tương ứng phương án nâng cấp lên hai đường truyền 2~Gbps khi ngân sách cho phép.
+\end{itemize}
+
+\textbf{Phân tích độ nhạy tải nghiệp vụ toàn chuỗi.} Gọi $b$ (Mbps/cửa hàng) là tải nghiệp vụ trung bình mỗi cửa hàng. Điều kiện để tổng tải VPN $B_{\text{VPN}} = (1.007\,b + 80) \times 1{,}25$ không vượt ngưỡng 80\% của đường 1~Gbps (800~Mbps) là:
+\[
+    (1.007\,b + 80) \times 1{,}25 \le 800 \implies b \le \frac{640 - 80}{1.007} \approx 0{,}556~\text{Mbps/cửa hàng}.
+\]
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|R{4.6cm}|R{4.4cm}|R{4.8cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Tải nghiệp vụ trung bình $b$ (Mbps/cửa hàng)} & \textbf{Tổng tải VPN trụ sở (Mbps)} & \textbf{Tỷ lệ sử dụng đường 1~Gbps} \\ \hline
+        0,25 & 414,69 & 41,47\% \\ \hline
+        \textbf{0,50 (mức thiết kế)} & \textbf{729,38} & \textbf{72,94\%} \\ \hline
+        0,75 & 1.044,06 & 104,41\% (quá tải) \\ \hline
+        1,00 & 1.358,75 & 135,88\% (quá tải) \\ \hline
+    \end{tabular}
+    \caption{Phân tích độ nhạy tổng tải VPN trụ sở theo tải trung bình mỗi cửa hàng}
+    \label{tab:do-nhay-vpn}
+\end{table}
+
+
+
+% =====================================================================
+\section{Yêu cầu bảo mật (BT04)}
+\label{sec:yeu-cau-bao-mat}
+
+Thiết kế phân tách các vùng mạng theo chức năng, cô lập mạng khách, mã hóa dữ liệu truyền qua Internet và giới hạn quyền quản trị thiết bị (Bảng~\ref{tab:yc-bao-mat}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-BM-01 & Wi-Fi khách & Khách chỉ được truy cập Internet; chặn kết nối tới POS, KDS, camera và mạng quản trị. & Từ máy khách, truy cập trang web bên ngoài và thử kết nối tới từng dịch vụ nội bộ bị cấm. \\ \hline
+        YC-BM-02 & Thiết bị nghiệp vụ & Tách bảy vùng VLAN; chỉ cho phép các luồng cần thiết giữa bán hàng, pha chế, thanh toán và các vùng còn lại. & Kiểm tra POS gửi phiếu được tới KDS nhưng máy thanh toán không truy cập được camera. \\ \hline
+        YC-BM-03 & Kết nối liên điểm & Mã hóa dữ liệu về trụ sở bằng IPsec AES-256; chặn truy cập trực tiếp giữa các cửa hàng. & Kiểm tra bộ đếm gói mã hóa khi gửi dữ liệu về trụ sở; thử kết nối chéo giữa hai cửa hàng. \\ \hline
+        YC-BM-04 & Quản trị thiết bị & Chỉ cho phép IT quản trị qua SSH từ mạng quản trị; tắt Telnet, HTTP và các cổng vật lý bỏ trống. & Thử SSH từ máy IT và máy khách; xác nhận chỉ máy IT đăng nhập thành công. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu bảo mật và kiểm soát truy cập (BT04)}
+    \label{tab:yc-bao-mat}
+\end{table}
+
+Mỗi quy tắc phân quyền cần kiểm tra bằng hai phép thử: xác nhận kết nối hợp lệ thành công và xác nhận kết nối trái phép bị chặn.
+
+% =====================================================================
+\section{Yêu cầu tính sẵn sàng (BT05)}
+\label{sec:yeu-cau-san-sang}
+
+Hệ thống cần duy trì độ sẵn sàng cao tại trụ sở và cửa hàng, đồng thời bảo đảm thời gian khôi phục giao dịch khi xảy ra sự cố đường truyền hoặc thiết bị biên (Bảng~\ref{tab:yc-san-sang}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-SS-01 & Trụ sở chính & Mục tiêu sẵn sàng 99,9\%/năm với hai ISP và hai router biên độc lập để duy trì kết nối khi một bên gặp lỗi. & Lần lượt ngắt một đường truyền và một router biên; kiểm tra cửa hàng vẫn tới được Server 3. \\ \hline
+        YC-SS-02 & Cửa hàng chi nhánh & Mục tiêu sẵn sàng 99,5\%/năm; hai đường hầm VPN cùng dùng một đường cáp quang tại cửa hàng. & Thử riêng lỗi một đường hầm và lỗi cáp quang (khi đứt cáp, cả hai đường hầm cùng mất). \\ \hline
+        YC-SS-03 & Thời gian phục hồi & Khi còn đường dự phòng, khôi phục giao dịch trong tối đa 60 giây kể từ lúc xảy ra lỗi. & Đo từ lúc gây lỗi đến khi giao dịch đầu tiên thành công trở lại qua đường dự phòng. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu tính sẵn sàng và thời gian phục hồi (BT05)}
+    \label{tab:yc-san-sang}
+\end{table}
+
+% =====================================================================
+\section{Yêu cầu mở rộng hệ thống (BT02)}
+\label{sec:yeu-cau-mo-rong}
+
+Quy hoạch địa chỉ IP, cấu hình cửa hàng mẫu và năng lực router biên phải đáp ứng việc mở rộng quy mô mà không làm gián đoạn các cửa hàng đang hoạt động (Bảng~\ref{tab:yc-mo-rong}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-MR-01 & Quy mô chuỗi & Đáp ứng 1.007 cửa hàng hiện tại và dành không gian địa chỉ cho tối đa 1.024 cửa hàng mỗi miền (Bắc, Trung, Nam). & Kiểm tra dải IP đầu và cuối của từng miền; các mạng qua WAN không trùng địa chỉ. \\ \hline
+        YC-MR-02 & Mở mới cửa hàng & Cấp dải IP riêng theo miền và áp dụng mẫu cấu hình chung; giữ nguyên địa chỉ tại các cửa hàng cũ. & Thêm một cửa hàng thử nghiệm; kiểm tra điểm mới và các điểm cũ cùng kết nối về trụ sở. \\ \hline
+        YC-MR-03 & Mở rộng quầy & Cửa hàng mẫu có 2 KDS, mở rộng được lên 9 KDS; từ 5 KDS trở lên dùng switch 24 cổng. & Đếm số cổng cần dùng ở mốc 2, 5 và 9 KDS; kiểm tra các màn hình cùng nhận được phiếu. \\ \hline
+        YC-MR-04 & Router biên trụ sở & Mỗi router biên hỗ trợ tối thiểu 1.007 đường hầm VPN và chịu được tải toàn chuỗi khi router còn lại gặp lỗi. & Đối chiếu giới hạn đường hầm, thông lượng mã hóa và kết quả thử tải trên một router. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu về khả năng mở rộng hệ thống (BT02)}
+    \label{tab:yc-mo-rong}
+\end{table}
+
+% =====================================================================
+\section{Yêu cầu quản trị và chi phí (BT06)}
+\label{sec:yeu-cau-quan-tri-chi-phi}
+
+Hệ thống cần giám sát trạng thái tập trung từ trụ sở, cảnh báo kịp thời khi mất kết nối và kiểm soát rõ chi phí đầu tư, chi phí vận hành (Bảng~\ref{tab:yc-quan-tri-chi-phi}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{1.7cm}|L{2.1cm}|L{5.6cm}|L{4.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Mã YC} & \textbf{Phạm vi} & \textbf{Yêu cầu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
+        YC-QT-01 & Giám sát tập trung & Server 4 theo dõi trạng thái VPN, tải hai chiều, độ trễ, mất gói, CPU và bộ nhớ thiết bị tại từng điểm. & Đối chiếu chỉ số tại cửa hàng với dữ liệu hiển thị ở trụ sở; xác định đúng thiết bị và mã cửa hàng. \\ \hline
+        YC-QT-02 & Cảnh báo sự cố & Nhật ký tập trung ghi nhận điểm mất kết nối, thời điểm phát sinh và thời điểm phục hồi cho đội IT. & Ngắt rồi khôi phục VPN tại một cửa hàng; đối chiếu thời điểm thao tác với nhật ký cảnh báo. \\ \hline
+        YC-QT-03 & Chi phí đầu tư & Tách rõ phần cứng, lắp đặt và triển khai cho trụ sở, cửa hàng thường và cửa hàng có dự phòng di động. & Đối chiếu số lượng với sơ đồ và báo giá; tính riêng chi phí bổ sung cho điểm dùng LTE/5G. \\ \hline
+        YC-QT-04 & Chi phí vận hành & Lập dự toán 3 năm cho cước Internet, dữ liệu di động, bản quyền, hỗ trợ và bảo trì. & Kiểm tra đơn giá, chu kỳ thanh toán và số điểm áp dụng; loại trừ khoản đã gồm trong gói thiết bị. \\ \hline
+    \end{tabular}
+    \caption{Yêu cầu quản trị tập trung và kiểm soát chi phí (BT06)}
+    \label{tab:yc-quan-tri-chi-phi}
+\end{table}
+
+Các yêu cầu trên là cơ sở trực tiếp để xây dựng thiết kế logic ở Chương~\ref{ch:thiet-ke-logic} và thiết kế chi tiết, dự toán thiết bị ở Chương~\ref{ch:thiet-ke-chi-tiet}.

@@ -1,20 +1,245 @@
-\chapter{Phát biểu bài toán và Xác định yêu cầu}
+\chapter{Tổng quan và phát biểu bài toán}
 \label{ch:tong-quan}
 
-% Nội dung Chương 1 (Giai đoạn 1 - Bước 1 & Bước 2)
+% =====================================================================
+\section{Phương pháp thiết kế mạng}
+\label{sec:phuong-phap-thiet-ke}
 
-\section{Phát biểu bài toán thiết kế mạng máy tính}
+Đề tài áp dụng phương pháp thiết kế mạng từ trên xuống (Top-Down) theo hướng dẫn của Oppenheimer \cite{oppenheimer2011topdown}. Quá trình thiết kế bắt đầu từ phân tích nghiệp vụ, đối tượng sử dụng và luồng dữ liệu ứng dụng, sau đó mới triển khai thiết kế logic, thiết kế vật lý, mô phỏng và kiểm thử.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{hinh1_1_phuong_phap_top_down}
+    \caption{Quy trình thiết kế mạng theo phương pháp Top-Down}
+    \label{fig:phuong-phap-top-down}
+\end{figure}
+
+Quy trình thực hiện gồm sáu bước như thể hiện ở Hình~\ref{fig:phuong-phap-top-down}:
+\begin{enumerate}
+    \item \textbf{Xác định mục tiêu và phân tích yêu cầu:} Phân tích nghiệp vụ (quy trình, đối tượng sử dụng, ứng dụng), phân tích hệ thống (quy mô, thiết bị đầu cuối, luồng dữ liệu) và xác định yêu cầu kỹ thuật (hiệu năng, băng thông, bảo mật, dự phòng, mở rộng và chi phí).
+    \item \textbf{Thiết kế logic:} Xây dựng kiến trúc mạng WAN và LAN, phân vùng VLAN, quy hoạch địa chỉ IP, định tuyến, bảo mật, QoS, dự phòng và quản trị mạng.
+    \item \textbf{Thiết kế vật lý và dự toán:} Lựa chọn thiết bị và đường truyền, lập sơ đồ kết nối vật lý, ma trận đấu nối, danh mục thiết bị (BOM) và dự toán chi phí.
+    \item \textbf{Triển khai và cấu hình:} Xây dựng mô hình mô phỏng, cấu hình các thiết bị mạng và dịch vụ mạng theo thiết kế.
+    \item \textbf{Kiểm thử và đánh giá:} Xây dựng kịch bản kiểm thử, thu thập kết quả và đối chiếu với yêu cầu ban đầu. Nếu chưa đạt, phân tích nguyên nhân và điều chỉnh thiết kế hoặc cấu hình ở bước tương ứng.
+    \item \textbf{Tối ưu và hoàn thiện phương án:} Hoàn thiện hồ sơ thiết kế mạng, mô hình mô phỏng, báo cáo kiểm thử và đề xuất triển khai.
+\end{enumerate}
+
+% =====================================================================
+\section{Phân tích nghiệp vụ}
+\label{sec:phan-tich-nghiep-vu}
+
+\subsection{Bối cảnh và quy mô doanh nghiệp}
+\label{subsec:boi-canh-quy-mo}
+
+Highlands Coffee là chuỗi doanh nghiệp kinh doanh đồ uống có hệ thống cửa hàng phân bố trên toàn quốc. Từ mức dưới 100 cửa hàng trong giai đoạn 2006--2016, số lượng điểm bán tăng nhanh và vượt mốc 1.000 cửa hàng vào giai đoạn 2025--2026 (Hình~\ref{fig:phat-trien-cua-hang}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{hinh1_2_phat_trien_cua_hang}
+    \caption{Sự phát triển số lượng cửa hàng Highlands Coffee giai đoạn 2006--2026}
+    \label{fig:phat-trien-cua-hang}
+\end{figure}
+
+Tính đến giữa năm 2025, chuỗi có \textbf{1.007 cơ sở}, gồm \textbf{850 cơ sở} đã triển khai hệ thống bán hàng POS và \textbf{157 cơ sở} chuẩn bị mở rộng. Hoạt động của chuỗi đặt ra ba nhu cầu kết nối mạng chính:
+\begin{itemize}
+    \item \textbf{Mạng nội bộ cửa hàng (LAN):} Phục vụ bán hàng tại quầy, chuyển đơn tới khu vực pha chế, in hóa đơn và giám sát an ninh tại chỗ.
+    \item \textbf{Mạng kết nối về trụ sở (WAN):} Đồng bộ đơn hàng, doanh thu, tồn kho, đơn trực tuyến, voucher và hỗ trợ quản trị tập trung từ trụ sở chính.
+    \item \textbf{Mạng không dây cho khách hàng:} Cung cấp truy cập Internet qua Wi-Fi tại cửa hàng, tách biệt với mạng nghiệp vụ nội bộ.
+\end{itemize}
+
+\subsection{Đối tượng sử dụng và quy trình nghiệp vụ}
+\label{subsec:doi-tuong-quy-trinh}
+
+Hệ thống phục vụ bốn nhóm đối tượng gồm khách hàng, nhân viên cửa hàng, hệ thống hỗ trợ và bộ phận quản lý tại trụ sở, gắn với hai quy trình nghiệp vụ chính (Hình~\ref{fig:quy-trinh-nghiep-vu}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{hinh1_3_quy_trinh_nghiep_vu}
+    \caption{Đối tượng sử dụng và hai quy trình nghiệp vụ chính của chuỗi cửa hàng}
+    \label{fig:quy-trinh-nghiep-vu}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Bán hàng tại quầy:} Khách hàng gọi món, thu ngân nhập đơn trên máy POS, đơn hàng được chuyển sang màn hình pha chế KDS để nhân viên thực hiện đồ uống, sau đó khách thanh toán và nhận hóa đơn. Các thiết bị POS, KDS và máy in hóa đơn trao đổi trực tiếp trong mạng LAN cửa hàng nên cần độ trễ thấp và duy trì hoạt động khi mất Internet.
+    \item \textbf{Quản lý tập trung:} Nhân viên cửa hàng ghi nhận giao dịch và cập nhật trạng thái đơn hàng từ POS, KDS, sổ kho và hóa đơn. Dữ liệu được đồng bộ về hệ thống quản trị tập trung và ERP để bộ phận quản lý tại trụ sở theo dõi doanh thu, tồn kho và hoạt động của toàn chuỗi.
+\end{enumerate}
+
+% =====================================================================
+\section{Phân tích hệ thống}
+\label{sec:phan-tich-he-thong}
+
+\subsection{Thống kê thiết bị tại cửa hàng và trụ sở chính}
+\label{subsec:thong-ke-thiet-bi}
+
+Số liệu giả định về thiết bị đầu cuối tại một cửa hàng tiêu chuẩn và tại trụ sở chính được tổng hợp trong Bảng~\ref{tab:thiet-bi-cua-hang} và Bảng~\ref{tab:thiet-bi-tru-so}, làm căn cứ quy hoạch địa chỉ IP, tính băng thông và chọn thiết bị.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.2cm}|L{9.2cm}|R{2.2cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Nhóm thiết bị} & \textbf{Thành phần} & \textbf{Số lượng} \\ \hline
+        Bán hàng & POS, máy in hóa đơn, bảng thực đơn LED và bảng hiển thị thứ tự đơn hàng & 4 \\ \hline
+        Pha chế & Màn hình pha chế (KDS) & 2 \\ \hline
+        Thanh toán & Thiết bị thanh toán thẻ (EDC) & 1 \\ \hline
+        Quản lý & Máy tính xách tay quản lý & 1 \\ \hline
+        Giám sát & Camera IP & 3 \\ \hline
+        Giám sát & Đầu ghi hình (NVR) & 1 \\ \hline
+        \multicolumn{2}{|l|}{\textbf{Tổng cộng}} & \textbf{12} \\ \hline
+    \end{tabular}
+    \caption{Thống kê thiết bị đầu cuối tại một cửa hàng tiêu chuẩn}
+    \label{tab:thiet-bi-cua-hang}
+\end{table}
+
+Mỗi cửa hàng tiêu chuẩn có 12 thiết bị đầu cuối cố định, gồm 8 thiết bị nghiệp vụ và 4 thiết bị giám sát, chưa tính thiết bị cá nhân của khách hàng dùng Wi-Fi.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.6cm}|L{8.8cm}|R{2.2cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Nhóm / thiết bị} & \textbf{Thành phần hoặc chức năng} & \textbf{Số lượng} \\ \hline
+        Văn phòng & Thiết bị văn phòng & 300 \\ \hline
+        Server 1 & Quản lý tài khoản, DNS, DHCP, NTP & 1 \\ \hline
+        Server 2 & Lưu trữ và chia sẻ tệp & 1 \\ \hline
+        Server 3 & Tích hợp POS, tồn kho, voucher và báo cáo & 1 \\ \hline
+        Server 4 & Giám sát và quản trị mạng & 1 \\ \hline
+        Server 5 & Sao lưu và dịch vụ nội bộ khác & 1 \\ \hline
+        Giám sát & Camera IP & 10 \\ \hline
+        \multicolumn{2}{|l|}{\textbf{Tổng cộng}} & \textbf{315} \\ \hline
+    \end{tabular}
+    \caption{Thống kê thiết bị đầu cuối tại trụ sở chính}
+    \label{tab:thiet-bi-tru-so}
+\end{table}
+
+Trụ sở chính có 315 thiết bị đầu cuối theo cấu hình cơ sở, chưa tính các thiết bị hạ tầng mạng và điểm phát Wi-Fi phục vụ thiết bị di động của nhân viên và khách.
+
+\subsection{Sơ đồ luồng trao đổi dữ liệu toàn chuỗi cửa hàng}
+\label{subsec:luong-du-lieu}
+
+Luồng trao đổi dữ liệu trong toàn hệ thống được chia thành ba nhóm theo phạm vi truyền dẫn (Hình~\ref{fig:luong-du-lieu}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{hinh1_4_luong_du_lieu}
+    \caption{Sơ đồ luồng trao đổi dữ liệu toàn chuỗi cửa hàng}
+    \label{fig:luong-du-lieu}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Giữa cửa hàng và trụ sở chính (hai chiều qua VPN):}
+    \begin{itemize}
+        \item Máy POS và máy tính quản lý tại từng cửa hàng gửi đơn hàng, doanh thu và tồn kho về Server 3 tại trụ sở, đồng thời nhận đơn trực tuyến, voucher và báo cáo.
+        \item Đầu ghi NVR tại cửa hàng truyền hình ảnh tới máy tính bộ phận IT tại trụ sở khi có yêu cầu xem từ xa được cấp quyền.
+    \end{itemize}
+    \item \textbf{Trong nội bộ cửa hàng (cục bộ qua LAN):}
+    \begin{itemize}
+        \item Máy POS gửi phiếu món tới màn hình KDS và gửi lệnh in tới máy in hóa đơn.
+        \item Các camera IP ghi hình liên tục về đầu ghi NVR đặt tại cửa hàng. Các luồng này không đi qua đường truyền về trụ sở.
+    \end{itemize}
+    \item \textbf{Từ cửa hàng ra dịch vụ bên ngoài (hai chiều qua Internet):}
+    \begin{itemize}
+        \item Thiết bị thanh toán thẻ (EDC) kết nối đơn vị thanh toán.
+        \item Máy POS kết nối dịch vụ hóa đơn điện tử.
+        \item Máy tính quản lý trao đổi dữ liệu với hệ thống ERP trên đám mây (Dynamics 365).
+        \item Thiết bị của khách hàng truy cập Internet qua Wi-Fi khách.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Đặc điểm lưu lượng mạng}
+\label{subsec:dac-diem-luu-luong}
+
+Bảng~\ref{tab:dac-diem-luu-luong} tổng hợp đặc điểm băng thông, chu kỳ tăng tải và đường đi của bảy nhóm lưu lượng chính trong hệ thống.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{2.4cm}|L{4.3cm}|L{4.7cm}|L{2.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Nhóm lưu lượng} & \textbf{Đánh giá lưu lượng mạng} & \textbf{Tần suất và thời điểm tăng tải} & \textbf{Qua WAN cố định?} \\ \hline
+        POS và KDS & Lưu lượng thấp (KDS yêu cầu tối thiểu 512~kbps trong LAN \cite{epson-kds}), nhạy với độ trễ. & Tập trung vào ba khung giờ cao điểm: 07:00--08:30, 11:30--13:00 và 17:00--19:00 \cite{hanoidep-highlands}. & Không, xử lý trong LAN. \\ \hline
+        Thanh toán & Lưu lượng thấp; tham chiếu từ Square là dưới 10~kb/giao dịch thường \cite{square-data-plans}. & Tăng trong ba khung giờ cao điểm; tăng thêm khi phát sinh giao dịch thử lại. & Có, trừ khi dùng SIM riêng. \\ \hline
+        Hóa đơn điện tử & Phát sinh theo đợt giao dịch. & Khi xuất ngay tại quầy, tần suất tăng theo số giao dịch thanh toán \cite{dcorp-saint-honore}. & Có, nếu dùng dịch vụ đám mây. \\ \hline
+        Đồng bộ bán hàng & Tăng khi đơn tại quầy và đơn trực tuyến phát sinh cùng lúc. & Cập nhật báo cáo thời gian thực \cite{dcorp-highlands}, mật độ cao vào giờ cao điểm. & Có, qua VPN về trụ sở. \\ \hline
+        ERP và tồn kho & Biến động, tăng cao khi xử lý lô lớn hoặc truy xuất báo cáo nhiều dữ liệu \cite{ms-d365-sysreq}. & Truy vấn gián đoạn; chu kỳ lô tồn kho tham khảo của Dynamics 365 Commerce là 1 giờ \cite{ms-d365-inventory}. & Có, qua Internet tới ERP. \\ \hline
+        Camera IP & Lưu lượng lớn khi truyền video, tùy tốc độ bit và số luồng \cite{axis-rate-control}. & Ghi liên tục trong LAN; lưu lượng WAN chỉ phát sinh trong phiên xem từ xa. & Chỉ khi xem từ xa. \\ \hline
+        Wi-Fi khách & Duyệt web nhẹ khoảng 0,5~Mbps; video 1080p từ 2--5~Mbps mỗi thiết bị \cite{cisco-high-density-wifi}. & Kéo dài sau đợt gọi món nếu khách ở lại xem video hoặc tải tệp. & Có, khi truy cập Internet. \\ \hline
+    \end{tabular}
+    \caption{Đặc điểm bảy nhóm lưu lượng mạng chính của hệ thống}
+    \label{tab:dac-diem-luu-luong}
+\end{table}
+
+\textbf{Phạm vi tham chiếu của số liệu:} Khung giờ cao điểm \cite{hanoidep-highlands} được ghi nhận tại một chi nhánh cụ thể, chưa đại diện cho toàn chuỗi. Dữ liệu thanh toán \cite{square-data-plans} và hóa đơn điện tử \cite{dcorp-saint-honore} lấy từ các hệ thống có nghiệp vụ tương tự. Chu kỳ đồng bộ tồn kho 1 giờ \cite{ms-d365-inventory} là mốc tham khảo của Dynamics 365 Commerce, chưa xác nhận cấu hình thực tế tại Highlands Coffee. Các tài liệu của Epson \cite{epson-kds}, Microsoft Learn \cite{ms-d365-sysreq}, Axis \cite{axis-rate-control} và Cisco \cite{cisco-high-density-wifi} là tài liệu kỹ thuật của nhà cung cấp, dùng làm căn cứ xác định yêu cầu ở Chương~\ref{ch:phan-tich-yeu-cau}.
+
+% =====================================================================
+\section{Các vấn đề mạng thường gặp và phát biểu bài toán}
 \label{sec:phat-bieu-bai-toan}
-% Mô tả bối cảnh doanh nghiệp cỡ vừa, quy mô nhân sự, phòng ban, hiện trạng và bài toán đặt ra.
 
-\section{Phân tích yêu cầu nghiệp vụ và người dùng}
-\label{sec:yeu-cau-nghiep-vu}
-% Phân tích mục tiêu kinh doanh, ràng buộc nghiệp vụ, nhu cầu kết nối của từng nhóm người dùng.
+\subsection{Các tình huống sự cố tại cửa hàng và toàn chuỗi}
+\label{subsec:van-de-thuong-gap}
 
-\section{Phân tích yêu cầu kỹ thuật và các tiêu chí thiết kế}
-\label{sec:yeu-cau-ky-thuat}
-% Xác định các tiêu chí thiết kế: khả năng mở rộng, tính sẵn sàng, hiệu năng, bảo mật, khả năng quản trị, chi phí...
+Hệ thống nhận diện 12 tình huống sự cố mạng điển hình, chia thành 6 tình huống tại cửa hàng (TH1--TH6, Bảng~\ref{tab:van-de-cua-hang}) và 6 tình huống ảnh hưởng toàn chuỗi (TH7--TH12, Bảng~\ref{tab:van-de-toan-chuoi}).
 
-\section{Phạm vi và mục tiêu của dự án}
-\label{sec:pham-vi-muc-tieu}
-% Xác định rõ phạm vi thực hiện và các kết quả đầu ra dự kiến của dự án.
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.1cm}|L{5.6cm}|L{5.9cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Tình huống sự cố} & \textbf{Dấu hiệu nhận biết} & \textbf{Tác động đến vận hành} \\ \hline
+        TH1. Gián đoạn mạng nội bộ & POS đã gửi đơn nhưng màn hình KDS không nhận được. & Nhân viên pha chế nhận đơn chậm hoặc bỏ sót đồ uống. \\ \hline
+        TH2. Nghẽn đường Internet & Wi-Fi khách và phiên xem camera từ xa chiếm phần lớn băng thông. & Giao dịch thanh toán thẻ và hóa đơn điện tử bị trễ phản hồi. \\ \hline
+        TH3. Mất đường cáp quang & Cửa hàng mất đồng thời Internet và kết nối VPN về trụ sở trên cùng đường truyền. & Đơn trực tuyến và đồng bộ bị gián đoạn; POS và KDS chỉ còn chạy trong LAN. \\ \hline
+        TH4. Xung đột địa chỉ IP & Khi thêm thiết bị mới, máy in hoặc KDS kết nối chập chờn. & Thu ngân phải kiểm tra thủ công phiếu pha chế và hóa đơn chưa in. \\ \hline
+        TH5. Quá tải Wi-Fi & Nhiều khách kết nối làm Wi-Fi chậm dù thiết bị có dây vẫn ổn định. & Khách khó truy cập Internet; máy tính quản lý bị ảnh hưởng nếu dùng chung điểm phát. \\ \hline
+        TH6. Phân quyền truy cập sai & Thiết bị thuộc Wi-Fi khách truy cập được dịch vụ nội bộ. & Dữ liệu bán hàng hoặc thiết bị quản trị có nguy cơ bị truy cập trái phép. \\ \hline
+    \end{tabular}
+    \caption{Các tình huống sự cố mạng thường gặp tại cửa hàng (TH1--TH6)}
+    \label{tab:van-de-cua-hang}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.1cm}|L{5.6cm}|L{5.9cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Tình huống sự cố} & \textbf{Dấu hiệu nhận biết} & \textbf{Tác động đến vận hành} \\ \hline
+        TH7. Mất kết nối về trụ sở & Cửa hàng vẫn vào được Internet nhưng không tới được máy chủ trung tâm. & Dữ liệu đơn hàng, doanh thu và tồn kho của cửa hàng không đồng bộ về trụ sở. \\ \hline
+        TH8. Trùng dải IP giữa các cửa hàng & Khi mở chi nhánh mới, trụ sở không phân biệt được hai mạng đích trùng nhau. & Gói tin nghiệp vụ hoặc lệnh quản trị bị định tuyến sai đích. \\ \hline
+        TH9. Quá tải tại trụ sở & Nhiều cửa hàng đồng bộ đồng thời trong khi trụ sở đang xem camera từ xa. & Nhiều chi nhánh chờ đồng bộ; báo cáo toàn chuỗi cập nhật chậm. \\ \hline
+        TH10. Lỗi đường truyền hoặc router biên & Nhiều cửa hàng mất kết nối cùng lúc khi một đường chính hoặc router biên gặp lỗi. & Dịch vụ trung tâm bị gián đoạn nếu đường dự phòng không hoạt động hoặc thiếu dung lượng. \\ \hline
+        TH11. Truy cập chéo giữa các chi nhánh & Thiết bị tại một cửa hàng truy cập được mạng của cửa hàng khác. & Sự cố bảo mật tại một điểm có nguy cơ lan sang các điểm khác. \\ \hline
+        TH12. Thiếu giám sát tập trung & Bộ phận IT chỉ biết sự cố khi nhân viên cửa hàng báo lỗi. & Khó khoanh vùng lỗi thuộc cửa hàng hay trụ sở; tăng thời gian và chi phí xử lý. \\ \hline
+    \end{tabular}
+    \caption{Các tình huống sự cố mạng ảnh hưởng toàn chuỗi (TH7--TH12)}
+    \label{tab:van-de-toan-chuoi}
+\end{table}
+
+\subsection{Phát biểu các bài toán thiết kế mạng đặt ra}
+\label{subsec:phat-bieu-6-bai-toan}
+
+Từ 12 tình huống sự cố trên, đề tài tổng hợp sáu bài toán thiết kế mạng cần giải quyết (BT01--BT06, Bảng~\ref{tab:muc-tieu-bai-toan}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|L{3.5cm}|L{4.5cm}|L{6.6cm}|}
+        \hline
+        \rowcolor{tableheader}
+        \textbf{Bài toán} & \textbf{Tình huống liên quan} & \textbf{Mục tiêu kỹ thuật cần giải quyết} \\ \hline
+        BT01. Kết nối mạng toàn chuỗi cửa hàng & TH1, TH7 (gián đoạn truyền đơn nội bộ hoặc đồng bộ về trụ sở). & Chuyển tiếp chính xác phiếu pha chế trong LAN và duy trì kênh đồng bộ giữa toàn bộ cửa hàng với máy chủ trung tâm. \\ \hline
+        BT02. Quy hoạch địa chỉ và mở rộng mạng & TH4, TH8 (xung đột IP thiết bị hoặc trùng mạng chi nhánh). & Phân hoạch địa chỉ theo cấp bậc để thêm thiết bị và mở cửa hàng mới mà không ảnh hưởng các điểm đang hoạt động. \\ \hline
+        BT03. Duy trì chất lượng giao dịch giờ cao điểm & TH2, TH5, TH9 (nghẽn băng thông tại cửa hàng và trụ sở). & Phân bổ băng thông và ưu tiên lưu lượng để giao dịch bán hàng phản hồi ổn định khi Wi-Fi khách và camera tăng tải. \\ \hline
+        BT04. Bảo mật dữ liệu và kiểm soát truy cập & TH6, TH11 (truy cập trái phép từ mạng khách hoặc truy cập chéo chi nhánh). & Phân tách vùng mạng, mã hóa kết nối liên điểm, chỉ cho phép các luồng hợp lệ và kiểm chứng các luồng bị chặn. \\ \hline
+        BT05. Duy trì dịch vụ và phục hồi sự cố & TH3, TH10 (đứt cáp cửa hàng hoặc lỗi router biên, ISP trụ sở). & Xác định dịch vụ duy trì khi mất kết nối WAN và thiết lập cơ chế dự phòng khôi phục giao dịch trong ngưỡng thời gian cho phép. \\ \hline
+        BT06. Quản trị tập trung và kiểm soát chi phí & TH12 (phát hiện sự cố muộn, khó khoanh vùng nguyên nhân). & Giám sát và cảnh báo tập trung để định vị nhanh điểm sự cố, đồng thời kiểm soát chi phí đầu tư và vận hành khi mở rộng chuỗi. \\ \hline
+    \end{tabular}
+    \caption{Tổng hợp sáu bài toán thiết kế mạng và mục tiêu kỹ thuật cần giải quyết}
+    \label{tab:muc-tieu-bai-toan}
+\end{table}
+
+Sáu bài toán này là căn cứ trực tiếp để xác định các yêu cầu kỹ thuật cụ thể tại Chương~\ref{ch:phan-tich-yeu-cau}.

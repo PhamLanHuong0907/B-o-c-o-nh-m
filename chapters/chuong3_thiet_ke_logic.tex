@@ -1,50 +1,9 @@
-\chapter{Cơ sở lý luận và thiết kế logic}
+\chapter{Thiết kế logic}
 \label{ch:thiet-ke-logic}
-
-\section{Cơ sở lý thuyết}
-
-\subsection{Công nghệ kết nối và định tuyến}
-
-\begin{itemize}
-    \item \textbf{VLAN (Virtual Local Area Network):} Phân chia một mạng vật lý thành các mạng logic độc lập, giúp giới hạn miền quảng bá và kiểm soát lưu lượng giữa các nhóm thiết bị.
-    \item \textbf{IEEE 802.1Q:} Hỗ trợ truyền lưu lượng của nhiều VLAN trên cùng một liên kết trunk thông qua cơ chế gắn thẻ VLAN.
-    \item \textbf{VLSM (Variable Length Subnet Mask):} Phân chia không gian địa chỉ IP thành các mạng con có độ dài mặt nạ khác nhau, phù hợp với nhu cầu sử dụng của từng mạng.
-    \item \textbf{OSPF (Open Shortest Path First):} Giao thức định tuyến động theo trạng thái liên kết, sử dụng thông tin về cấu trúc mạng để lựa chọn đường đi có tổng chi phí thấp nhất, hỗ trợ phân vùng và tổng hợp tuyến \cite{r6}.
-    \item \textbf{GRE (Generic Routing Encapsulation):} Cơ chế đóng gói gói tin bên trong một đường hầm logic, hỗ trợ truyền lưu lượng multicast cần thiết cho giao thức OSPF.
-    \item \textbf{IPsec (Internet Protocol Security):} Tập hợp các giao thức bảo vệ dữ liệu ở lớp mạng, hỗ trợ mã hóa, xác thực và bảo đảm tính toàn vẹn của dữ liệu truyền tải.
-    \item \textbf{NAT (Network Address Translation):} Chuyển đổi địa chỉ mạng, cho phép các thiết bị sử dụng địa chỉ IP nội bộ truy cập Internet.
-\end{itemize}
-
-\subsection{Công nghệ dự phòng và bảo mật}
-
-\begin{itemize}
-    \item \textbf{HSRP (Hot Standby Router Protocol):} Cho phép nhiều thiết bị lớp 3 sử dụng chung một địa chỉ gateway ảo, hỗ trợ chuyển đổi thiết bị đảm nhiệm gateway khi xảy ra sự cố.
-    \item \textbf{Rapid PVST+:} Cơ chế cây bao trùm theo từng VLAN, ngăn vòng lặp lớp 2 và hỗ trợ chuyển đổi liên kết dự phòng.
-    \item \textbf{EtherChannel và LACP:} Gộp nhiều liên kết vật lý thành một liên kết logic, tăng năng lực truyền tải và khả năng duy trì kết nối khi một liên kết thành phần gặp sự cố.
-    \item \textbf{ACL (Access Control List):} Tập hợp các quy tắc cho phép hoặc từ chối lưu lượng dựa trên địa chỉ nguồn, đích, giao thức và cổng dịch vụ.
-    \item \textbf{Zone-Based Firewall:} Phân chia các interface thành những vùng bảo mật và áp dụng chính sách kiểm soát lưu lượng giữa các vùng, có khả năng theo dõi trạng thái kết nối \cite{r10}.
-    \item \textbf{QoS (Quality of Service):} Phân loại, đánh dấu, ưu tiên và giới hạn lưu lượng nhằm bảo vệ các ứng dụng quan trọng khi xảy ra cạnh tranh băng thông.
-\end{itemize}
-
-\subsection{Công nghệ quản trị mạng}
-
-\begin{itemize}
-    \item \textbf{DHCP:} Tự động cấp phát địa chỉ IP và các thông số mạng cho thiết bị.
-    \item \textbf{DNS:} Phân giải tên miền thành địa chỉ IP.
-    \item \textbf{SSH:} Cung cấp kết nối quản trị thiết bị từ xa qua kênh mã hóa.
-    \item \textbf{SNMP:} Thu thập thông tin trạng thái, lưu lượng, CPU và bộ nhớ thiết bị.
-    \item \textbf{Syslog:} Thu thập và lưu trữ nhật ký hoạt động của thiết bị mạng.
-    \item \textbf{NTP:} Đồng bộ thời gian giữa các thành phần trong hệ thống.
-    \item \textbf{IP SLA:} Chủ động gửi các gói kiểm tra để theo dõi khả năng kết nối, độ trễ và chất lượng đường truyền.
-\end{itemize}
 
 \section{Tiêu chí thiết kế và cách tiếp cận}
 
-\subsection{Cách tiếp cận thiết kế}
-
-Thiết kế logic áp dụng Top-Down Network Design: chuyển các yêu cầu thành kiến trúc, phân vùng địa chỉ, định tuyến, dự phòng, bảo mật, QoS và quản trị. Bảng dưới đây liên kết trực tiếp sáu bài toán với các giải pháp được lựa chọn.
-
-\subsection{Cơ sở lựa chọn giải pháp}
+Nhóm áp dụng phương pháp thiết kế mạng Top-Down (Top-Down Network Design) để xây dựng kiến trúc mạng logic dựa trên các yêu cầu đã xác định, bao gồm phân hoạch địa chỉ IP, định tuyến, dự phòng, bảo mật, QoS và quản trị mạng. Bảng dưới đây trình bày các giải pháp tương ứng với sáu bài toán đặt ra.
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -147,8 +106,6 @@ Router kết nối với switch thông qua một liên kết trunk IEEE 802.1Q, 
     \label{fig:3-3}
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_3_lan_cua_hang_v2.png}
 \end{figure}
-
-Trong Cisco Packet Tracer, router cửa hàng sử dụng các subinterface để mô phỏng định tuyến liên VLAN. Đối với thiết bị thực tế có các cổng switch tích hợp, gateway VLAN được triển khai thông qua các interface VLAN (SVI).
 
 \section{Thiết kế VLAN và quy hoạch địa chỉ IP}
 
@@ -357,10 +314,6 @@ Tunnel903 & 10.250.95.252/30 & 10.250.95.253 & 10.250.95.254 \\ \hline
 
 Do subnet cuối của phần địa chỉ dự phòng được sử dụng cho đường hầm GRE nội bộ, quy tắc cấp phát địa chỉ LTE hiện tại áp dụng cho cửa hàng có số thứ tự từ 1 đến 1.023 trong mỗi miền.
 
-\subsection{Địa chỉ WAN trong môi trường mô phỏng}
-
-Các dải TEST-NET theo RFC 5737 được dùng để minh họa địa chỉ public trong Cisco Packet Tracer, không sử dụng làm địa chỉ Internet thực tế \cite{r7}.
-
 \subsection{Cấp phát địa chỉ DHCP và phân giải DNS}
 
 Tại trụ sở, Server 1 có địa chỉ 10.0.4.36 đảm nhiệm dịch vụ DHCP và DNS. Các switch Distribution chuyển tiếp yêu cầu DHCP từ những VLAN cần cấp phát địa chỉ về Server 1 bằng cơ chế DHCP Relay.
@@ -450,7 +403,7 @@ Mỗi cửa hàng sử dụng:
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_7_gre_over_ipsec_v2.png}
 \end{figure}
 
-\noindent{\small\itshape Ghi chú: Hình minh họa ESP tunnel mode sử dụng HMAC; các tham số bảo mật trong mô phỏng và triển khai thực tế được phân biệt tại Bảng~\ref{tab:3-28}.\par}
+\noindent{\small\itshape Ghi chú: Hình minh họa ESP tunnel mode sử dụng HMAC; các tham số bảo mật được trình bày tại Bảng~\ref{tab:3-28}.\par}
 
 Phương án GRE over IPsec điểm--điểm sử dụng địa chỉ WAN tĩnh tại hai đầu đường hầm. Nếu nhà cung cấp dịch vụ chỉ cấp địa chỉ IP động hoặc khi triển khai quy mô lớn, có thể xem xét sử dụng DMVPN với mGRE và NHRP hoặc các phương án VPN định tuyến phù hợp.
 
@@ -469,6 +422,8 @@ Quản trị switch và AP & Qua VPN tới hệ thống quản trị tập trung
 Microsoft Dynamics 365 & Trực tiếp ra Internet tại cửa hàng \\ \hline
 Thiết bị thanh toán EDC & Trực tiếp ra Internet hoặc sử dụng SIM riêng \\ \hline
 Wi-Fi khách hàng & Trực tiếp ra Internet tại cửa hàng \\ \hline
+Xem hình ảnh NVR từ xa & Qua VPN, từ máy IT được cấp quyền tại trụ sở \\ \hline
+Hóa đơn điện tử & Trực tiếp ra Internet, chỉ mở khi xác nhận POS tự gửi hóa đơn \\ \hline
 \end{tabular}
 \end{table}
 
@@ -478,8 +433,6 @@ Wi-Fi khách hàng & Trực tiếp ra Internet tại cửa hàng \\ \hline
     \label{fig:3-6}
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_4_phan_luong_du_lieu_v2.png}
 \end{figure}
-
-\noindent{\small\itshape Ghi chú: Hình minh họa các luồng chính; lưu lượng giám sát NVR từ xa đi qua VPN theo Bảng~\ref{tab:1-7}.\par}
 
 Router chỉ thực hiện NAT đối với lưu lượng đi ra Internet. Lưu lượng truyền qua VPN giữ nguyên địa chỉ IP nội bộ để bảo đảm định tuyến và kiểm soát truy cập.
 
@@ -564,7 +517,7 @@ Cách đặt cost trên cả đường hầm và tuyến tổng hợp giúp ki�
 
 Đối với kết nối Internet của trụ sở, EDGE1 và EDGE2 quảng bá tuyến mặc định với metric lần lượt là 20 và 10. Nhờ đó, lưu lượng VPN được ưu tiên qua EDGE1, trong khi lưu lượng Internet văn phòng được ưu tiên qua EDGE2.
 
-Các interface người dùng được cấu hình passive-interface để không gửi thông điệp OSPF ra mạng thiết bị đầu cuối. Dải địa chỉ Wi-Fi khách và các subnet WAN public không được quảng bá vào OSPF.
+Các interface người dùng được cấu hình passive-interface để không gửi thông điệp OSPF ra mạng thiết bị đầu cuối. Dải địa chỉ Wi-Fi khách tại cửa hàng và các subnet WAN public không được quảng bá vào OSPF.
 
 \subsection{Thiết kế đường hầm giữa hai ABR}
 
@@ -611,9 +564,7 @@ Trong kịch bản 1.007 cửa hàng, mỗi router biên cần duy trì:
 
 Các cửa hàng trọng yếu sử dụng LTE sẽ phát sinh thêm đường hầm trên mỗi router biên.
 
-Theo tài liệu Cisco, C8235-E-G2 hỗ trợ tối đa 2.500 đường hầm IPsec từ IOS XE 26.2.1, trong khi các phiên bản trước chỉ hỗ trợ tối đa 700 đường hầm \cite{r9}.
-
-Tuy nhiên, giới hạn số đường hầm IPsec không trực tiếp chứng minh khả năng xử lý số lượng tương ứng các quan hệ liền kề OSPF.
+Số đường hầm IPsec mà thiết bị hỗ trợ không trực tiếp chứng minh khả năng xử lý số lượng tương ứng các quan hệ liền kề OSPF.
 
 Ngoài ra, với trung bình khoảng 336 cửa hàng trên mỗi vùng, thiết kế vượt mức khuyến nghị tham khảo 50 router mỗi vùng trong tài liệu thiết kế OSPF truyền thống \cite{r13}. Mỗi router cửa hàng cũng có thể phải duy trì khoảng 2.700 tuyến nội vùng.
 
@@ -656,7 +607,7 @@ Khi thiết bị chính gặp sự cố, thiết bị dự phòng tiếp quản 
 
 Khi thiết bị chính phục hồi, cơ chế preempt được cấu hình với thời gian chờ 60 giây để hệ thống định tuyến ổn định trước khi thiết bị nhận lại vai trò Active.
 
-Đối với DIST1, cơ chế theo dõi uplink được cấu hình để giảm priority đi 20 khi cả hai liên kết lên Core cùng gặp sự cố. Priority khi đó giảm còn 90, cho phép DIST2 tiếp quản gateway. Nếu DIST1 vẫn hoạt động nhưng mất cả hai uplink lên Core, HSRP chuyển sang DIST2 còn STP root vẫn có thể ở DIST1. Khi đó lưu lượng đi qua Po2 tới gateway trên DIST2. Nếu thiết bị mô phỏng không hỗ trợ track list hoặc preempt delay, phải ghi rõ giới hạn cấu hình và kiểm thử.
+Đối với DIST1, cơ chế theo dõi uplink được cấu hình để giảm priority đi 20 khi cả hai liên kết lên Core cùng gặp sự cố. Priority khi đó giảm còn 90, cho phép DIST2 tiếp quản gateway. Nếu DIST1 vẫn hoạt động nhưng mất cả hai uplink lên Core, HSRP chuyển sang DIST2 còn STP root vẫn có thể ở DIST1. Khi đó lưu lượng đi qua Po2 tới gateway trên DIST2.
 
 \subsection{Dự phòng liên kết bằng Rapid PVST+ và EtherChannel}
 
@@ -854,25 +805,23 @@ Các lưu lượng khác được xử lý theo chính sách định tuyến và
 
 \subsection{Bảo mật đường hầm VPN}
 
-Thông số VPN trong môi trường mô phỏng và phương án triển khai thực tế được phân biệt như sau:
+Thông số VPN của phương án triển khai thực tế được trình bày như sau:
 
 \begin{table}[H]
 \centering\singlespacing\small
 \caption{Tham số bảo mật VPN}\label{tab:3-28}
-\begin{tabular}{|L{3.18cm}|L{4.60cm}|L{6.73cm}|}
+\begin{tabular}{|L{4.20cm}|L{10.75cm}|}
 \hline
-\textbf{Tham số} & \textbf{Cisco Packet Tracer} & \textbf{Phương án triển khai thực tế} \\ \hline
-Phiên bản IKE & IKEv1 & IKEv2 \\ \hline
-Mã hóa và toàn vẹn IKE & AES-256, SHA-1 & AES-256, SHA-256 trở lên \\ \hline
-Xác thực & Pre-shared key riêng cho từng cửa hàng & Chứng chỉ số PKI \\ \hline
-Diffie-Hellman & Group 5 & Group 19 hoặc 20, tối thiểu Group 14 theo phương án đề xuất \\ \hline
-Thời gian sống IKE Phase 1 & 86.400 giây & 86.400 giây \\ \hline
-Transform set IPsec & ESP-AES-256, HMAC-SHA-1 & AES-256-GCM hoặc AES-256 kết hợp HMAC-SHA-256 \\ \hline
-Phương thức kết nối & GRE over IPsec, crypto map & Cân nhắc DMVPN hoặc VTI với IPsec profile \\ \hline
+\textbf{Tham số} & \textbf{Phương án triển khai thực tế} \\ \hline
+Phiên bản IKE & IKEv2 \\ \hline
+Mã hóa và toàn vẹn IKE & AES-256, SHA-256 trở lên \\ \hline
+Xác thực & Chứng chỉ số PKI \\ \hline
+Diffie-Hellman & Group 19 hoặc 20, tối thiểu Group 14 theo phương án đề xuất \\ \hline
+Thời gian sống IKE Phase 1 & 86.400 giây \\ \hline
+Transform set IPsec & AES-256-GCM hoặc AES-256 kết hợp HMAC-SHA-256 \\ \hline
+Phương thức kết nối & Cân nhắc DMVPN hoặc VTI với IPsec profile \\ \hline
 \end{tabular}
 \end{table}
-
-Các tham số IKEv1, SHA-1 và Diffie-Hellman Group 5 chỉ được sử dụng để phù hợp với môi trường mô phỏng hiện có, không phải phương án bảo mật khuyến nghị cho triển khai thực tế mới.
 
 \subsection{Bảo mật mạng không dây}
 
@@ -967,7 +916,7 @@ Theo phương án thiết kế cập nhật, Wi-Fi tại trụ sở được qu�
 
 Các router và switch chỉ cho phép quản trị từ xa bằng SSH, kết hợp ACL trên các đường truy cập VTY để giới hạn nguồn kết nối.
 
-Yêu cầu triển khai thực tế là giới hạn SSH từ PC-IT (10.0.4.100/32) và các máy IT được cấp quyền bổ sung. ACL VTY hiện tại trong Packet Tracer giới hạn theo toàn dải VLAN 99 của trụ sở (10.0.4.64/26), còn chứa thiết bị mạng và AP; phải thu hẹp phạm vi và kiểm thử lại trước khi kết luận đáp ứng YC16.
+Yêu cầu triển khai thực tế là giới hạn SSH từ PC-IT (10.0.4.100/32) và các máy IT được cấp quyền bổ sung.
 
 Các dịch vụ Telnet, HTTP và HTTPS phục vụ quản trị trực tiếp trên router, switch được vô hiệu hóa nếu không sử dụng. Các cổng switch không được sử dụng được đặt ở trạng thái shutdown.
 
@@ -975,7 +924,7 @@ Các dịch vụ Telnet, HTTP và HTTPS phục vụ quản trị trực tiếp t
 
 Server 4 thực hiện thu thập thông tin trạng thái, băng thông interface, CPU và bộ nhớ thông qua SNMP.
 
-Môi trường mô phỏng sử dụng SNMPv2c ở chế độ chỉ đọc, giới hạn nguồn truy vấn từ Server 4. Phương án triển khai thực tế sử dụng SNMPv3 có xác thực và mã hóa.
+Việc giám sát sử dụng SNMPv3 có xác thực và mã hóa.
 
 IP SLA được sử dụng để theo dõi khả năng kết nối, đo độ trễ và hỗ trợ xác định tình trạng đường truyền. Thông tin sự cố và thay đổi trạng thái được gửi về hệ thống Syslog tập trung.
 

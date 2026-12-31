@@ -4,14 +4,15 @@
 \section{Giới thiệu doanh nghiệp và hiện trạng}
 
 \subsection{Tổng quan về doanh nghiệp}
+\label{sec:ch1-tong-quan-dn}
 
 Highlands Coffee là thương hiệu kinh doanh cà phê, trà và các sản phẩm đồ ăn, được thành lập vào năm 1999 tại Việt Nam. Trải qua quá trình hình thành và phát triển, Highlands Coffee đã xây dựng hệ thống cửa hàng trên nhiều tỉnh, thành phố, phục vụ khách hàng thông qua các hình thức dùng tại chỗ, mua mang đi và giao hàng trực tuyến \cite{r1}.
 
-Cùng với quá trình mở rộng quy mô, Highlands Coffee từng bước ứng dụng công nghệ thông tin vào hoạt động kinh doanh và quản lý. Theo nghiên cứu tình huống do Dcorp Technology Corporation công bố, năm 2025, doanh nghiệp triển khai hệ thống vận hành mới tại 850 cửa hàng trong vòng 7 tuần, tích hợp các nghiệp vụ bán hàng, pha chế, thanh toán, quản lý kho và báo cáo tập trung \cite{r2}.
+Cùng với quá trình mở rộng quy mô, Highlands Coffee từng bước ứng dụng công nghệ thông tin vào hoạt động kinh doanh và quản lý. Theo tài liệu do Dcorp Technology Corporation công bố, năm 2025, doanh nghiệp triển khai hệ thống vận hành mới tại 850 cửa hàng trong vòng 7 tuần, tích hợp các nghiệp vụ bán hàng, pha chế, thanh toán, quản lý kho và báo cáo tập trung \cite{r2}.
 
-Theo báo cáo kết quả kinh doanh của Jollibee Group, tính đến cuối năm 2025, Highlands Coffee có 985 cửa hàng, chủ yếu tại Việt Nam \cite{r3}. Đến năm 2026, quy mô chuỗi đã vượt mốc 1.000 cửa hàng \cite{r2}.
+Theo báo cáo kết quả kinh doanh của Jollibee Group, tính đến cuối năm 2025, Highlands Coffee có 985 cửa hàng, chủ yếu tại Việt Nam \cite{r3}. Đến năm 2026, quy mô chuỗi đã vượt mốc 1.000 cửa hàng.
 
-Trong phạm vi đề tài, nhóm xây dựng kịch bản thiết kế gồm một trụ sở chính và 1.007 cửa hàng, trong đó lấy 850 cửa hàng làm quy mô ban đầu và 157 cửa hàng làm quy mô mở rộng. Đây là giả định phục vụ tính toán, quy hoạch và đánh giá khả năng mở rộng của hệ thống mạng, không phải số lượng cửa hàng thực tế của doanh nghiệp tại một thời điểm xác định.
+Trong phạm vi đề tài, nhóm xây dựng kịch bản thiết kế gồm một trụ sở chính và 1.007 cửa hàng, trong đó lấy 850 cửa hàng làm quy mô ban đầu và 157 cửa hàng làm quy mô mở rộng. Đây là giả định phục vụ tính toán, quy hoạch và đánh giá khả năng mở rộng của hệ thống mạng, không phải số lượng cửa hàng thực tế của doanh nghiệp.
 
 Với đặc thù hoạt động theo mô hình chuỗi, các cửa hàng phân bố tại nhiều khu vực địa lý nhưng cần phối hợp với trụ sở chính trong công tác quản lý bán hàng, kho hàng và vận hành. Điều này đặt ra nhu cầu xây dựng hệ thống mạng có khả năng kết nối ổn định, bảo mật và quản trị tập trung.
 
@@ -38,7 +39,7 @@ Bộ phận IT & Quản trị, giám sát và xử lý sự cố & Truy cập h�
 
 \subsubsection*{b) Các hệ thống nghiệp vụ}
 
-Theo thông tin từ Dcorp, nền tảng vận hành của Highlands Coffee sử dụng hệ thống R-Keeper POS kết hợp với các ứng dụng và dịch vụ hỗ trợ quản lý chuỗi cửa hàng \cite{r2}.
+Theo thông tin từ Dcorp\cite{r2}, nền tảng vận hành của Highlands Coffee sử dụng hệ thống R-Keeper POS kết hợp với các ứng dụng và dịch vụ hỗ trợ quản lý chuỗi cửa hàng.
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -73,16 +74,16 @@ Hoạt động của chuỗi cửa hàng được phân tích thành bốn nhóm
 \end{itemize}
 
 \subsection{Thống kê thiết bị trong hệ thống}
+\label{sec:ch1-thiet-bi}
 
-Do không có điều kiện khảo sát trực tiếp hạ tầng mạng của Highlands Coffee, nhóm xây dựng mô hình thiết bị giả định dựa trên đặc điểm nghiệp vụ và quy mô của chuỗi cửa hàng.
-
+Trên cơ sở khảo sát thực tế tại một số cửa hàng Highlands Coffee trong khu vực sinh sống, đồng thời do chưa có điều kiện tiếp cận trực tiếp hạ tầng mạng tại trụ sở, nhóm quyết định xây dựng mô hình thiết bị giả định phù hợp với đặc điểm nghiệp vụ và quy mô hoạt động của chuỗi cửa hàng như sau: 
 \subsubsection*{a) Thiết bị tại cửa hàng}
 
-Mỗi cửa hàng tiêu chuẩn được giả định có 16 thiết bị vật lý, bao gồm thiết bị nghiệp vụ và thiết bị phục vụ kết nối mạng.
+Mỗi cửa hàng tiêu chuẩn được giả định có 12 thiết bị nghiệp vụ như sau:
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Thống kê thiết bị tại một cửa hàng tiêu chuẩn}\label{tab:1-3}
+\caption{Thống kê thiết bị nghiệp vụ tại một cửa hàng tiêu chuẩn}\label{tab:1-3}
 \begin{tabular}{|L{1.08cm}|L{3.78cm}|L{1.84cm}|L{7.34cm}|}
 \hline
 \textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} & \textbf{Chức năng} \\ \hline
@@ -95,17 +96,11 @@ Mỗi cửa hàng tiêu chuẩn được giả định có 16 thiết bị vật
 7 & Laptop quản lý & 1 & Quản lý hoạt động cửa hàng \\ \hline
 8 & Camera IP & 3 & Giám sát an ninh \\ \hline
 9 & Đầu ghi hình NVR & 1 & Tiếp nhận và lưu trữ hình ảnh \\ \hline
-10 & Access Point & 1 & Cung cấp kết nối Wi-Fi \\ \hline
-11 & Router & 1 & Kết nối LAN, WAN và Internet \\ \hline
-12 & Switch & 1 & Kết nối các thiết bị nội bộ \\ \hline
-13 & Modem/ONT & 1 & Kết nối với nhà cung cấp đường truyền \\ \hline
- & \textbf{Tổng cộng} & \textbf{16} &  \\ \hline
+ & \textbf{Tổng cộng} & \textbf{12} &  \\ \hline
 \end{tabular}
 \end{table}
 
-Trong đó, 12 thiết bị phục vụ nghiệp vụ và 4 thiết bị phục vụ hạ tầng mạng. Số lượng này không bao gồm các thiết bị cá nhân của khách hàng sử dụng Wi-Fi.
-
-Tùy theo quy mô hoạt động, số lượng màn hình KDS của cửa hàng có thể tăng từ 2 lên tối đa 9 và số lượng Access Point có thể tăng từ 1 lên 2. Điều này làm phát sinh nhu cầu mở rộng số lượng cổng kết nối và năng lực phục vụ của mạng nội bộ.
+Tùy theo quy mô hoạt động, số lượng màn hình KDS của cửa hàng có thể tăng từ 2 lên tối đa 9. Số lượng trên không bao gồm các thiết bị cá nhân của khách hàng sử dụng Wi-Fi.
 
 \subsubsection*{b) Thiết bị tại trụ sở chính}
 
@@ -117,7 +112,7 @@ Trụ sở chính được giả định có 4 tầng, là nơi làm việc củ
 \begin{tabular}{|L{1.12cm}|L{10.94cm}|L{2.46cm}|}
 \hline
 \textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} \\ \hline
-1 & Thiết bị văn phòng & 300 \\ \hline
+1 & Thiết bị văn phòng (máy tính, máy in và thiết bị khác) & 300 \\ \hline
 2 & Máy tính quản trị của bộ phận IT & 1 \\ \hline
 3 & Camera IP & 10 \\ \hline
 4 & Đầu ghi hình NVR & 1 \\ \hline
@@ -126,29 +121,7 @@ Trụ sở chính được giả định có 4 tầng, là nơi làm việc củ
 \end{tabular}
 \end{table}
 
-Hạ tầng mạng tại trụ sở cần phục vụ các thiết bị trên, đồng thời đảm nhiệm chức năng kết nối với các cửa hàng. Theo phương án thiết kế của nhóm, các thành phần hạ tầng mạng được thống kê như sau:
-
-\begin{table}[H]
-\centering\singlespacing\small
-\caption{Thống kê thiết bị mạng tại trụ sở chính}\label{tab:1-5}
-\begin{tabular}{|L{1.12cm}|L{10.94cm}|L{2.46cm}|}
-\hline
-\textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} \\ \hline
-1 & Router biên & 2 \\ \hline
-2 & Switch Core & 2 \\ \hline
-3 & Switch Distribution & 2 \\ \hline
-4 & Switch Access & 8 \\ \hline
-5 & Switch kết nối máy chủ & 1 \\ \hline
-6 & Access Point & 12 \\ \hline
-7 & Modem/ONT & 2 \\ \hline
- & \textbf{Tổng cộng} & \textbf{29} \\ \hline
-\end{tabular}
-\end{table}
-
-Trụ sở chính có tổng cộng 346 thiết bị vật lý theo mô hình thiết kế, chưa tính thiết bị cá nhân sử dụng Wi-Fi, vật tư kết nối và các thành phần phần mềm chạy dưới dạng máy ảo.
-
-Trong đó, số lượng kết nối thiết bị cần phục vụ tại lớp Access là 324, bao gồm 300 thiết bị văn phòng, 1 máy tính IT, 10 camera IP, 1 NVR và 12 Access Point. Năm máy chủ được tổ chức thành một nhóm riêng.
-
+Các thiết bị hạ tầng mạng tại cửa hàng và trụ sở, gồm router, switch, Access Point và modem/ONT, là kết quả của quá trình thiết kế. Vai trò của các thiết bị này được trình bày ở Chương 3; số lượng và model được xác định ở Chương 4.
 \subsubsection*{c) Hệ thống máy chủ}
 
 Để phục vụ các nghiệp vụ tập trung, nhóm giả định trụ sở chính có 5 máy chủ với các vai trò sau:
@@ -198,9 +171,7 @@ Thiết bị khách hàng & Internet & Lưu lượng truy cập Wi-Fi & Internet
 \end{longtable}
 }
 
-Các hướng kết nối trên thể hiện mô hình trao đổi dữ liệu giả định của đề tài, không phải sơ đồ tích hợp nội bộ đã được Highlands Coffee công bố.
-
-Việc xác định rõ nguồn, đích và phạm vi truyền tải của từng luồng dữ liệu là cơ sở để phân tích yêu cầu kết nối, bảo mật và hiệu năng.
+Các hướng kết nối trên thể hiện mô hình trao đổi dữ liệu giả định của đề tài, không phải sơ đồ tích hợp nội bộ đã được Highlands Coffee công bố. Việc xác định rõ nguồn, đích và phạm vi truyền tải của từng luồng dữ liệu là cơ sở để phân tích yêu cầu kết nối, bảo mật và hiệu năng.
 
 \section{Vấn đề cần giải quyết}
 
@@ -308,7 +279,7 @@ Quá trình triển khai và kiểm thử hệ thống được thực hiện tr
 
 \begin{itemize}
 \item \textbf{Cisco Packet Tracer:} Mô phỏng hệ thống mạng gồm một trụ sở chính và ba cửa hàng tại Hà Nội, Đà Nẵng và Thành phố Hồ Chí Minh, đại diện cho ba miền Bắc, Trung và Nam. Cửa hàng thứ tư được bổ sung trong kịch bản mở rộng.
-\item \textbf{Docker, Containerlab và GNS3:} Môi trường kiểm thử container trên Linux gồm 40 nút: trụ sở, hai ISP, máy chủ SAAS và bốn cửa hàng. Mô hình được dựng bằng Containerlab và dựng lại trên GNS3 với 35 nút để quan sát trực quan. Môi trường này dùng để kiểm thử chức năng giao thức, khả năng phục hồi, bảo mật và hiệu năng. Khả năng mở rộng định tuyến được kiểm thử bằng cách đưa 1.007 mạng cửa hàng vào OSPF; không triển khai đồng thời 1.007 router và toàn bộ đường hầm VPN tương ứng.
+\item \textbf{Docker, Containerlab và GNS3:} Môi trường kiểm thử container trên Linux, dùng để kiểm thử chức năng giao thức, khả năng phục hồi, bảo mật, hiệu năng và mở rộng định tuyến. Giới hạn: không triển khai đồng thời 1.007 router cùng toàn bộ đường hầm VPN.
 \end{itemize}
 
 Đề tài không triển khai trên hạ tầng thực tế của Highlands Coffee, không phát triển các phần mềm nghiệp vụ và không sử dụng dữ liệu giao dịch thực tế của khách hàng.
@@ -317,55 +288,12 @@ Quá trình triển khai và kiểm thử hệ thống được thực hiện tr
 
 Do chưa có tài liệu công khai đầy đủ về hạ tầng mạng, số lượng thiết bị và lưu lượng vận hành thực tế của Highlands Coffee, nhóm thống nhất các giả định đầu vào nhằm bảo đảm tính khả thi của bài toán.
 
-\subsubsection*{a) Giả định về quy mô và thiết bị}
+\subsubsection*{a) Giả định về quy mô, thiết bị và lưu lượng}
 
-\begin{table}[H]
-\centering\singlespacing\small
-\caption{Các giả định về quy mô hệ thống}\label{tab:1-11}
-\begin{tabular}{|L{10.41cm}|L{4.57cm}|}
-\hline
-\textbf{Thông số} & \textbf{Giá trị giả định} \\ \hline
-Số trụ sở chính & 1 \\ \hline
-Số cửa hàng ban đầu & 850 \\ \hline
-Số cửa hàng mở rộng & 157 \\ \hline
-Tổng số cửa hàng trong phạm vi thiết kế & 1.007 \\ \hline
-Số miền quản lý & 3 \\ \hline
-Quỹ địa chỉ dự kiến cho mỗi miền & Tối đa 1.024 cửa hàng \\ \hline
-Số tầng tại trụ sở & 4 \\ \hline
-Số thiết bị vật lý tại trụ sở & 346 \\ \hline
-Số thiết bị tại cửa hàng tiêu chuẩn & 16 \\ \hline
-Số KDS tại cửa hàng & 2--9 \\ \hline
-Số AP tại cửa hàng & 1--2 \\ \hline
-Số thiết bị khách kết nối Wi-Fi đồng thời tại cửa hàng & 18--30 \\ \hline
-\end{tabular}
-\end{table}
+Quy mô chuỗi cửa hàng và số lượng thiết bị nghiệp vụ được giả định như đã trình bày tại mục \ref{sec:ch1-tong-quan-dn} và mục \ref{sec:ch1-thiet-bi}.
 
-\subsubsection*{b) Giả định về lưu lượng}
-
-Các giá trị lưu lượng dưới đây được sử dụng làm dữ liệu đầu vào để tính toán băng thông và xây dựng kịch bản kiểm thử.
-
-\begin{table}[H]
-\centering\singlespacing\small
-\caption{Dữ liệu lưu lượng giả định}\label{tab:1-12}
-\begin{tabular}{|L{12.50cm}|L{2.48cm}|}
-\hline
-\textbf{Thông số} & \textbf{Giá trị} \\ \hline
-Lưu lượng nghiệp vụ về trụ sở trung bình trong giờ cao điểm của một cửa hàng & 0,5 Mbps \\ \hline
-Lưu lượng nghiệp vụ về trụ sở tại thời điểm tăng tải ngắn & 2 Mbps \\ \hline
-Lưu lượng ERP dự trù tại cửa hàng & 1,5 Mbps \\ \hline
-Lưu lượng thanh toán và hóa đơn điện tử & 0,5 Mbps \\ \hline
-Lưu lượng Wi-Fi khách trong kịch bản cơ sở & 10 Mbps \\ \hline
-Lưu lượng một luồng camera 1080p được xem từ xa & 4 Mbps \\ \hline
-Số luồng camera được xem từ xa đồng thời tại trụ sở & 20 \\ \hline
-Chi phí đóng gói GRE/IPsec trong kịch bản tính tải & 25\% \\ \hline
-Lưu lượng Internet dự kiến trên mỗi thiết bị văn phòng đang hoạt động & 1 Mbps \\ \hline
-Hệ số sử dụng Internet đồng thời tại trụ sở & 50\% và 100\% \\ \hline
-\end{tabular}
-\end{table}
-
-Các giá trị này là ước tính của nhóm nhằm xây dựng các kịch bản tải, không phải kết quả đo trên hệ thống thực tế. Việc tính toán băng thông tổng hợp, xác định ngưỡng sử dụng và lựa chọn đường truyền được thực hiện khi phân tích yêu cầu.
-
-\subsubsection*{c) Giả định về kết nối và hoạt động nghiệp vụ}
+Các giá trị lưu lượng là ước tính của nhóm nhằm xây dựng các kịch bản tải, không phải kết quả đo trên hệ thống thực tế. Các giá trị này được trình bày tại Bảng \ref{tab:1-12}, cùng với phương pháp tính toán băng thông ở Chương 2.
+\subsubsection*{b) Giả định về kết nối và hoạt động nghiệp vụ}
 
 \begin{itemize}
 \item Trụ sở chính là nơi đặt hệ thống quản lý và tích hợp dữ liệu nghiệp vụ toàn chuỗi.

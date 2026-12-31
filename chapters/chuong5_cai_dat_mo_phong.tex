@@ -45,8 +45,11 @@ ACC1, ACC2, SRV-SW, switch cửa hàng & Cisco 2960-24TT & Kết nối thiết b
 EDGE1, EDGE2 & Cisco 2911 & Router biên, VPN, NAT \\ \hline
 Router cửa hàng & Cisco 1941 & Gateway 7 VLAN, VPN, NAT \\ \hline
 INTERNET, SAAS & Router-PT, Server-PT & Hạ tầng ISP và dịch vụ đám mây \\ \hline
+Access Point & AccessPoint-PT & Phát Wi-Fi nội bộ và Wi-Fi khách \\ \hline
 \end{tabular}
 \end{table}
+
+Hai switch ACC1 và ACC2 đại diện cho tám switch Access trong thiết kế: ACC1 phục vụ người dùng và Access Point, ACC2 phục vụ camera và thiết bị quản trị.
 
 \begin{figure}[H]
     \centering
@@ -131,9 +134,12 @@ Loại vùng OSPF & Stub Area & Stub Area & Vùng thường \\ \hline
 Tường lửa & Zone-Based Firewall & Không hỗ trợ; dùng ACL theo VLAN và CBAC & nftables có theo dõi trạng thái \\ \hline
 ACL trên tunnel & Chặn truy cập giữa các cửa hàng & Không gắn được & Có \\ \hline
 QoS & Chia lớp trong mức WAN 30 Mbps & Không có lệnh \texttt{police}; không hiển thị phần chia lớp khi lồng trong mức 30 Mbps & Chia lớp trong mức 30 Mbps \\ \hline
-IPsec & IKEv2, AES-256 & IKEv1, ESP AES-256, SHA-1 & IKEv2, ESP AES-256, SHA-256, chế độ transport; kênh IKE dùng AES-128 \\ \hline
-Khóa chia sẻ & Riêng từng cửa hàng & Riêng từng cửa hàng & Chung một khóa \\ \hline
-Tuyến mặc định trụ sở & Hai EDGE cùng quảng bá, ưu tiên EDGE2 & Không đặt được metric; chỉ EDGE2 quảng bá & Hai EDGE cùng quảng bá \\* \hline
+IPsec & IKEv2, AES-256 & IKEv1 (AES-256, SHA-1, Diffie-Hellman Group 5, thời gian sống 86.400 giây), ESP AES-256 với HMAC-SHA-1; chỉ dùng cho mô phỏng, không khuyến nghị triển khai thực tế & IKEv2, ESP AES-256, SHA-256, chế độ transport; kênh IKE dùng AES-128 \\ \hline
+Xác thực VPN & Chứng chỉ số PKI & Khóa chia sẻ riêng từng cửa hàng & Khóa chia sẻ chung \\ \hline
+Tuyến mặc định trụ sở & Hai EDGE cùng quảng bá, ưu tiên EDGE2 & Không đặt được metric; chỉ EDGE2 quảng bá & Hai EDGE cùng quảng bá \\ \hline
+Uplink DIST--ACC và Po2 & Gigabit Ethernet & FastEthernet 100 Mbps do giới hạn model & Cặp cổng ảo, không theo model thiết bị \\ \hline
+Nguồn SSH được phép & PC-IT (10.0.4.100/32) và các máy IT được cấp quyền & Toàn dải VLAN 99 của trụ sở (10.0.4.64/26) & Toàn dải VLAN 99 (10.0.4.64/26) \\* \hline
+SNMP & SNMPv3 có xác thực và mã hóa & SNMPv2c chỉ đọc, giới hạn nguồn truy vấn từ Server 4 & SNMPv2c \\* \hline
 \end{longtable}
 }
 
@@ -425,7 +431,7 @@ KB9: SSH, Telnet, HTTP và cổng bỏ trống & 7/7 & 7/7 \\ \hline
 
 Wi-Fi khách không truy cập được POS, KDS, NVR, switch và Server 3. POS của CH-HN001 cũng không truy cập được POS của CH-DN001. Hai luồng chưa đạt trong Packet Tracer đều do công cụ: không gắn được ACL lên tunnel, và ACL chiều vào trên cổng WAN cửa hàng làm POS mất kết nối về trụ sở nên không áp dụng.
 
-Với KB9, Packet Tracer ghi nhận đăng nhập SSH thành công từ PC-IT vào router và switch cửa hàng. Container chỉ kiểm tra cổng SSH có phản hồi, không đăng nhập. Cả hai môi trường chưa thử SSH từ một thiết bị khác trong VLAN 99, là trường hợp YC16 yêu cầu. ACL quản trị trong Packet Tracer vẫn cho phép cả dải 10.0.4.64/26, nên chưa thể kết luận đạt YC16.
+Với KB9, Packet Tracer ghi nhận đăng nhập SSH thành công từ PC-IT vào router và switch cửa hàng. Container chỉ kiểm tra cổng SSH có phản hồi, không đăng nhập. Cả hai môi trường chưa thử SSH từ một thiết bị khác trong VLAN 99, là trường hợp YC16 yêu cầu. ACL quản trị trong Packet Tracer vẫn cho phép cả dải 10.0.4.64/26, là dải còn chứa thiết bị mạng và AP. Phải thu hẹp phạm vi và kiểm thử lại trước khi kết luận đáp ứng YC16.
 
 \subsection{Giám sát tập trung (KB10)}
 

@@ -7,30 +7,28 @@
 
 Thiết bị mạng tại trụ sở được lựa chọn dựa trên khả năng xử lý lưu lượng, số lượng cổng kết nối, mức độ hỗ trợ các tính năng mạng, khả năng mở rộng và chi phí đầu tư.
 
-Do Cisco Packet Tracer không hỗ trợ đầy đủ các dòng thiết bị thương mại được đề xuất, nhóm sử dụng các model tương đương về chức năng để xây dựng mô hình mô phỏng.
-
 \begin{table}[H]
 \centering\singlespacing\small
 \caption{Lựa chọn thiết bị mạng tại trụ sở chính}\label{tab:4-1}
-\begin{tabular}{|L{2.15cm}|L{3.03cm}|L{2.82cm}|L{1.50cm}|L{4.07cm}|}
+\begin{tabular}{|L{2.60cm}|L{3.60cm}|L{1.60cm}|L{6.20cm}|}
 \hline
-\textbf{Vị trí} & \textbf{Model đề xuất} & \textbf{Model mô phỏng} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
-Core Switch & Cisco C9300-24T-A & Cisco 3650-24PS & 2 & Hỗ trợ định tuyến lớp 3, HSRP và 24 cổng Gigabit Ethernet \\ \hline
-Distribution Switch & Cisco C9300-24T-A & Cisco 3560-24PS & 2 & Hỗ trợ định tuyến liên VLAN, ACL và HSRP \\ \hline
-Access Switch & Cisco C9200L-48P-4G-E & Cisco 2960-24TT & 8 & 48 cổng truy cập, hỗ trợ PoE+ \\ \hline
-Server Switch & Cisco C9200L-24T-4G-E & Cisco 2960-24TT & 1 & Đáp ứng kết nối 5 máy chủ và hai đường uplink \\ \hline
-Edge Router & Cisco C8235-E-G2 & Cisco 2911 & 2 & Khả năng xử lý IPsec và hỗ trợ nhiều đường hầm VPN \\ \hline
-Access Point & Cisco CW9171I-RTG & AccessPoint-PT & 12 & Hỗ trợ Wi-Fi 7 và quản lý tập trung \\ \hline
-Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & Router INTERNET & 2 & Kết nối hai đường truyền Internet \\ \hline
-Module SFP đồng & Cisco GLC-TE= & Không yêu cầu & 20 & Chuyển đổi khe SFP thành kết nối Ethernet đồng 1 Gbps \\ \hline
+\textbf{Vị trí} & \textbf{Model đề xuất} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
+Core Switch & Cisco C9300-24T-A & 2 & Hỗ trợ định tuyến lớp 3, HSRP và 24 cổng Gigabit Ethernet \\ \hline
+Distribution Switch & Cisco C9300-24T-A & 2 & Hỗ trợ định tuyến liên VLAN, ACL và HSRP \\ \hline
+Access Switch & Cisco C9200L-48P-4G-E & 8 & 48 cổng truy cập, hỗ trợ PoE+ \\ \hline
+Server Switch & Cisco C9200L-24T-4G-E & 1 & Đáp ứng kết nối 5 máy chủ và hai đường uplink \\ \hline
+Edge Router & Cisco C8235-E-G2 & 2 & Khả năng xử lý IPsec và hỗ trợ nhiều đường hầm VPN \\ \hline
+Access Point & Cisco CW9171I-RTG & 12 & Hỗ trợ Wi-Fi 7 và quản lý tập trung \\ \hline
+Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & 2 & Kết nối hai đường truyền Internet \\ \hline
+Module SFP đồng & Cisco GLC-TE= & 20 & Chuyển đổi khe SFP thành kết nối Ethernet đồng 1 Gbps \\ \hline
 \end{tabular}
 \end{table}
 
 Hai bộ chuyển mạch Core và hai bộ chuyển mạch Distribution sử dụng phiên bản Network Advantage của dòng Catalyst 9300 để đáp ứng các tính năng định tuyến và dự phòng đã thiết kế \cite{r14}.
 
-Hai router biên C8235-E-G2 được lựa chọn nhằm đáp ứng số lượng lớn đường hầm VPN trong toàn hệ thống. Theo tài liệu kỹ thuật của Cisco, thiết bị hỗ trợ thông lượng IPsec 5 Gbps với kích thước gói tin 512 byte và tối đa 2.500 đường hầm IPsec khi sử dụng IOS XE 26.2.1 trở lên \cite{r9}. Khả năng vận hành thực tế ở quy mô 1.007 cửa hàng cần được đánh giá thông qua kiểm thử tải.
+Hai router biên C8235-E-G2 được lựa chọn nhằm đáp ứng số lượng lớn đường hầm VPN trong toàn hệ thống. Theo tài liệu kỹ thuật của Cisco, thiết bị hỗ trợ thông lượng IPsec 5 Gbps với kích thước gói tin 512 byte và tối đa 2.500 đường hầm IPsec khi sử dụng IOS XE 26.2.1 trở lên; các phiên bản trước IOS XE 26.2.1 chỉ hỗ trợ tối đa 700 đường hầm \cite{r9}. Khả năng vận hành thực tế ở quy mô 1.007 cửa hàng cần được đánh giá thông qua kiểm thử tải.
 
-Số lượng thiết bị sử dụng theo thống kê thiết bị; module SFP, vật tư lắp đặt và phần mềm điều khiển được tính riêng.
+Trụ sở có 29 thiết bị mạng, cùng 317 thiết bị nghiệp vụ tạo thành tổng cộng 346 thiết bị vật lý; module SFP, vật tư lắp đặt và phần mềm điều khiển được tính riêng.
 
 \subsection{Lựa chọn thiết bị tại cửa hàng}
 
@@ -39,17 +37,17 @@ Các cửa hàng sử dụng một cấu hình thiết bị mạng tiêu chuẩn
 \begin{table}[H]
 \centering\singlespacing\small
 \caption{Lựa chọn thiết bị mạng cho một cửa hàng tiêu chuẩn}\label{tab:4-2}
-\begin{tabular}{|L{2.15cm}|L{3.03cm}|L{2.82cm}|L{1.50cm}|L{4.07cm}|}
+\begin{tabular}{|L{2.60cm}|L{3.60cm}|L{1.60cm}|L{6.20cm}|}
 \hline
-\textbf{Thiết bị} & \textbf{Model đề xuất} & \textbf{Model mô phỏng} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
-Router & Cisco ISR C1121-4P & Cisco 1941 & 1 & Hỗ trợ OSPF, NAT và IPsec \\ \hline
-Switch & Cisco C1300-16P-2G & Cisco 2960-24TT & 1 & 16 cổng Gigabit Ethernet PoE+, ngân sách PoE 120 W \\ \hline
-Access Point & TP-Link EAP650 & AccessPoint-PT & 1 & Hỗ trợ Wi-Fi 6, PoE+ và quản lý tập trung \\ \hline
-Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & Router INTERNET & 1 & Kết nối đường truyền cáp quang \\ \hline
+\textbf{Thiết bị} & \textbf{Model đề xuất} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
+Router & Cisco ISR C1121-4P & 1 & Hỗ trợ OSPF, NAT và IPsec \\ \hline
+Switch & Cisco C1300-16P-2G & 1 & 16 cổng Gigabit Ethernet PoE+, ngân sách PoE 120 W \\ \hline
+Access Point & TP-Link EAP650 & 1 & Hỗ trợ Wi-Fi 6, PoE+ và quản lý tập trung \\ \hline
+Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & 1 & Kết nối đường truyền cáp quang \\ \hline
 \end{tabular}
 \end{table}
 
-
+Mỗi cửa hàng tiêu chuẩn có 4 thiết bị mạng, cùng 12 thiết bị nghiệp vụ tạo thành tổng cộng 16 thiết bị vật lý.
 
 Cisco C1300-16P-2G đáp ứng nhu cầu kết nối các thiết bị nghiệp vụ, đồng thời cấp nguồn trực tiếp cho camera và Access Point thông qua PoE. Thiết bị có 16 cổng Gigabit Ethernet PoE+ và 2 khe SFP Gigabit \cite{r15}.
 
@@ -92,11 +90,9 @@ Access Point trụ sở & Gói Cisco Networking Subscription phù hợp & 12 AP 
 \end{tabular}
 \end{table}
 
-Theo tài liệu kỹ thuật Cisco ISR 1000, các tính năng IPsec VPN và Zone-Based Firewall thuộc nhóm tính năng bảo mật nâng cao. Đối với dòng C112x có 4 cổng LAN, mã giấy phép Security dạng Smart Licensing được Cisco công bố là SL-1K-4P-SEC-SV(=) \cite{r17}. Mã đặt hàng, giới hạn thông lượng mã hóa và chi phí thực tế cần được xác nhận với nhà phân phối.
+Router cửa hàng cần giấy phép Security để sử dụng IPsec VPN và Zone-Based Firewall \cite{r17}. Mã đặt hàng và chi phí cần được xác nhận với nhà phân phối.
 
-Hệ thống Wi-Fi tại trụ sở sử dụng hai máy ảo Catalyst 9800-CL Small trên Server 4 và Server 5, với HA SSO: địa chỉ quản trị dùng chung 10.0.4.41, địa chỉ RMI 10.0.4.42 và 10.0.4.45. Hai máy ảo chạy cùng phiên bản; liên kết Redundancy Port (RP) riêng giữa hai máy chủ được tách khỏi VLAN 150. SRV-SW vẫn là điểm lỗi đơn. Phiên bản Small hỗ trợ tối đa 1.000 AP, đáp ứng 12 AP tại trụ sở \cite{r18}. Để tương thích với CW9171I, sử dụng IOS XE 17.18.2 trở lên \cite{r19}.
-
-Đối với cửa hàng, Omada Software Controller được triển khai trên Server 4 để quản lý tập trung 1.007 AP. Tài nguyên CPU và RAM của máy chủ cần được xác định thông qua kiểm thử khả năng quản lý ở quy mô toàn chuỗi \cite{r20}.
+Wi-Fi tại trụ sở được quản lý bằng cặp Catalyst 9800-CL Small hoạt động dự phòng (HA SSO). Phiên bản này hỗ trợ tối đa 1.000 AP, đáp ứng 12 AP tại trụ sở \cite{r18}, và cần IOS XE 17.18.2 trở lên để tương thích với CW9171I \cite{r19}. Tại cửa hàng, Omada Software Controller quản lý tập trung 1.007 AP; tài nguyên máy chủ cần được xác định qua kiểm thử ở quy mô toàn chuỗi \cite{r20}.
 
 \subsection{Lựa chọn đường truyền và vật tư kết nối}
 
@@ -139,11 +135,9 @@ Hai router biên kết nối với hai nhà cung cấp dịch vụ Internet khá
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh4_1_vat_ly_tru_so_v2.png}
 \end{figure}
 
-\noindent{\small\itshape Ghi chú: Sơ đồ thể hiện các kết nối chính; PC-IT nối vào cổng Fa0/12 của ACC2 (VLAN 99) theo ma trận đấu nối tại trụ sở.\par}
+\noindent{\small\itshape Ghi chú: Sơ đồ thể hiện các kết nối chính. Tên cổng và số AP, cửa hàng trên hình theo mô hình Packet Tracer; phương án thực tế sử dụng uplink Gigabit Ethernet và 12 AP hỗ trợ nhiều SSID.\par}
 
-Trong Cisco Packet Tracer, nhóm sử dụng ACC1 và ACC2 làm hai switch Access đại diện cho tám switch trong phương án thực tế. Các switch ACC3 đến ACC8 có phương án kết nối tương tự ACC1.
-
-Do giới hạn model trong Packet Tracer, các uplink DIST--ACC và các liên kết thành phần Po2 dùng FastEthernet 100 Mbps thay vì Gigabit Ethernet như phương án thực tế; kết quả hiệu năng mô phỏng phải được diễn giải theo giới hạn này. Khi nâng WAN vượt 1 Gbps, cần xem xét module/cổng 10G tại Core và SFP+ phù hợp tại Edge.
+Các uplink giữa lớp Distribution và Access sử dụng Gigabit Ethernet. Khi nâng băng thông WAN vượt 1 Gbps, cần xem xét module hoặc cổng 10G tại Core và SFP+ phù hợp tại Edge.
 
 \subsection{Sơ đồ vật lý tại cửa hàng}
 
@@ -158,7 +152,7 @@ Camera và Access Point được cấp nguồn thông qua PoE, trong khi các th
     \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh4_2_cong_switch_poe_v2.png}
 \end{figure}
 
-Cả ba cửa hàng trong mô hình Cisco Packet Tracer sử dụng cùng một cách bố trí thiết bị vật lý. Đối với các cửa hàng trọng yếu, router được bổ sung kết nối LTE để phục vụ dự phòng đường truyền.
+Các cửa hàng tiêu chuẩn sử dụng cùng một cách bố trí thiết bị vật lý.
 
 \section{Phân bổ cổng và ma trận đấu nối}
 
@@ -182,6 +176,8 @@ Tổng số cổng của 8 switch Access & \textbf{384} \\ \hline
 Số cổng còn trống & \textbf{60} \\ \hline
 \end{tabular}
 \end{table}
+
+Số switch Access cho người dùng là $(300 + 12)/48 = 6{,}5$, làm tròn lên 7; cộng một switch riêng cho camera và quản trị, tổng cộng 8 switch.
 
 Tám switch C9200L-48P-4G-E cung cấp tổng cộng 384 cổng truy cập. Trong đó:
 
@@ -222,7 +218,7 @@ Cần xác nhận khả năng tương thích của module với C8235-E-G2 trư�
 
 \subsection{Ma trận đấu nối tại trụ sở}
 
-Tên cổng trong ma trận dưới đây theo thiết bị trong Cisco Packet Tracer; các cổng trên thiết bị thương mại có thể khác tên nhưng giữ nguyên chức năng liên kết. ACC3--ACC8 là phần triển khai đầy đủ; mô hình Packet Tracer cơ sở chỉ có ACC1 và ACC2.
+Tên cổng trong ma trận dưới đây theo thiết bị trong Cisco Packet Tracer; các cổng trên thiết bị thương mại có thể khác tên nhưng giữ nguyên chức năng liên kết. ACC3--ACC8 là phần triển khai đầy đủ; mô hình Packet Tracer cơ sở chỉ có ACC1 và ACC2. Các cổng FastEthernet trong bảng tương ứng với cổng Gigabit Ethernet trên thiết bị đề xuất.
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -589,7 +585,7 @@ Tỷ giá quy đổi được sử dụng thống nhất theo tài liệu dự t
 \textbf{1 USD = 26.180 VNĐ.}
 \end{center}
 
-Đây là tỷ giá tham chiếu được ghi nhận trong tài liệu của nhóm tại thời điểm 23 giờ ngày 11/12/2026.
+Đây là tỷ giá tham chiếu được ghi nhận tại thời điểm 23 giờ ngày 11/12/2026.
 
 Chi phí được tính bằng cách nhân số lượng thiết bị với đơn giá và tỷ giá quy đổi. Các giá trị tiền Việt Nam được làm tròn đến hai chữ số thập phân, đơn vị triệu đồng.
 

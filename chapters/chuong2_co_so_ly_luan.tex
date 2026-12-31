@@ -56,11 +56,76 @@ Căn cứ vào phạm vi truyền tải, lưu lượng được phân loại the
 
 Việc phân loại này giúp xác định độc lập nhu cầu băng thông tại từng cửa hàng và tại trụ sở, tránh tính toàn bộ lưu lượng Internet của các cửa hàng vào đường truyền tại trụ sở chính.
 
+\subsection{Dữ liệu đầu vào và phương pháp tính}
+\label{sec:ch2-phuong-phap-tinh}
+
+\subsubsection*{a) Dữ liệu đầu vào}
+
+Các giá trị dưới đây là giả định của nhóm, được sử dụng để tính toán băng thông và xây dựng kịch bản kiểm thử.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Dữ liệu lưu lượng giả định}\label{tab:1-12}
+\begin{tabular}{|L{1.80cm}|L{9.90cm}|L{2.48cm}|}
+\hline
+\textbf{Ký hiệu} & \textbf{Thông số} & \textbf{Giá trị} \\ \hline
+$N$ & Số cửa hàng trong phạm vi thiết kế & 1.007 \\ \hline
+$b_{tb}$ & Lưu lượng nghiệp vụ về trụ sở trung bình trong giờ cao điểm của một cửa hàng & 0,5 Mbps \\ \hline
+$b_{max}$ & Lưu lượng nghiệp vụ về trụ sở của một cửa hàng tại thời điểm tăng tải ngắn & 2 Mbps \\ \hline
+$b_{ERP}$ & Lưu lượng ERP dự trù tại cửa hàng & 1,5 Mbps \\ \hline
+$b_{TT}$ & Lưu lượng thanh toán và hóa đơn điện tử tại cửa hàng & 0,5 Mbps \\ \hline
+$b_{WF}$ & Lưu lượng Wi-Fi khách trong kịch bản cơ sở & 10 Mbps \\ \hline
+$n_{k}$ & Số thiết bị khách kết nối Wi-Fi đồng thời tại cửa hàng & 18--30 \\ \hline
+$b_{k}$ & Băng thông tối thiểu cho mỗi thiết bị khách & 0,5 Mbps \\ \hline
+$b_{cam}$ & Lưu lượng một luồng camera 1080p được xem từ xa & 4 Mbps \\ \hline
+$n_{cam}$ & Số luồng camera được xem từ xa đồng thời tại trụ sở & 20 \\ \hline
+$N_{vp}$ & Số thiết bị văn phòng tại trụ sở & 300 \\ \hline
+$b_{vp}$ & Lưu lượng Internet trên mỗi thiết bị văn phòng đang hoạt động & 1 Mbps \\ \hline
+$k$ & Hệ số sử dụng Internet đồng thời tại trụ sở & 50\% và 100\% \\ \hline
+$\alpha$ & Hệ số dự trù overhead GRE/IPsec (tương ứng 25\%) & 1,25 \\ \hline
+$\rho_{max}$ & Ngưỡng sử dụng đường truyền tối đa & 80\% \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{b) Công thức tính}
+
+Lưu lượng đi qua VPN được nhân với hệ số $\alpha$; lưu lượng truy cập Internet trực tiếp không áp dụng hệ số này.
+
+\textbf{Tải tại một cửa hàng}, với $m$ là số luồng camera của cửa hàng đang được xem từ xa ($m = 0$ hoặc $m = 1$):
+\begin{equation}\label{eq:tai-cua-hang}
+B_{CH} = \alpha\,(b_{max} + m\,b_{cam}) + b_{ERP} + b_{TT} + b_{WF}
+\end{equation}
+
+\textbf{Tải tại trụ sở chính}, gồm lưu lượng VPN và lưu lượng Internet văn phòng:
+\begin{equation}\label{eq:tai-vpn}
+B_{VPN} = \alpha\,(N\,b_{tb} + n_{cam}\,b_{cam})
+\end{equation}
+\begin{equation}\label{eq:tai-tru-so}
+B_{TS} = B_{VPN} + k\,N_{vp}\,b_{vp}
+\end{equation}
+
+\textbf{Băng thông đường truyền tối thiểu và mức sử dụng}, với $B$ là tải thiết kế và $C$ là băng thông đường truyền:
+\begin{equation}\label{eq:bang-thong-toi-thieu}
+C_{min} = \frac{B}{\rho_{max}}, \qquad U = \frac{B}{C} \times 100\%
+\end{equation}
+
+\textbf{Giới hạn Internet văn phòng} khi trụ sở chỉ còn một đường truyền:
+\begin{equation}\label{eq:gioi-han-internet}
+B_{Internet} = \rho_{max}\,C - B_{VPN}
+\end{equation}
+
+\textbf{Nhu cầu băng thông Wi-Fi khách} khi có $n_k$ thiết bị hoạt động đồng thời:
+\begin{equation}\label{eq:wifi-khach}
+B_{WF} = n_{k}\,b_{k}
+\end{equation}
+
+Đường truyền cửa hàng được tính theo mức tăng tải ngắn $b_{max}$ vì phải đáp ứng thời điểm tải cao nhất của chính cửa hàng đó. Tại trụ sở, nhóm sử dụng mức trung bình giờ cao điểm $b_{tb}$ với giả định các cửa hàng không đồng thời đạt mức tăng tải ngắn. Lưu lượng quản trị mạng có dung lượng nhỏ nên không tính riêng, mà được xem là nằm trong phần băng thông dự trữ 20\%.
+
 \subsection{Tính toán băng thông tại cửa hàng}
 
 \subsubsection*{a) Ước tính lưu lượng}
 
-Dựa trên các giá trị giả định tại Bảng~\ref{tab:1-12}, nhóm sử dụng hệ số 1,25 đối với lưu lượng VPN để dự trù overhead GRE/IPsec. Lưu lượng truy cập Internet trực tiếp không áp dụng hệ số này.
+Từ các giá trị giả định tại Bảng~\ref{tab:1-12}, băng thông từng nhóm lưu lượng được ước tính như dưới đây; tải tại cửa hàng được tính theo công thức~(\ref{eq:tai-cua-hang}).
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -76,11 +141,11 @@ Một luồng camera xem từ xa & 4 Mbps & 1,25 & 5 Mbps \\ \hline
 \end{tabular}
 \end{table}
 
-Trong kịch bản không xem camera từ xa:
+Áp dụng công thức~(\ref{eq:tai-cua-hang}) với $m = 0$, trong kịch bản không xem camera từ xa:
 
 \[ B = 2 \times  1{,}25 + 1{,}5 + 0{,}5 + 10 = 14{,}5\text{ Mbps}. \]
 
-Khi xem thêm một luồng camera từ trụ sở, lưu lượng chủ yếu phát sinh ở chiều tải lên của cửa hàng:
+Theo công thức~(\ref{eq:tai-cua-hang}) với $m = 1$, khi xem thêm một luồng camera từ trụ sở, lưu lượng chủ yếu phát sinh ở chiều tải lên của cửa hàng:
 
 \[ B_{\mathrm{upload}} = (2 + 4) \times  1{,}25 + 1{,}5 + 0{,}5 + 10 = 19{,}5\text{ Mbps}. \]
 
@@ -88,7 +153,7 @@ Khi xem thêm một luồng camera từ trụ sở, lưu lượng chủ yếu ph
 
 \subsubsection*{b) Xác định băng thông đường truyền}
 
-Với mục tiêu mức sử dụng đường truyền không vượt quá 80\% trong kịch bản tải thiết kế:
+Với mục tiêu mức sử dụng đường truyền không vượt quá 80\% trong kịch bản tải thiết kế, băng thông tối thiểu và mức sử dụng được tính theo công thức~(\ref{eq:bang-thong-toi-thieu}):
 
 \[ B_{\mathrm{min}} = 19{,}5 / 0{,}8 = 24{,}375\text{ Mbps}. \]
 
@@ -108,7 +173,7 @@ Từ kết quả tính toán, nhóm xác định nhu cầu đường truyền t�
 
 \subsubsection*{c) Nhu cầu băng thông Wi-Fi khách hàng}
 
-Với giả định có từ 18 đến 30 thiết bị kết nối đồng thời, nhóm đặt mục tiêu băng thông tối thiểu 0,5 Mbps cho mỗi thiết bị đang truy cập nội dung cơ bản.
+Với giả định có từ 18 đến 30 thiết bị kết nối đồng thời, nhóm đặt mục tiêu băng thông tối thiểu 0,5 Mbps cho mỗi thiết bị đang truy cập nội dung cơ bản. Nhu cầu băng thông được tính theo công thức~(\ref{eq:wifi-khach}).
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -130,7 +195,7 @@ Với 24 hoặc 30 thiết bị cùng hoạt động, tổng băng thông Wi-Fi 
 
 \subsubsection*{a) Lưu lượng VPN}
 
-Với quy mô thiết kế 1.007 cửa hàng, lưu lượng nghiệp vụ trung bình trong giờ cao điểm là 0,5 Mbps mỗi cửa hàng:
+Với quy mô thiết kế 1.007 cửa hàng, lưu lượng nghiệp vụ trung bình trong giờ cao điểm là 0,5 Mbps mỗi cửa hàng. Tải VPN được tính theo công thức~(\ref{eq:tai-vpn}):
 
 \[ B_{\mathrm{nghiepvu}} = 1.007 \times  0{,}5 = 503{,}5\text{ Mbps}. \]
 
@@ -146,12 +211,14 @@ Như vậy, lưu lượng VPN dự kiến tại trụ sở là khoảng 730 Mbps
 
 \subsubsection*{b) Lưu lượng Internet văn phòng}
 
-Với 300 thiết bị văn phòng và lưu lượng giả định 1 Mbps trên mỗi thiết bị đang hoạt động, nhóm xem xét hai kịch bản sử dụng đồng thời:
+Với 300 thiết bị văn phòng và lưu lượng giả định 1 Mbps trên mỗi thiết bị đang hoạt động, nhóm xem xét hai kịch bản sử dụng đồng thời. Tổng tải tại trụ sở được tính theo công thức~(\ref{eq:tai-tru-so}):
 
 \begin{itemize}
 \item Hệ số 50\%: 300 $\times$ 1 $\times$ 50\% = 150 Mbps.
 \item Hệ số 100\%: 300 $\times$ 1 $\times$ 100\% = 300 Mbps.
 \end{itemize}
+
+Lưu lượng Wi-Fi tại trụ sở chưa được tính riêng; nhóm giả định phần này nằm trong mức dự trù của kịch bản tải cao.
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -169,7 +236,7 @@ Internet văn phòng & 150 Mbps & 300 Mbps \\ \hline
 
 \subsubsection*{c) Nhu cầu băng thông khi xảy ra sự cố}
 
-Với phương án đường truyền dự phòng 1 Gbps, nếu toàn bộ lưu lượng phải chuyển sang một đường truyền duy nhất, mức sử dụng được xác định như sau:
+Với phương án đường truyền dự phòng 1 Gbps, nếu toàn bộ lưu lượng phải chuyển sang một đường truyền duy nhất, mức sử dụng được xác định theo công thức~(\ref{eq:bang-thong-toi-thieu}) như sau:
 
 \begin{table}[H]
 \centering\singlespacing\small
@@ -182,7 +249,7 @@ Tải cao & 1.030 Mbps & 103\% \\ \hline
 \end{tabular}
 \end{table}
 
-Để bảo đảm đường truyền còn lại chỉ sử dụng tối đa 80\% dung lượng trong kịch bản dự phòng, lưu lượng Internet văn phòng cần được giới hạn ở mức:
+Để bảo đảm đường truyền còn lại chỉ sử dụng tối đa 80\% dung lượng trong kịch bản dự phòng, lưu lượng Internet văn phòng cần được giới hạn theo công thức~(\ref{eq:gioi-han-internet}):
 
 \[ B_{\mathrm{Internet}} = 1.000 \times  80\% - 730 = 70\text{ Mbps}. \]
 
@@ -308,7 +375,7 @@ Các hạng mục chưa có báo giá cần được liệt kê riêng, không x
 
 Trong phạm vi thời gian thực hiện học phần, đề tài tập trung vào thiết kế tổng thể, triển khai mô hình đại diện và kiểm thử các tình huống tương ứng với sáu bài toán.
 
-Việc khảo sát địa điểm thực tế, triển khai vật lý toàn chuỗi và đánh giá vận hành dài hạn nằm ngoài phạm vi thực hiện.
+Việc khảo sát hạ tầng mạng thực tế, triển khai vật lý toàn chuỗi và đánh giá vận hành dài hạn nằm ngoài phạm vi thực hiện.
 
 \subsection{Ràng buộc về công nghệ}
 

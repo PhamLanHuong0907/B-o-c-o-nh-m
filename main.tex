@@ -1,69 +1,371 @@
+% !LW recipe=latexmk (pdflatex)
+% Biên dịch bằng pdfLaTeX
 \documentclass[12pt, a4paper, oneside]{report}
 
-% Nạp toàn bộ cấu hình gói lệnh và định dạng
-\input{preamble}
+% =====================================================================
+% THƯ VIỆN VÀ THIẾT LẬP
+% =====================================================================
+% --- Ngôn ngữ và Font chữ tiếng Việt (pdfLaTeX) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+% Tiếng Việt không cần mẫu ngắt từ: ẩn cảnh báo của babel
+\usepackage{silence}
+\WarningFilter{babel}{No hyphenation patterns}
+\usepackage[vietnamese]{babel}
+
+% --- Căn lề trang giấy A4 theo chuẩn báo cáo ---
+\usepackage[
+    a4paper,
+    margin=2.54cm
+]{geometry}
+
+% --- Giãn dòng và thụt đầu dòng (APA 7: giãn đôi, canh trái, thụt 1,27 cm) ---
+\usepackage{setspace}
+\doublespacing
+\usepackage[document]{ragged2e}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.27cm}
+\setlength{\RaggedRightParindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% --- Hình ảnh, bảng biểu, toán học ---
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\definecolor{tableheader}{HTML}{DCE6F5}
+% Cột bảng có độ rộng cố định: L căn trái, C căn giữa, R căn phải
+\setlength{\extrarowheight}{2pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\usepackage{caption}
+\usepackage{subcaption}
+% Chú thích một dòng, canh giữa: "Bảng 4: Tên bảng"
+\captionsetup{
+    font={normalsize,stretch=1.2},
+    labelfont=md,
+    textfont=md,
+    labelsep=colon,
+    justification=centering,
+    position=top,
+    skip=6pt
+}
+% Nội dung trong bảng dùng giãn dòng đơn cho dễ đọc
+\usepackage{etoolbox}
+\AtBeginEnvironment{tabular}{\setstretch{1}}
+\AtBeginEnvironment{longtable}{\setstretch{1}\setlength{\parindent}{0pt}\setlength{\RaggedRightParindent}{0pt}}
+% Không thụt đầu dòng bên trong hình và bảng
+\AtBeginEnvironment{figure}{\setlength{\RaggedRightParindent}{0pt}\setlength{\parindent}{0pt}}
+\AtBeginEnvironment{table}{\setlength{\RaggedRightParindent}{0pt}\setlength{\parindent}{0pt}}
+
+% --- Định dạng tiêu đề chương, mục ---
+\usepackage{titlesec}
+% Tiêu đề chương, mục cỡ lớn, canh trái, dạng "1. Tên chương"
+\titleformat{\chapter}[hang]
+    {\normalfont\huge\bfseries\RaggedRight}
+    {\thechapter.}
+    {0.5em}
+    {}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\titleformat{\section}
+    {\normalfont\Large\bfseries\RaggedRight}
+    {\thesection}{0.75em}{}
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\RaggedRight}
+    {\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries\RaggedRight}
+    {\thesubsubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
+
+% --- Header & Footer (một cỡ chữ duy nhất, áp dụng cho mọi trang) ---
+\usepackage{fancyhdr}
+\newcommand{\dauchantrang}{%
+    \fancyhf{}%
+    \fancyhead[L]{\small\bfseries MI4374 -- 2026.1}%
+    \fancyhead[R]{\small\bfseries TK, CĐ \& QTM}%
+    \fancyfoot[L]{\small\itshape Nhóm 2}%
+    \fancyfoot[R]{\small Trang \thepage}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0.4pt}%
+}
+\pagestyle{fancy}
+\dauchantrang
+\fancypagestyle{plain}{\dauchantrang} % trang đầu chương dùng chung
+\setlength{\headheight}{15pt}
+
+% --- Mục lục và danh mục ---
+\usepackage{tocloft}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+% Tiêu đề các danh mục: cỡ lớn, canh trái như tiêu đề chương
+\renewcommand{\cfttoctitlefont}{\huge\bfseries}
+\renewcommand{\cftloftitlefont}{\huge\bfseries}
+\renewcommand{\cftlottitlefont}{\huge\bfseries}
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+% --- Khung viền cho trang bìa ---
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% --- Hiển thị lệnh cấu hình thiết bị mạng (CLI / Code) ---
+\usepackage{listings}
+\usepackage{tvietlistings} % tiếng Việt trong khối code
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!8},
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4,
+    showstringspaces=false
+}
+
+% --- Liên kết chéo trong PDF ---
+\usepackage{xurl}
+\usepackage[
+    hidelinks,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    pdfencoding=auto
+]{hyperref}
+
+% --- Đổi tên tiếng Việt chuẩn cho các mục tự động ---
+\addto\captionsvietnamese{%
+    \renewcommand{\contentsname}{Mục lục}%
+    \renewcommand{\listfigurename}{Danh mục hình vẽ}%
+    \renewcommand{\listtablename}{Danh mục bảng biểu}%
+    \renewcommand{\bibname}{Tài liệu tham khảo}%
+    \renewcommand{\chaptername}{Chương}%
+    \renewcommand{\appendixname}{Phụ lục}%
+}
+
+% Hình và bảng đánh số liên tục 1, 2, 3, ... không kèm số chương
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
 
 \begin{document}
 
 % =====================================================================
-% PHẦN MỞ ĐẦU (Đánh số trang La Mã: i, ii, iii, ...)
+% TRANG BÌA
 % =====================================================================
-\pagenumbering{roman}
+\begin{titlepage}
+\newgeometry{top=2cm, bottom=2cm, left=3cm, right=2cm}
+\thispagestyle{empty}
 
-% Trang bìa
-\input{frontmatter/cover}
+% --- Khung viền trang bìa (trái 3cm; phải, trên, dưới 2cm) ---
+\begin{tikzpicture}[remember picture, overlay, inner sep=0, outer sep=0]
+    \coordinate (A) at ([xshift=-2cm,yshift=-2cm]current page.north east); % Trên - Phải
+    \coordinate (B) at ([xshift=3cm,yshift=-2cm]current page.north west);  % Trên - Trái
+    \coordinate (C) at ([xshift=3cm,yshift=2cm]current page.south west);   % Dưới - Trái
+    \coordinate (D) at ([xshift=-2cm,yshift=2cm]current page.south east);  % Dưới - Phải
+
+    % Khung chính
+    \draw[blue!70!black, line width=2.5pt] (A)--(B)--(C)--(D)--cycle;
+
+    % Họa tiết góc bên ngoài
+    \draw ([yshift=0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=0.5cm]B)
+        --([yshift=-0.5cm,xshift=0.5cm]B)--([yshift=-0.5cm,xshift=-0.5cm]B)
+        --([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)
+        --([yshift=-0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=-0.5cm]D)
+        --([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)
+        --([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--cycle;
+
+    % Họa tiết góc bên trong
+    \draw ([yshift=-0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=-0.3cm]B)
+        --([yshift=0.3cm,xshift=-0.3cm]B)--([yshift=0.3cm,xshift=0.3cm]B)
+        --([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)
+        --([yshift=0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=0.3cm]D)
+        --([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)
+        --([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--cycle;
+\end{tikzpicture}
+
+\begin{singlespace}
+\bfseries
+\centering
+\vspace*{0.9cm}
+
+% --- Tên trường, khoa ---
+{\fontsize{17pt}{24pt}\selectfont ĐẠI HỌC BÁCH KHOA HÀ NỘI\\ KHOA TOÁN TIN\par}
+
+\vspace{1.1cm}
+\includegraphics[height=4.6cm]{HUST_logo}\par
+
+% --- Tên báo cáo ---
+\vspace{1cm}
+{\fontsize{25pt}{30pt}\selectfont BÁO CÁO CUỐI KỲ\par}
+
+% --- Môn học và tên đề tài ---
+\vspace{1cm}
+{\fontsize{18pt}{23pt}\selectfont
+    Môn học: Thiết kế, cài đặt và quản trị mạng\\
+    Thiết kế, triển khai và kiểm thử mạng WAN\\
+    cho chuỗi cửa hàng cà phê Highlands\par}
+
+% --- Giảng viên và thành viên nhóm ---
+\vspace{2.8cm}
+{\raggedright\fontsize{14pt}{17pt}\selectfont
+    \hspace*{0.75cm}%b
+    \begin{tabular}{@{}l@{\hspace{0.4cm}}l@{\hspace{1.5cm}}l@{}}
+        Giảng viên hướng dẫn: & \rlap{PGS. TS. Nguyễn Đình Hân} & \\[0.15cm]
+        Nhóm 2: & Trần Minh Ánh   & 20237300 \\
+                & Phạm Lan Hương  & 20237342 \\
+                & Nguyễn Duy Hiếu & 20237330 \\
+    \end{tabular}\par}
+
+\vfill
+{\fontsize{13pt}{16pt}\selectfont Hà Nội, 2026\par}
+\vspace*{0.7cm}
+\end{singlespace}
+
+\restoregeometry
+\end{titlepage}
+
+% =====================================================================
+% LỜI MỞ ĐẦU
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+\chapter*{Lời cảm ơn}
+
+Lời đầu tiên, chúng em xin bày tỏ lòng biết ơn chân thành và sâu sắc nhất đến giảng viên giảng dạy môn học - PGS. TS. Nguyễn Đình Hân, người đã tận tình chỉ bảo, cung cấp những kiến thức về môn học cũng như những kinh nghiệm quý báu về phương pháp học tập cho chúng em. Trong suốt quá trình học tập, sự nhiệt huyết, tận tâm và nghiêm túc trong giảng dạy của thầy không chỉ giúp em nắm vững kiến thức mà còn truyền cảm hứng học tập, nghiên cứu và phát triển những kỹ năng chuyên môn vô cùng quan trọng.\\
+
+
+Mặc dù nhóm đã cố gắng hết sức để hoàn thiện báo cáo một cách tốt nhất, song do kiến thức và kinh nghiệm còn hạn chế, chắc chắn không thể tránh khỏi những thiếu sót. Chúng em rất mong nhận được những ý kiến đóng góp quý báu từ Thầy để hệ thống ngày một hoàn thiện hơn.
+Chúng em xin chân thành cảm ơn!
+
+\begin{flushright}
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \textit{Hà Nội, ngày 30 tháng 12 năm 2026}\\
+        Tác giả báo cáo\\[1cm]
+        \textbf{Nhóm 2}
+    \end{minipage}
+\end{flushright}
 
 % Mục lục
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{MỤC LỤC}
+\addcontentsline{toc}{chapter}{Mục lục}
 \tableofcontents
 
 % Danh mục hình vẽ
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+\addcontentsline{toc}{chapter}{Danh mục hình vẽ}
 \listoffigures
 
 % Danh mục bảng biểu
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
 \listoftables
 
 % Danh mục các từ viết tắt
 \clearpage
-\input{frontmatter/abbreviations}
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục các từ viết tắt}
+\chapter*{Danh mục các từ viết tắt}
 
-% =====================================================================
-% NỘI DUNG CHÍNH (Đánh số trang Ả Rập: 1, 2, 3, ...)
-% =====================================================================
+\begin{longtable}{|p{3cm}|p{12cm}|}
+    \hline
+    \textbf{Từ viết tắt} & \textbf{Nghĩa đầy đủ} \\ \hline
+    \endhead
+    ABR & Area Border Router -- router biên vùng \\ \hline
+    ACL & Access Control List -- danh sách kiểm soát truy cập \\ \hline
+    AES & Advanced Encryption Standard \\ \hline
+    AP & Access Point -- điểm truy cập không dây \\ \hline
+    BOM & Bill of Materials -- danh mục thiết bị \\ \hline
+    DHCP & Dynamic Host Configuration Protocol \\ \hline
+    DMVPN & Dynamic Multipoint Virtual Private Network \\ \hline
+    DNS & Domain Name System \\ \hline
+    EDC & Electronic Data Capture -- thiết bị thanh toán thẻ \\ \hline
+    EIGRP & Enhanced Interior Gateway Routing Protocol \\ \hline
+    ERP & Enterprise Resource Planning -- hoạch định nguồn lực doanh nghiệp \\ \hline
+    GRE & Generic Routing Encapsulation \\ \hline
+    HSRP & Hot Standby Router Protocol \\ \hline
+    IKE & Internet Key Exchange \\ \hline
+    IPsec & Internet Protocol Security \\ \hline
+    ISP & Internet Service Provider -- nhà cung cấp dịch vụ Internet \\ \hline
+    KDS & Kitchen Display System -- màn hình pha chế \\ \hline
+    LAN & Local Area Network -- mạng cục bộ \\ \hline
+    MTU & Maximum Transmission Unit \\ \hline
+    MSS & Maximum Segment Size \\ \hline
+    NAT & Network Address Translation \\ \hline
+    NTP & Network Time Protocol \\ \hline
+    NVR & Network Video Recorder -- đầu ghi hình mạng \\ \hline
+    OSPF & Open Shortest Path First \\ \hline
+    PoE & Power over Ethernet -- cấp nguồn qua Ethernet \\ \hline
+    POS & Point of Sale -- hệ thống bán hàng \\ \hline
+    QoS & Quality of Service -- chất lượng dịch vụ \\ \hline
+    RTT & Round-Trip Time -- thời gian khứ hồi \\ \hline
+    SNMP & Simple Network Management Protocol \\ \hline
+    SSH & Secure Shell \\ \hline
+    STP & Spanning Tree Protocol \\ \hline
+    VLAN & Virtual Local Area Network -- mạng LAN ảo \\ \hline
+    VLSM & Variable Length Subnet Mask \\ \hline
+    VPN & Virtual Private Network -- mạng riêng ảo \\ \hline
+    WAN & Wide Area Network -- mạng diện rộng \\ \hline
+\end{longtable}
+
+% Tóm tắt đóng góp của từng thành viên
 \clearpage
-\pagenumbering{arabic}
+\input{chapters/pccv}
 
-% --- GIAI ĐOẠN 1: PHÂN TÍCH VÀ THIẾT KẾ ---
-\include{chapters/chuong1_tong_quan}
-\include{chapters/chuong2_co_so_ly_luan}
-\include{chapters/chuong3_thiet_ke_logic}
-\include{chapters/chuong4_thiet_ke_chi_tiet}
-
-% --- GIAI ĐOẠN 2: CÀI ĐẶT, MÔ PHỎNG VÀ TỐI ƯU ---
-\include{chapters/chuong5_cai_dat_mo_phong}
-\include{chapters/chuong6_toi_uu_hoan_thien}
-
-% =====================================================================
-% PHỤ LỤC
-% =====================================================================
-\appendix
-\include{appendices/phu_luc_ke_hoach_nhat_ky}
+\clearpage
+% giu dung thu tu danh so tai lieu tham khao cua ban nhom
+\nocite{r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21}
+\setcounter{table}{0}
+\input{chapters/chuong1_tong_quan}
+\clearpage
+\input{chapters/chuong2_co_so_ly_luan}
+\clearpage
+\input{chapters/chuong3_thiet_ke_logic}
+\clearpage
+\input{chapters/chuong4_thiet_ke_chi_tiet}
+\clearpage
+\input{chapters/chuong5_cai_dat_mo_phong}
+\clearpage
+\input{chapters/chuong6_toi_uu_hoan_thien}
+\clearpage
+\input{chapters/ket_luan}
 
 % =====================================================================
 % TÀI LIỆU THAM KHẢO
 % =====================================================================
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \bibliographystyle{IEEEtran}
+\singlespacing
 \bibliography{references}
+
+% =====================================================================
+% PHỤ LỤC
+% =====================================================================
+\clearpage
+\doublespacing
+\appendix
+\input{appendices/phu_luc_ke_hoach_nhat_ky}
 
 \end{document}

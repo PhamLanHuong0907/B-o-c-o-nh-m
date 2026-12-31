@@ -1,245 +1,382 @@
-\chapter{Tổng quan và phát biểu bài toán}
+\chapter{Phát biểu bài toán}
 \label{ch:tong-quan}
 
-% =====================================================================
-\section{Phương pháp thiết kế mạng}
-\label{sec:phuong-phap-thiet-ke}
+\section{Giới thiệu doanh nghiệp và hiện trạng}
 
-Đề tài áp dụng phương pháp thiết kế mạng từ trên xuống (Top-Down) theo hướng dẫn của Oppenheimer \cite{oppenheimer2011topdown}. Quá trình thiết kế bắt đầu từ phân tích nghiệp vụ, đối tượng sử dụng và luồng dữ liệu ứng dụng, sau đó mới triển khai thiết kế logic, thiết kế vật lý, mô phỏng và kiểm thử.
+\subsection{Tổng quan về doanh nghiệp}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{hinh1_1_phuong_phap_top_down}
-    \caption{Quy trình thiết kế mạng theo phương pháp Top-Down}
-    \label{fig:phuong-phap-top-down}
-\end{figure}
+Highlands Coffee là thương hiệu kinh doanh cà phê, trà và các sản phẩm đồ ăn, được thành lập vào năm 1999 tại Việt Nam. Trải qua quá trình hình thành và phát triển, Highlands Coffee đã xây dựng hệ thống cửa hàng trên nhiều tỉnh, thành phố, phục vụ khách hàng thông qua các hình thức dùng tại chỗ, mua mang đi và giao hàng trực tuyến \cite{r1}.
 
-Quy trình thực hiện gồm sáu bước như thể hiện ở Hình~\ref{fig:phuong-phap-top-down}:
-\begin{enumerate}
-    \item \textbf{Xác định mục tiêu và phân tích yêu cầu:} Phân tích nghiệp vụ (quy trình, đối tượng sử dụng, ứng dụng), phân tích hệ thống (quy mô, thiết bị đầu cuối, luồng dữ liệu) và xác định yêu cầu kỹ thuật (hiệu năng, băng thông, bảo mật, dự phòng, mở rộng và chi phí).
-    \item \textbf{Thiết kế logic:} Xây dựng kiến trúc mạng WAN và LAN, phân vùng VLAN, quy hoạch địa chỉ IP, định tuyến, bảo mật, QoS, dự phòng và quản trị mạng.
-    \item \textbf{Thiết kế vật lý và dự toán:} Lựa chọn thiết bị và đường truyền, lập sơ đồ kết nối vật lý, ma trận đấu nối, danh mục thiết bị (BOM) và dự toán chi phí.
-    \item \textbf{Triển khai và cấu hình:} Xây dựng mô hình mô phỏng, cấu hình các thiết bị mạng và dịch vụ mạng theo thiết kế.
-    \item \textbf{Kiểm thử và đánh giá:} Xây dựng kịch bản kiểm thử, thu thập kết quả và đối chiếu với yêu cầu ban đầu. Nếu chưa đạt, phân tích nguyên nhân và điều chỉnh thiết kế hoặc cấu hình ở bước tương ứng.
-    \item \textbf{Tối ưu và hoàn thiện phương án:} Hoàn thiện hồ sơ thiết kế mạng, mô hình mô phỏng, báo cáo kiểm thử và đề xuất triển khai.
-\end{enumerate}
+Cùng với quá trình mở rộng quy mô, Highlands Coffee từng bước ứng dụng công nghệ thông tin vào hoạt động kinh doanh và quản lý. Theo nghiên cứu tình huống do Dcorp Technology Corporation công bố, năm 2025, doanh nghiệp triển khai hệ thống vận hành mới tại 850 cửa hàng trong vòng 7 tuần, tích hợp các nghiệp vụ bán hàng, pha chế, thanh toán, quản lý kho và báo cáo tập trung \cite{r2}.
 
-% =====================================================================
-\section{Phân tích nghiệp vụ}
-\label{sec:phan-tich-nghiep-vu}
+Theo báo cáo kết quả kinh doanh của Jollibee Group, tính đến cuối năm 2025, Highlands Coffee có 985 cửa hàng, chủ yếu tại Việt Nam \cite{r3}. Đến năm 2026, quy mô chuỗi đã vượt mốc 1.000 cửa hàng \cite{r2}.
 
-\subsection{Bối cảnh và quy mô doanh nghiệp}
-\label{subsec:boi-canh-quy-mo}
+Trong phạm vi đề tài, nhóm xây dựng kịch bản thiết kế gồm một trụ sở chính và 1.007 cửa hàng, trong đó lấy 850 cửa hàng làm quy mô ban đầu và 157 cửa hàng làm quy mô mở rộng. Đây là giả định phục vụ tính toán, quy hoạch và đánh giá khả năng mở rộng của hệ thống mạng, không phải số lượng cửa hàng thực tế của doanh nghiệp tại một thời điểm xác định.
 
-Highlands Coffee là chuỗi doanh nghiệp kinh doanh đồ uống có hệ thống cửa hàng phân bố trên toàn quốc. Từ mức dưới 100 cửa hàng trong giai đoạn 2006--2016, số lượng điểm bán tăng nhanh và vượt mốc 1.000 cửa hàng vào giai đoạn 2025--2026 (Hình~\ref{fig:phat-trien-cua-hang}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{hinh1_2_phat_trien_cua_hang}
-    \caption{Sự phát triển số lượng cửa hàng Highlands Coffee giai đoạn 2006--2026}
-    \label{fig:phat-trien-cua-hang}
-\end{figure}
-
-Tính đến giữa năm 2025, chuỗi có \textbf{1.007 cơ sở}, gồm \textbf{850 cơ sở} đã triển khai hệ thống bán hàng POS và \textbf{157 cơ sở} chuẩn bị mở rộng. Hoạt động của chuỗi đặt ra ba nhu cầu kết nối mạng chính:
-\begin{itemize}
-    \item \textbf{Mạng nội bộ cửa hàng (LAN):} Phục vụ bán hàng tại quầy, chuyển đơn tới khu vực pha chế, in hóa đơn và giám sát an ninh tại chỗ.
-    \item \textbf{Mạng kết nối về trụ sở (WAN):} Đồng bộ đơn hàng, doanh thu, tồn kho, đơn trực tuyến, voucher và hỗ trợ quản trị tập trung từ trụ sở chính.
-    \item \textbf{Mạng không dây cho khách hàng:} Cung cấp truy cập Internet qua Wi-Fi tại cửa hàng, tách biệt với mạng nghiệp vụ nội bộ.
-\end{itemize}
+Với đặc thù hoạt động theo mô hình chuỗi, các cửa hàng phân bố tại nhiều khu vực địa lý nhưng cần phối hợp với trụ sở chính trong công tác quản lý bán hàng, kho hàng và vận hành. Điều này đặt ra nhu cầu xây dựng hệ thống mạng có khả năng kết nối ổn định, bảo mật và quản trị tập trung.
 
 \subsection{Đối tượng sử dụng và quy trình nghiệp vụ}
-\label{subsec:doi-tuong-quy-trinh}
 
-Hệ thống phục vụ bốn nhóm đối tượng gồm khách hàng, nhân viên cửa hàng, hệ thống hỗ trợ và bộ phận quản lý tại trụ sở, gắn với hai quy trình nghiệp vụ chính (Hình~\ref{fig:quy-trinh-nghiep-vu}).
+\subsubsection*{a) Đối tượng sử dụng}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{hinh1_3_quy_trinh_nghiep_vu}
-    \caption{Đối tượng sử dụng và hai quy trình nghiệp vụ chính của chuỗi cửa hàng}
-    \label{fig:quy-trinh-nghiep-vu}
-\end{figure}
-
-\begin{enumerate}
-    \item \textbf{Bán hàng tại quầy:} Khách hàng gọi món, thu ngân nhập đơn trên máy POS, đơn hàng được chuyển sang màn hình pha chế KDS để nhân viên thực hiện đồ uống, sau đó khách thanh toán và nhận hóa đơn. Các thiết bị POS, KDS và máy in hóa đơn trao đổi trực tiếp trong mạng LAN cửa hàng nên cần độ trễ thấp và duy trì hoạt động khi mất Internet.
-    \item \textbf{Quản lý tập trung:} Nhân viên cửa hàng ghi nhận giao dịch và cập nhật trạng thái đơn hàng từ POS, KDS, sổ kho và hóa đơn. Dữ liệu được đồng bộ về hệ thống quản trị tập trung và ERP để bộ phận quản lý tại trụ sở theo dõi doanh thu, tồn kho và hoạt động của toàn chuỗi.
-\end{enumerate}
-
-% =====================================================================
-\section{Phân tích hệ thống}
-\label{sec:phan-tich-he-thong}
-
-\subsection{Thống kê thiết bị tại cửa hàng và trụ sở chính}
-\label{subsec:thong-ke-thiet-bi}
-
-Số liệu giả định về thiết bị đầu cuối tại một cửa hàng tiêu chuẩn và tại trụ sở chính được tổng hợp trong Bảng~\ref{tab:thiet-bi-cua-hang} và Bảng~\ref{tab:thiet-bi-tru-so}, làm căn cứ quy hoạch địa chỉ IP, tính băng thông và chọn thiết bị.
+Hệ thống mạng của Highlands Coffee phục vụ nhiều nhóm đối tượng với chức năng, nhu cầu kết nối và phạm vi sử dụng tài nguyên khác nhau.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.2cm}|L{9.2cm}|R{2.2cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Nhóm thiết bị} & \textbf{Thành phần} & \textbf{Số lượng} \\ \hline
-        Bán hàng & POS, máy in hóa đơn, bảng thực đơn LED và bảng hiển thị thứ tự đơn hàng & 4 \\ \hline
-        Pha chế & Màn hình pha chế (KDS) & 2 \\ \hline
-        Thanh toán & Thiết bị thanh toán thẻ (EDC) & 1 \\ \hline
-        Quản lý & Máy tính xách tay quản lý & 1 \\ \hline
-        Giám sát & Camera IP & 3 \\ \hline
-        Giám sát & Đầu ghi hình (NVR) & 1 \\ \hline
-        \multicolumn{2}{|l|}{\textbf{Tổng cộng}} & \textbf{12} \\ \hline
-    \end{tabular}
-    \caption{Thống kê thiết bị đầu cuối tại một cửa hàng tiêu chuẩn}
-    \label{tab:thiet-bi-cua-hang}
+\centering\singlespacing\small
+\caption{Các đối tượng sử dụng hệ thống mạng}\label{tab:1-1}
+\begin{tabular}{|L{2.53cm}|L{6.70cm}|L{5.27cm}|}
+\hline
+\textbf{Đối tượng} & \textbf{Nghiệp vụ chính} & \textbf{Nhu cầu kết nối} \\ \hline
+Nhân viên thu ngân & Tiếp nhận đơn hàng, thanh toán, xuất hóa đơn & Sử dụng POS, máy in, KDS và dịch vụ thanh toán \\ \hline
+Nhân viên pha chế & Tiếp nhận và xử lý đơn hàng & Nhận thông tin đơn hàng từ hệ thống bán hàng \\ \hline
+Quản lý cửa hàng & Theo dõi doanh thu, tồn kho và vận hành & Truy cập hệ thống quản lý và báo cáo \\ \hline
+Khách hàng & Đặt hàng, thanh toán và sử dụng Wi-Fi & Truy cập Internet và dịch vụ khách hàng \\ \hline
+Nhân viên trụ sở & Quản lý kinh doanh, tài chính, hàng hóa và hoạt động toàn chuỗi & Truy cập dữ liệu và ứng dụng nghiệp vụ tập trung \\ \hline
+Bộ phận IT & Quản trị, giám sát và xử lý sự cố & Truy cập hệ thống quản trị và thiết bị mạng \\ \hline
+\end{tabular}
 \end{table}
 
-Mỗi cửa hàng tiêu chuẩn có 12 thiết bị đầu cuối cố định, gồm 8 thiết bị nghiệp vụ và 4 thiết bị giám sát, chưa tính thiết bị cá nhân của khách hàng dùng Wi-Fi.
+\subsubsection*{b) Các hệ thống nghiệp vụ}
+
+Theo thông tin từ Dcorp, nền tảng vận hành của Highlands Coffee sử dụng hệ thống R-Keeper POS kết hợp với các ứng dụng và dịch vụ hỗ trợ quản lý chuỗi cửa hàng \cite{r2}.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.6cm}|L{8.8cm}|R{2.2cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Nhóm / thiết bị} & \textbf{Thành phần hoặc chức năng} & \textbf{Số lượng} \\ \hline
-        Văn phòng & Thiết bị văn phòng & 300 \\ \hline
-        Server 1 & Quản lý tài khoản, DNS, DHCP, NTP & 1 \\ \hline
-        Server 2 & Lưu trữ và chia sẻ tệp & 1 \\ \hline
-        Server 3 & Tích hợp POS, tồn kho, voucher và báo cáo & 1 \\ \hline
-        Server 4 & Giám sát và quản trị mạng & 1 \\ \hline
-        Server 5 & Sao lưu và dịch vụ nội bộ khác & 1 \\ \hline
-        Giám sát & Camera IP & 10 \\ \hline
-        \multicolumn{2}{|l|}{\textbf{Tổng cộng}} & \textbf{315} \\ \hline
-    \end{tabular}
-    \caption{Thống kê thiết bị đầu cuối tại trụ sở chính}
-    \label{tab:thiet-bi-tru-so}
+\centering\singlespacing\small
+\caption{Các hệ thống nghiệp vụ của Highlands Coffee}\label{tab:1-2}
+\begin{tabular}{|L{5.63cm}|L{9.35cm}|}
+\hline
+\textbf{Hệ thống} & \textbf{Chức năng} \\ \hline
+R-Keeper POS & Tiếp nhận đơn hàng và ghi nhận giao dịch bán hàng \\ \hline
+Kitchen Display System (KDS) & Hiển thị yêu cầu pha chế và hỗ trợ xử lý đơn hàng \\ \hline
+Order Queue Board & Hiển thị thứ tự và trạng thái đơn hàng \\ \hline
+SkyInvoice & Hỗ trợ xử lý hóa đơn điện tử \\ \hline
+SkyStoreHouse & Quản lý hàng hóa và tồn kho \\ \hline
+Microsoft Dynamics 365 & Hỗ trợ quản lý nguồn lực doanh nghiệp \\ \hline
+Payment Integration & Tích hợp các dịch vụ thanh toán \\ \hline
+Online Order Integration & Tích hợp đơn hàng từ các kênh trực tuyến \\ \hline
+Voucher Management & Quản lý ưu đãi và voucher \\ \hline
+Realtime Reporting & Tổng hợp và cung cấp báo cáo theo thời gian thực \\ \hline
+\end{tabular}
 \end{table}
 
-Trụ sở chính có 315 thiết bị đầu cuối theo cấu hình cơ sở, chưa tính các thiết bị hạ tầng mạng và điểm phát Wi-Fi phục vụ thiết bị di động của nhân viên và khách.
+Việc tích hợp nhiều hệ thống nghiệp vụ làm phát sinh nhu cầu trao đổi dữ liệu giữa các thiết bị trong cửa hàng, hệ thống quản lý trung tâm và các nhà cung cấp dịch vụ bên ngoài.
 
-\subsection{Sơ đồ luồng trao đổi dữ liệu toàn chuỗi cửa hàng}
-\label{subsec:luong-du-lieu}
+\subsubsection*{c) Quy trình nghiệp vụ}
 
-Luồng trao đổi dữ liệu trong toàn hệ thống được chia thành ba nhóm theo phạm vi truyền dẫn (Hình~\ref{fig:luong-du-lieu}).
+Hoạt động của chuỗi cửa hàng được phân tích thành bốn nhóm quy trình chính:
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.95\textwidth]{hinh1_4_luong_du_lieu}
-    \caption{Sơ đồ luồng trao đổi dữ liệu toàn chuỗi cửa hàng}
-    \label{fig:luong-du-lieu}
-\end{figure}
+\begin{itemize}
+\item \textbf{Bán hàng tại cửa hàng:} Nhân viên tiếp nhận đơn hàng trên POS, chuyển thông tin đơn hàng tới KDS, thực hiện pha chế, thanh toán và cung cấp hóa đơn cho khách hàng. Phần lớn quá trình trao đổi giữa POS, KDS và máy in diễn ra trong mạng nội bộ cửa hàng.
+\item \textbf{Đặt hàng trực tuyến:} Khách hàng có thể đặt món trước thông qua ứng dụng HighlandsĐi, website hoặc các nền tảng giao hàng như Grab, ShopeeFood và các đối tác khác. Thông tin đơn hàng được chuyển tới cửa hàng để tiếp nhận và xử lý \cite{r4}.
+\item \textbf{Thanh toán:} Highlands Coffee hỗ trợ nhiều phương thức thanh toán, bao gồm tiền mặt, thẻ ngân hàng, mã VietQR và ví điện tử, tùy theo cửa hàng và kênh đặt hàng. Các giao dịch điện tử phát sinh nhu cầu kết nối tới nhà cung cấp dịch vụ thanh toán \cite{r5}.
+\item \textbf{Quản lý tập trung:} Dữ liệu bán hàng, hàng hóa, chương trình ưu đãi và báo cáo từ các cửa hàng được tổng hợp để phục vụ hoạt động theo dõi, điều hành và ra quyết định của doanh nghiệp.
+\end{itemize}
 
-\begin{enumerate}
-    \item \textbf{Giữa cửa hàng và trụ sở chính (hai chiều qua VPN):}
-    \begin{itemize}
-        \item Máy POS và máy tính quản lý tại từng cửa hàng gửi đơn hàng, doanh thu và tồn kho về Server 3 tại trụ sở, đồng thời nhận đơn trực tuyến, voucher và báo cáo.
-        \item Đầu ghi NVR tại cửa hàng truyền hình ảnh tới máy tính bộ phận IT tại trụ sở khi có yêu cầu xem từ xa được cấp quyền.
-    \end{itemize}
-    \item \textbf{Trong nội bộ cửa hàng (cục bộ qua LAN):}
-    \begin{itemize}
-        \item Máy POS gửi phiếu món tới màn hình KDS và gửi lệnh in tới máy in hóa đơn.
-        \item Các camera IP ghi hình liên tục về đầu ghi NVR đặt tại cửa hàng. Các luồng này không đi qua đường truyền về trụ sở.
-    \end{itemize}
-    \item \textbf{Từ cửa hàng ra dịch vụ bên ngoài (hai chiều qua Internet):}
-    \begin{itemize}
-        \item Thiết bị thanh toán thẻ (EDC) kết nối đơn vị thanh toán.
-        \item Máy POS kết nối dịch vụ hóa đơn điện tử.
-        \item Máy tính quản lý trao đổi dữ liệu với hệ thống ERP trên đám mây (Dynamics 365).
-        \item Thiết bị của khách hàng truy cập Internet qua Wi-Fi khách.
-    \end{itemize}
-\end{enumerate}
+\subsection{Thống kê thiết bị trong hệ thống}
 
-\subsection{Đặc điểm lưu lượng mạng}
-\label{subsec:dac-diem-luu-luong}
+Do không có điều kiện khảo sát trực tiếp hạ tầng mạng của Highlands Coffee, nhóm xây dựng mô hình thiết bị giả định dựa trên đặc điểm nghiệp vụ và quy mô của chuỗi cửa hàng.
 
-Bảng~\ref{tab:dac-diem-luu-luong} tổng hợp đặc điểm băng thông, chu kỳ tăng tải và đường đi của bảy nhóm lưu lượng chính trong hệ thống.
+\subsubsection*{a) Thiết bị tại cửa hàng}
+
+Mỗi cửa hàng tiêu chuẩn được giả định có 16 thiết bị vật lý, bao gồm thiết bị nghiệp vụ và thiết bị phục vụ kết nối mạng.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{2.4cm}|L{4.3cm}|L{4.7cm}|L{2.6cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Nhóm lưu lượng} & \textbf{Đánh giá lưu lượng mạng} & \textbf{Tần suất và thời điểm tăng tải} & \textbf{Qua WAN cố định?} \\ \hline
-        POS và KDS & Lưu lượng thấp (KDS yêu cầu tối thiểu 512~kbps trong LAN \cite{epson-kds}), nhạy với độ trễ. & Tập trung vào ba khung giờ cao điểm: 07:00--08:30, 11:30--13:00 và 17:00--19:00 \cite{hanoidep-highlands}. & Không, xử lý trong LAN. \\ \hline
-        Thanh toán & Lưu lượng thấp; tham chiếu từ Square là dưới 10~kb/giao dịch thường \cite{square-data-plans}. & Tăng trong ba khung giờ cao điểm; tăng thêm khi phát sinh giao dịch thử lại. & Có, trừ khi dùng SIM riêng. \\ \hline
-        Hóa đơn điện tử & Phát sinh theo đợt giao dịch. & Khi xuất ngay tại quầy, tần suất tăng theo số giao dịch thanh toán \cite{dcorp-saint-honore}. & Có, nếu dùng dịch vụ đám mây. \\ \hline
-        Đồng bộ bán hàng & Tăng khi đơn tại quầy và đơn trực tuyến phát sinh cùng lúc. & Cập nhật báo cáo thời gian thực \cite{dcorp-highlands}, mật độ cao vào giờ cao điểm. & Có, qua VPN về trụ sở. \\ \hline
-        ERP và tồn kho & Biến động, tăng cao khi xử lý lô lớn hoặc truy xuất báo cáo nhiều dữ liệu \cite{ms-d365-sysreq}. & Truy vấn gián đoạn; chu kỳ lô tồn kho tham khảo của Dynamics 365 Commerce là 1 giờ \cite{ms-d365-inventory}. & Có, qua Internet tới ERP. \\ \hline
-        Camera IP & Lưu lượng lớn khi truyền video, tùy tốc độ bit và số luồng \cite{axis-rate-control}. & Ghi liên tục trong LAN; lưu lượng WAN chỉ phát sinh trong phiên xem từ xa. & Chỉ khi xem từ xa. \\ \hline
-        Wi-Fi khách & Duyệt web nhẹ khoảng 0,5~Mbps; video 1080p từ 2--5~Mbps mỗi thiết bị \cite{cisco-high-density-wifi}. & Kéo dài sau đợt gọi món nếu khách ở lại xem video hoặc tải tệp. & Có, khi truy cập Internet. \\ \hline
-    \end{tabular}
-    \caption{Đặc điểm bảy nhóm lưu lượng mạng chính của hệ thống}
-    \label{tab:dac-diem-luu-luong}
+\centering\singlespacing\small
+\caption{Thống kê thiết bị tại một cửa hàng tiêu chuẩn}\label{tab:1-3}
+\begin{tabular}{|L{1.08cm}|L{3.78cm}|L{1.84cm}|L{7.34cm}|}
+\hline
+\textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} & \textbf{Chức năng} \\ \hline
+1 & Máy POS & 1 & Tiếp nhận đơn hàng và quản lý giao dịch \\ \hline
+2 & Máy in hóa đơn & 1 & In hóa đơn bán hàng \\ \hline
+3 & Màn hình LED Menu & 1 & Hiển thị danh mục sản phẩm \\ \hline
+4 & Order Queue Board & 1 & Hiển thị trạng thái đơn hàng \\ \hline
+5 & Màn hình KDS & 2 & Tiếp nhận thông tin pha chế \\ \hline
+6 & Thiết bị thanh toán EDC & 1 & Xử lý thanh toán bằng thẻ \\ \hline
+7 & Laptop quản lý & 1 & Quản lý hoạt động cửa hàng \\ \hline
+8 & Camera IP & 3 & Giám sát an ninh \\ \hline
+9 & Đầu ghi hình NVR & 1 & Tiếp nhận và lưu trữ hình ảnh \\ \hline
+10 & Access Point & 1 & Cung cấp kết nối Wi-Fi \\ \hline
+11 & Router & 1 & Kết nối LAN, WAN và Internet \\ \hline
+12 & Switch & 1 & Kết nối các thiết bị nội bộ \\ \hline
+13 & Modem/ONT & 1 & Kết nối với nhà cung cấp đường truyền \\ \hline
+ & \textbf{Tổng cộng} & \textbf{16} &  \\ \hline
+\end{tabular}
 \end{table}
 
-\textbf{Phạm vi tham chiếu của số liệu:} Khung giờ cao điểm \cite{hanoidep-highlands} được ghi nhận tại một chi nhánh cụ thể, chưa đại diện cho toàn chuỗi. Dữ liệu thanh toán \cite{square-data-plans} và hóa đơn điện tử \cite{dcorp-saint-honore} lấy từ các hệ thống có nghiệp vụ tương tự. Chu kỳ đồng bộ tồn kho 1 giờ \cite{ms-d365-inventory} là mốc tham khảo của Dynamics 365 Commerce, chưa xác nhận cấu hình thực tế tại Highlands Coffee. Các tài liệu của Epson \cite{epson-kds}, Microsoft Learn \cite{ms-d365-sysreq}, Axis \cite{axis-rate-control} và Cisco \cite{cisco-high-density-wifi} là tài liệu kỹ thuật của nhà cung cấp, dùng làm căn cứ xác định yêu cầu ở Chương~\ref{ch:phan-tich-yeu-cau}.
+Trong đó, 12 thiết bị phục vụ nghiệp vụ và 4 thiết bị phục vụ hạ tầng mạng. Số lượng này không bao gồm các thiết bị cá nhân của khách hàng sử dụng Wi-Fi.
 
-% =====================================================================
-\section{Các vấn đề mạng thường gặp và phát biểu bài toán}
-\label{sec:phat-bieu-bai-toan}
+Tùy theo quy mô hoạt động, số lượng màn hình KDS của cửa hàng có thể tăng từ 2 lên tối đa 9 và số lượng Access Point có thể tăng từ 1 lên 2. Điều này làm phát sinh nhu cầu mở rộng số lượng cổng kết nối và năng lực phục vụ của mạng nội bộ.
 
-\subsection{Các tình huống sự cố tại cửa hàng và toàn chuỗi}
-\label{subsec:van-de-thuong-gap}
+\subsubsection*{b) Thiết bị tại trụ sở chính}
 
-Hệ thống nhận diện 12 tình huống sự cố mạng điển hình, chia thành 6 tình huống tại cửa hàng (TH1--TH6, Bảng~\ref{tab:van-de-cua-hang}) và 6 tình huống ảnh hưởng toàn chuỗi (TH7--TH12, Bảng~\ref{tab:van-de-toan-chuoi}).
+Trụ sở chính được giả định có 4 tầng, là nơi làm việc của các phòng ban và đặt hệ thống máy chủ phục vụ quản lý tập trung.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.1cm}|L{5.6cm}|L{5.9cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Tình huống sự cố} & \textbf{Dấu hiệu nhận biết} & \textbf{Tác động đến vận hành} \\ \hline
-        TH1. Gián đoạn mạng nội bộ & POS đã gửi đơn nhưng màn hình KDS không nhận được. & Nhân viên pha chế nhận đơn chậm hoặc bỏ sót đồ uống. \\ \hline
-        TH2. Nghẽn đường Internet & Wi-Fi khách và phiên xem camera từ xa chiếm phần lớn băng thông. & Giao dịch thanh toán thẻ và hóa đơn điện tử bị trễ phản hồi. \\ \hline
-        TH3. Mất đường cáp quang & Cửa hàng mất đồng thời Internet và kết nối VPN về trụ sở trên cùng đường truyền. & Đơn trực tuyến và đồng bộ bị gián đoạn; POS và KDS chỉ còn chạy trong LAN. \\ \hline
-        TH4. Xung đột địa chỉ IP & Khi thêm thiết bị mới, máy in hoặc KDS kết nối chập chờn. & Thu ngân phải kiểm tra thủ công phiếu pha chế và hóa đơn chưa in. \\ \hline
-        TH5. Quá tải Wi-Fi & Nhiều khách kết nối làm Wi-Fi chậm dù thiết bị có dây vẫn ổn định. & Khách khó truy cập Internet; máy tính quản lý bị ảnh hưởng nếu dùng chung điểm phát. \\ \hline
-        TH6. Phân quyền truy cập sai & Thiết bị thuộc Wi-Fi khách truy cập được dịch vụ nội bộ. & Dữ liệu bán hàng hoặc thiết bị quản trị có nguy cơ bị truy cập trái phép. \\ \hline
-    \end{tabular}
-    \caption{Các tình huống sự cố mạng thường gặp tại cửa hàng (TH1--TH6)}
-    \label{tab:van-de-cua-hang}
+\centering\singlespacing\small
+\caption{Thống kê thiết bị nghiệp vụ tại trụ sở chính}\label{tab:1-4}
+\begin{tabular}{|L{1.12cm}|L{10.94cm}|L{2.46cm}|}
+\hline
+\textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} \\ \hline
+1 & Thiết bị văn phòng & 300 \\ \hline
+2 & Máy tính quản trị của bộ phận IT & 1 \\ \hline
+3 & Camera IP & 10 \\ \hline
+4 & Đầu ghi hình NVR & 1 \\ \hline
+5 & Máy chủ & 5 \\ \hline
+ & \textbf{Tổng cộng} & \textbf{317} \\ \hline
+\end{tabular}
 \end{table}
+
+Hạ tầng mạng tại trụ sở cần phục vụ các thiết bị trên, đồng thời đảm nhiệm chức năng kết nối với các cửa hàng. Theo phương án thiết kế của nhóm, các thành phần hạ tầng mạng được thống kê như sau:
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.1cm}|L{5.6cm}|L{5.9cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Tình huống sự cố} & \textbf{Dấu hiệu nhận biết} & \textbf{Tác động đến vận hành} \\ \hline
-        TH7. Mất kết nối về trụ sở & Cửa hàng vẫn vào được Internet nhưng không tới được máy chủ trung tâm. & Dữ liệu đơn hàng, doanh thu và tồn kho của cửa hàng không đồng bộ về trụ sở. \\ \hline
-        TH8. Trùng dải IP giữa các cửa hàng & Khi mở chi nhánh mới, trụ sở không phân biệt được hai mạng đích trùng nhau. & Gói tin nghiệp vụ hoặc lệnh quản trị bị định tuyến sai đích. \\ \hline
-        TH9. Quá tải tại trụ sở & Nhiều cửa hàng đồng bộ đồng thời trong khi trụ sở đang xem camera từ xa. & Nhiều chi nhánh chờ đồng bộ; báo cáo toàn chuỗi cập nhật chậm. \\ \hline
-        TH10. Lỗi đường truyền hoặc router biên & Nhiều cửa hàng mất kết nối cùng lúc khi một đường chính hoặc router biên gặp lỗi. & Dịch vụ trung tâm bị gián đoạn nếu đường dự phòng không hoạt động hoặc thiếu dung lượng. \\ \hline
-        TH11. Truy cập chéo giữa các chi nhánh & Thiết bị tại một cửa hàng truy cập được mạng của cửa hàng khác. & Sự cố bảo mật tại một điểm có nguy cơ lan sang các điểm khác. \\ \hline
-        TH12. Thiếu giám sát tập trung & Bộ phận IT chỉ biết sự cố khi nhân viên cửa hàng báo lỗi. & Khó khoanh vùng lỗi thuộc cửa hàng hay trụ sở; tăng thời gian và chi phí xử lý. \\ \hline
-    \end{tabular}
-    \caption{Các tình huống sự cố mạng ảnh hưởng toàn chuỗi (TH7--TH12)}
-    \label{tab:van-de-toan-chuoi}
+\centering\singlespacing\small
+\caption{Thống kê thiết bị mạng tại trụ sở chính}\label{tab:1-5}
+\begin{tabular}{|L{1.12cm}|L{10.94cm}|L{2.46cm}|}
+\hline
+\textbf{STT} & \textbf{Thiết bị} & \textbf{Số lượng} \\ \hline
+1 & Router biên & 2 \\ \hline
+2 & Switch Core & 2 \\ \hline
+3 & Switch Distribution & 2 \\ \hline
+4 & Switch Access & 8 \\ \hline
+5 & Switch kết nối máy chủ & 1 \\ \hline
+6 & Access Point & 12 \\ \hline
+7 & Modem/ONT & 2 \\ \hline
+ & \textbf{Tổng cộng} & \textbf{29} \\ \hline
+\end{tabular}
 \end{table}
 
-\subsection{Phát biểu các bài toán thiết kế mạng đặt ra}
-\label{subsec:phat-bieu-6-bai-toan}
+Trụ sở chính có tổng cộng 346 thiết bị vật lý theo mô hình thiết kế, chưa tính thiết bị cá nhân sử dụng Wi-Fi, vật tư kết nối và các thành phần phần mềm chạy dưới dạng máy ảo.
 
-Từ 12 tình huống sự cố trên, đề tài tổng hợp sáu bài toán thiết kế mạng cần giải quyết (BT01--BT06, Bảng~\ref{tab:muc-tieu-bai-toan}).
+Trong đó, số lượng kết nối thiết bị cần phục vụ tại lớp Access là 324, bao gồm 300 thiết bị văn phòng, 1 máy tính IT, 10 camera IP, 1 NVR và 12 Access Point. Năm máy chủ được tổ chức thành một nhóm riêng.
+
+\subsubsection*{c) Hệ thống máy chủ}
+
+Để phục vụ các nghiệp vụ tập trung, nhóm giả định trụ sở chính có 5 máy chủ với các vai trò sau:
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.5cm}|L{4.5cm}|L{6.6cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Bài toán} & \textbf{Tình huống liên quan} & \textbf{Mục tiêu kỹ thuật cần giải quyết} \\ \hline
-        BT01. Kết nối mạng toàn chuỗi cửa hàng & TH1, TH7 (gián đoạn truyền đơn nội bộ hoặc đồng bộ về trụ sở). & Chuyển tiếp chính xác phiếu pha chế trong LAN và duy trì kênh đồng bộ giữa toàn bộ cửa hàng với máy chủ trung tâm. \\ \hline
-        BT02. Quy hoạch địa chỉ và mở rộng mạng & TH4, TH8 (xung đột IP thiết bị hoặc trùng mạng chi nhánh). & Phân hoạch địa chỉ theo cấp bậc để thêm thiết bị và mở cửa hàng mới mà không ảnh hưởng các điểm đang hoạt động. \\ \hline
-        BT03. Duy trì chất lượng giao dịch giờ cao điểm & TH2, TH5, TH9 (nghẽn băng thông tại cửa hàng và trụ sở). & Phân bổ băng thông và ưu tiên lưu lượng để giao dịch bán hàng phản hồi ổn định khi Wi-Fi khách và camera tăng tải. \\ \hline
-        BT04. Bảo mật dữ liệu và kiểm soát truy cập & TH6, TH11 (truy cập trái phép từ mạng khách hoặc truy cập chéo chi nhánh). & Phân tách vùng mạng, mã hóa kết nối liên điểm, chỉ cho phép các luồng hợp lệ và kiểm chứng các luồng bị chặn. \\ \hline
-        BT05. Duy trì dịch vụ và phục hồi sự cố & TH3, TH10 (đứt cáp cửa hàng hoặc lỗi router biên, ISP trụ sở). & Xác định dịch vụ duy trì khi mất kết nối WAN và thiết lập cơ chế dự phòng khôi phục giao dịch trong ngưỡng thời gian cho phép. \\ \hline
-        BT06. Quản trị tập trung và kiểm soát chi phí & TH12 (phát hiện sự cố muộn, khó khoanh vùng nguyên nhân). & Giám sát và cảnh báo tập trung để định vị nhanh điểm sự cố, đồng thời kiểm soát chi phí đầu tư và vận hành khi mở rộng chuỗi. \\ \hline
-    \end{tabular}
-    \caption{Tổng hợp sáu bài toán thiết kế mạng và mục tiêu kỹ thuật cần giải quyết}
-    \label{tab:muc-tieu-bai-toan}
+\centering\singlespacing\small
+\caption{Phân công chức năng máy chủ tại trụ sở chính}\label{tab:1-6}
+\begin{tabular}{|L{1.84cm}|L{13.14cm}|}
+\hline
+\textbf{Máy chủ} & \textbf{Chức năng} \\ \hline
+Server 1 & Quản lý tài khoản, cung cấp dịch vụ DNS, DHCP và NTP \\ \hline
+Server 2 & Lưu trữ và chia sẻ tệp \\ \hline
+Server 3 & Tích hợp dữ liệu POS, kho hàng, đơn trực tuyến, voucher và báo cáo \\ \hline
+Server 4 & Giám sát mạng, thu thập nhật ký và quản lý mạng không dây \\ \hline
+Server 5 & Sao lưu, cung cấp dịch vụ nội bộ và hỗ trợ dự phòng quản lý mạng không dây \\ \hline
+\end{tabular}
 \end{table}
 
-Sáu bài toán này là căn cứ trực tiếp để xác định các yêu cầu kỹ thuật cụ thể tại Chương~\ref{ch:phan-tich-yeu-cau}.
+Các chức năng trên được xác định theo mô hình giả định của đề tài. Microsoft Dynamics 365 được xem là dịch vụ đám mây, không cần bố trí máy chủ vật lý riêng tại trụ sở.
+
+\subsection{Luồng trao đổi dữ liệu}
+
+Dựa trên các nghiệp vụ đã phân tích, hệ thống có ba nhóm luồng dữ liệu chính: trao đổi trong mạng nội bộ cửa hàng, trao đổi giữa cửa hàng và trụ sở chính, và trao đổi với các hệ thống bên ngoài thông qua Internet.
+
+{\singlespacing\small
+\begin{longtable}{|L{2.86cm}|L{3.29cm}|L{4.38cm}|L{3.52cm}|}
+\caption{Các luồng trao đổi dữ liệu trong hệ thống}\label{tab:1-7} \\
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Nội dung trao đổi} & \textbf{Phạm vi} \\ \hline
+\endfirsthead
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Nội dung trao đổi} & \textbf{Phạm vi} \\ \hline
+\endhead
+POS & KDS & Thông tin đơn hàng, yêu cầu pha chế & LAN \\ \hline
+POS & Máy in & Thông tin hóa đơn & LAN \\ \hline
+KDS & KDS & Thông tin phối hợp xử lý đơn hàng & LAN \\ \hline
+Camera IP & NVR & Dữ liệu hình ảnh giám sát & LAN \\ \hline
+POS & Server 3 & Dữ liệu bán hàng và doanh thu & WAN \\ \hline
+Hệ thống nghiệp vụ cửa hàng & Server 3 & Thông tin tồn kho, đơn trực tuyến, voucher và báo cáo & WAN \\ \hline
+Laptop quản lý & Hệ thống tại trụ sở & Dữ liệu quản lý và báo cáo nội bộ & WAN \\ \hline
+Bộ phận IT & Thiết bị mạng cửa hàng & Thông tin cấu hình và giám sát & WAN \\ \hline
+Bộ phận IT & NVR & Dữ liệu hình ảnh khi giám sát từ xa & WAN \\ \hline
+Laptop quản lý & Microsoft Dynamics 365 & Dữ liệu quản lý nguồn lực & Internet \\ \hline
+Thiết bị thanh toán & Nhà cung cấp dịch vụ thanh toán & Yêu cầu và kết quả giao dịch & Internet hoặc mạng di động \\ \hline
+Thiết bị nghiệp vụ & Nhà cung cấp hóa đơn điện tử & Dữ liệu hóa đơn & Internet, nếu sử dụng dịch vụ đám mây \\* \hline
+Thiết bị khách hàng & Internet & Lưu lượng truy cập Wi-Fi & Internet \\* \hline
+\end{longtable}
+}
+
+Các hướng kết nối trên thể hiện mô hình trao đổi dữ liệu giả định của đề tài, không phải sơ đồ tích hợp nội bộ đã được Highlands Coffee công bố.
+
+Việc xác định rõ nguồn, đích và phạm vi truyền tải của từng luồng dữ liệu là cơ sở để phân tích yêu cầu kết nối, bảo mật và hiệu năng.
+
+\section{Vấn đề cần giải quyết}
+
+\subsection{Các tình huống sự cố tại cửa hàng}
+
+Trong quá trình vận hành, hệ thống mạng tại cửa hàng có thể gặp các sự cố ảnh hưởng trực tiếp đến hoạt động bán hàng và phục vụ khách hàng.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các tình huống sự cố tại cửa hàng}\label{tab:1-8}
+\begin{tabular}{|L{1.19cm}|L{2.92cm}|L{4.64cm}|L{5.29cm}|}
+\hline
+\textbf{Mã} & \textbf{Tình huống} & \textbf{Dấu hiệu nhận biết} & \textbf{Ảnh hưởng} \\ \hline
+TH1 & Gián đoạn mạng nội bộ & POS đã gửi đơn nhưng KDS không nhận được & Nhân viên pha chế tiếp nhận đơn chậm hoặc bỏ sót đơn \\ \hline
+TH2 & Nghẽn đường truyền Internet & Wi-Fi khách và camera từ xa cùng tiêu thụ nhiều băng thông & Giao dịch thanh toán và dịch vụ hóa đơn phản hồi chậm \\ \hline
+TH3 & Mất đường truyền cáp quang & Cửa hàng mất Internet và kết nối về trụ sở & Gián đoạn đồng bộ dữ liệu và các dịch vụ trực tuyến \\ \hline
+TH4 & Xung đột địa chỉ IP & Thiết bị kết nối không ổn định sau khi bổ sung thiết bị mới & Gián đoạn hoạt động của POS, KDS hoặc máy in \\ \hline
+TH5 & Wi-Fi quá tải & Nhiều thiết bị kết nối đồng thời, tốc độ truy cập giảm & Ảnh hưởng trải nghiệm khách hàng và thiết bị dùng chung tài nguyên mạng \\ \hline
+TH6 & Phân quyền sai & Thiết bị khách truy cập được tài nguyên nội bộ & Phát sinh nguy cơ truy cập trái phép vào hệ thống nghiệp vụ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Các tình huống sự cố trên toàn chuỗi}
+
+Bên cạnh các sự cố tại một cửa hàng, hệ thống mạng diện rộng còn có thể gặp những vấn đề ảnh hưởng đến nhiều cửa hàng hoặc hoạt động quản lý tập trung.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các tình huống sự cố trên toàn chuỗi}\label{tab:1-9}
+\begin{tabular}{|L{1.40cm}|L{2.70cm}|L{4.97cm}|L{4.97cm}|}
+\hline
+\textbf{Mã} & \textbf{Tình huống} & \textbf{Dấu hiệu nhận biết} & \textbf{Ảnh hưởng} \\ \hline
+TH7 & Mất kết nối về trụ sở & Cửa hàng vẫn truy cập Internet nhưng không kết nối được máy chủ trung tâm & Dữ liệu doanh thu, đơn hàng và tồn kho không được đồng bộ \\ \hline
+TH8 & Trùng dải IP giữa các cửa hàng & Sau khi bổ sung cửa hàng mới, hệ thống không phân biệt được mạng đích & Lỗi định tuyến và truy cập tài nguyên \\ \hline
+TH9 & Quá tải tại trụ sở & Nhiều cửa hàng đồng bộ dữ liệu và truyền tải camera cùng lúc & Báo cáo chậm và giảm chất lượng kết nối \\ \hline
+TH10 & Lỗi đường truyền hoặc router biên & Nhiều cửa hàng mất kết nối với trụ sở đồng thời & Gián đoạn dịch vụ quản lý tập trung \\ \hline
+TH11 & Truy cập chéo giữa các chi nhánh & Thiết bị tại một cửa hàng truy cập được mạng của cửa hàng khác ngoài phạm vi cho phép & Sự cố bảo mật có thể lan rộng sang các địa điểm khác \\ \hline
+TH12 & Thiếu giám sát tập trung & Bộ phận IT chỉ phát hiện sự cố sau khi cửa hàng thông báo & Tăng thời gian phát hiện, khoanh vùng và xử lý sự cố \\ \hline
+\end{tabular}
+\end{table}
+
+Các tình huống TH1--TH12 là những kịch bản rủi ro được nhóm xây dựng để phân tích bài toán thiết kế mạng. Đây không phải các sự cố đã được ghi nhận thực tế tại Highlands Coffee.
+
+\subsection{Phát biểu bài toán}
+
+Từ đặc điểm nghiệp vụ, luồng dữ liệu và các tình huống sự cố đã xác định, đề tài đặt ra sáu bài toán thiết kế mạng.
+
+{\singlespacing\small
+\begin{longtable}{|L{1.40cm}|L{3.13cm}|L{2.27cm}|L{7.24cm}|}
+\caption{Các bài toán thiết kế hệ thống mạng WAN}\label{tab:1-10} \\
+\hline
+\textbf{Mã} & \textbf{Bài toán} & \textbf{Tình huống liên quan} & \textbf{Câu hỏi cần giải quyết} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Bài toán} & \textbf{Tình huống liên quan} & \textbf{Câu hỏi cần giải quyết} \\ \hline
+\endhead
+BT01 & Kết nối cửa hàng, trụ sở và dịch vụ đám mây & TH1, TH7 & Làm thế nào để các luồng dữ liệu nội bộ, dữ liệu về trụ sở và dữ liệu truy cập dịch vụ bên ngoài được truyền đến đúng đích? \\ \hline
+BT02 & Quy hoạch địa chỉ và mở rộng mạng & TH4, TH8 & Làm thế nào để bổ sung thiết bị và cửa hàng mới mà không xảy ra trùng lặp địa chỉ hoặc ảnh hưởng đến các địa điểm đang hoạt động? \\ \hline
+BT03 & Duy trì chất lượng giao dịch trong giờ cao điểm & TH2, TH5, TH9 & Làm thế nào để các dịch vụ bán hàng và thanh toán vẫn hoạt động ổn định khi lưu lượng mạng tăng cao? \\ \hline
+BT04 & Bảo vệ dữ liệu và kiểm soát quyền truy cập & TH6, TH11 & Làm thế nào để bảo vệ dữ liệu truyền tải và bảo đảm mỗi đối tượng chỉ được truy cập những tài nguyên thuộc phạm vi cho phép? \\ \hline
+BT05 & Duy trì dịch vụ và phục hồi sau sự cố & TH3, TH10 & Khi xảy ra lỗi thiết bị hoặc đường truyền, những dịch vụ nào có thể tiếp tục hoạt động và hệ thống có thể phục hồi như thế nào? \\* \hline
+BT06 & Quản trị tập trung và kiểm soát chi phí & TH12 & Làm thế nào để bộ phận IT quản lý, giám sát và xử lý sự cố trên toàn chuỗi, đồng thời kiểm soát chi phí đầu tư và vận hành? \\* \hline
+\end{longtable}
+}
+
+Sáu bài toán trên là cơ sở để xác định các yêu cầu hệ thống, từ đó lựa chọn các phương án thiết kế phù hợp và xây dựng kịch bản kiểm thử tương ứng.
+
+\section{Mục tiêu, phạm vi và giả định}
+
+\subsection{Mục tiêu}
+
+Mục tiêu của đề tài là thiết kế, triển khai mô phỏng và kiểm thử hệ thống mạng WAN cho chuỗi cửa hàng cà phê Highlands Coffee, đáp ứng nhu cầu trao đổi dữ liệu và quản lý giữa trụ sở chính với các cửa hàng.
+
+Đề tài áp dụng phương pháp thiết kế mạng từ trên xuống (Top-Down Network Design).
+
+Các mục tiêu cụ thể bao gồm:
+
+\begin{itemize}
+\item Phân tích đặc điểm nghiệp vụ và xác định những yêu cầu đối với hệ thống mạng toàn chuỗi.
+\item Xây dựng phương án thiết kế mạng phù hợp với quy mô, đặc điểm hoạt động và nhu cầu mở rộng của doanh nghiệp.
+\item Lựa chọn thiết bị và xây dựng dự toán chi phí triển khai hệ thống.
+\item Triển khai mô hình mô phỏng và kiểm thử các tình huống hoạt động bình thường, sự cố, bảo mật, chịu tải và mở rộng.
+\item Đánh giá mức độ đáp ứng của phương án thiết kế đối với các yêu cầu đã xác định.
+\end{itemize}
+
+\subsection{Phạm vi đề tài}
+
+\subsubsection*{a) Phạm vi thiết kế}
+
+Đề tài tập trung thiết kế hệ thống mạng cho một trụ sở chính và 1.007 cửa hàng, được tổ chức theo ba miền Bắc, Trung và Nam.
+
+Hệ thống thiết kế bao gồm:
+
+\begin{itemize}
+\item Mạng LAN tại trụ sở chính.
+\item Mạng LAN tại các cửa hàng.
+\item Mạng WAN kết nối các cửa hàng với trụ sở chính.
+\item Các kết nối tới Internet và dịch vụ bên ngoài doanh nghiệp.
+\item Hệ thống giám sát và quản trị mạng.
+\end{itemize}
+
+\subsubsection*{b) Phạm vi triển khai và kiểm thử}
+
+Quá trình triển khai và kiểm thử hệ thống được thực hiện trên hai môi trường:
+
+\begin{itemize}
+\item \textbf{Cisco Packet Tracer:} Mô phỏng hệ thống mạng gồm một trụ sở chính và ba cửa hàng tại Hà Nội, Đà Nẵng và Thành phố Hồ Chí Minh, đại diện cho ba miền Bắc, Trung và Nam.
+\item Docker, Containerlab và GNS3: Môi trường kiểm thử container trên Linux có quy mô dự kiến 38 nút theo giả định của nhóm, cần đối chiếu với mô hình triển khai thực tế. Môi trường sử dụng Containerlab và sơ đồ trực quan GNS3 để kiểm thử chức năng giao thức, khả năng phục hồi, bảo mật và hiệu năng. Khả năng mở rộng định tuyến được kiểm thử bằng cách đưa 1.007 mạng cửa hàng vào OSPF; không triển khai đồng thời 1.007 router và toàn bộ đường hầm VPN tương ứng.
+\end{itemize}
+
+Đề tài không triển khai trên hạ tầng thực tế của Highlands Coffee, không phát triển các phần mềm nghiệp vụ và không sử dụng dữ liệu giao dịch thực tế của khách hàng.
+
+\subsection{Các giả định của đề tài}
+
+Do chưa có tài liệu công khai đầy đủ về hạ tầng mạng, số lượng thiết bị và lưu lượng vận hành thực tế của Highlands Coffee, nhóm thống nhất các giả định đầu vào nhằm bảo đảm tính khả thi của bài toán.
+
+\subsubsection*{a) Giả định về quy mô và thiết bị}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các giả định về quy mô hệ thống}\label{tab:1-11}
+\begin{tabular}{|L{10.41cm}|L{4.57cm}|}
+\hline
+\textbf{Thông số} & \textbf{Giá trị giả định} \\ \hline
+Số trụ sở chính & 1 \\ \hline
+Số cửa hàng ban đầu & 850 \\ \hline
+Số cửa hàng mở rộng & 157 \\ \hline
+Tổng số cửa hàng trong phạm vi thiết kế & 1.007 \\ \hline
+Số miền quản lý & 3 \\ \hline
+Quỹ địa chỉ dự kiến cho mỗi miền & Tối đa 1.024 cửa hàng \\ \hline
+Số tầng tại trụ sở & 4 \\ \hline
+Số thiết bị vật lý tại trụ sở & 346 \\ \hline
+Số thiết bị tại cửa hàng tiêu chuẩn & 16 \\ \hline
+Số KDS tại cửa hàng & 2--9 \\ \hline
+Số AP tại cửa hàng & 1--2 \\ \hline
+Số thiết bị khách kết nối Wi-Fi đồng thời tại cửa hàng & 18--30 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{b) Giả định về lưu lượng}
+
+Các giá trị lưu lượng dưới đây được sử dụng làm dữ liệu đầu vào để tính toán băng thông và xây dựng kịch bản kiểm thử.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Dữ liệu lưu lượng giả định}\label{tab:1-12}
+\begin{tabular}{|L{12.50cm}|L{2.48cm}|}
+\hline
+\textbf{Thông số} & \textbf{Giá trị} \\ \hline
+Lưu lượng nghiệp vụ về trụ sở trung bình trong giờ cao điểm của một cửa hàng & 0,5 Mbps \\ \hline
+Lưu lượng nghiệp vụ về trụ sở tại thời điểm tăng tải ngắn & 2 Mbps \\ \hline
+Lưu lượng ERP dự trù tại cửa hàng & 1,5 Mbps \\ \hline
+Lưu lượng thanh toán và hóa đơn điện tử & 0,5 Mbps \\ \hline
+Lưu lượng Wi-Fi khách trong kịch bản cơ sở & 10 Mbps \\ \hline
+Lưu lượng một luồng camera 1080p được xem từ xa & 4 Mbps \\ \hline
+Số luồng camera được xem từ xa đồng thời tại trụ sở & 20 \\ \hline
+Chi phí đóng gói GRE/IPsec trong kịch bản tính tải & 25\% \\ \hline
+Lưu lượng Internet dự kiến trên mỗi thiết bị văn phòng đang hoạt động & 1 Mbps \\ \hline
+Hệ số sử dụng Internet đồng thời tại trụ sở & 50\% và 100\% \\ \hline
+\end{tabular}
+\end{table}
+
+Các giá trị này là ước tính của nhóm nhằm xây dựng các kịch bản tải, không phải kết quả đo trên hệ thống thực tế. Việc tính toán băng thông tổng hợp, xác định ngưỡng sử dụng và lựa chọn đường truyền được thực hiện khi phân tích yêu cầu.
+
+\subsubsection*{c) Giả định về kết nối và hoạt động nghiệp vụ}
+
+\begin{itemize}
+\item Trụ sở chính là nơi đặt hệ thống quản lý và tích hợp dữ liệu nghiệp vụ toàn chuỗi.
+\item Các cửa hàng có cơ cấu nghiệp vụ và thiết bị tương đồng, cho phép áp dụng một mô hình mạng cửa hàng mẫu.
+\item Các cửa hàng không có nhu cầu trao đổi dữ liệu nghiệp vụ trực tiếp với nhau.
+\item Trụ sở có khả năng sử dụng hai đường truyền Internet từ hai nhà cung cấp khác nhau.
+\item Cửa hàng thông thường sử dụng một đường truyền Internet cáp quang; cửa hàng trọng yếu có thể bổ sung kết nối LTE/5G độc lập.
+\item Microsoft Dynamics 365 được giả định là dịch vụ đám mây; các dịch vụ thanh toán điện tử được cung cấp bởi hệ thống bên ngoài doanh nghiệp.
+\item Camera IP ghi hình vào đầu ghi tại cửa hàng, chỉ phát sinh lưu lượng WAN khi có nhu cầu xem từ xa.
+\item Các thiết bị POS, KDS và máy in có khả năng duy trì kết nối mạng nội bộ khi mất WAN. Khả năng tiếp tục xử lý giao dịch ngoại tuyến và đồng bộ lại của phần mềm nghiệp vụ cần được xác minh riêng.
+\end{itemize}
+
+Các giả định trên được sử dụng thống nhất trong quá trình phân tích, thiết kế và kiểm thử hệ thống. Kết quả của đề tài phản ánh mức độ đáp ứng của mô hình đối với kịch bản nghiên cứu, không được xem là kết quả đánh giá hạ tầng mạng thực tế của Highlands Coffee.
+

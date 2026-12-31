@@ -1,254 +1,746 @@
-\chapter{Thiết kế chi tiết và lựa chọn thiết bị}
+\chapter{Thiết kế chi tiết}
 \label{ch:thiet-ke-chi-tiet}
 
-% Nội dung Chương 4 (Giai đoạn 1 - Bước 4: Thiết kế chi tiết)
+\section{Lựa chọn thiết bị, giấy phép và đường truyền}
 
-% =====================================================================
-\section{Sơ đồ kết nối vật lý}
-\label{sec:thiet-ke-vat-ly}
+\subsection{Lựa chọn thiết bị tại trụ sở chính}
 
-\subsection{Kết nối tại trụ sở}
-\label{subsec:vat-ly-tru-so}
+Thiết bị mạng tại trụ sở được lựa chọn dựa trên khả năng xử lý lưu lượng, số lượng cổng kết nối, mức độ hỗ trợ các tính năng mạng, khả năng mở rộng và chi phí đầu tư.
 
-Tại trụ sở, mỗi switch Access kết nối với cả DIST1 và DIST2. Switch máy chủ kết nối trực tiếp với CORE1 và CORE2. Tên cổng trong Hình~\ref{fig:vat-ly-tru-so} tương ứng với thiết bị mô phỏng trên Packet Tracer.
+Do Cisco Packet Tracer không hỗ trợ đầy đủ các dòng thiết bị thương mại được đề xuất, nhóm sử dụng các model tương đương về chức năng để xây dựng mô hình mô phỏng.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Lựa chọn thiết bị mạng tại trụ sở chính}\label{tab:4-1}
+\begin{tabular}{|L{2.15cm}|L{3.03cm}|L{2.82cm}|L{1.50cm}|L{4.07cm}|}
+\hline
+\textbf{Vị trí} & \textbf{Model đề xuất} & \textbf{Model mô phỏng} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
+Core Switch & Cisco C9300-24T-A & Cisco 3650-24PS & 2 & Hỗ trợ định tuyến lớp 3, HSRP và 24 cổng Gigabit Ethernet \\ \hline
+Distribution Switch & Cisco C9300-24T-A & Cisco 3560-24PS & 2 & Hỗ trợ định tuyến liên VLAN, ACL và HSRP \\ \hline
+Access Switch & Cisco C9200L-48P-4G-E & Cisco 2960-24TT & 8 & 48 cổng truy cập, hỗ trợ PoE+ \\ \hline
+Server Switch & Cisco C9200L-24T-4G-E & Cisco 2960-24TT & 1 & Đáp ứng kết nối 5 máy chủ và hai đường uplink \\ \hline
+Edge Router & Cisco C8235-E-G2 & Cisco 2911 & 2 & Khả năng xử lý IPsec và hỗ trợ nhiều đường hầm VPN \\ \hline
+Access Point & Cisco CW9171I-RTG & AccessPoint-PT & 12 & Hỗ trợ Wi-Fi 7 và quản lý tập trung \\ \hline
+Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & Router INTERNET & 2 & Kết nối hai đường truyền Internet \\ \hline
+Module SFP đồng & Cisco GLC-TE= & Không yêu cầu & 20 & Chuyển đổi khe SFP thành kết nối Ethernet đồng 1 Gbps \\ \hline
+\end{tabular}
+\end{table}
+
+Hai bộ chuyển mạch Core và hai bộ chuyển mạch Distribution sử dụng phiên bản Network Advantage của dòng Catalyst 9300 để đáp ứng các tính năng định tuyến và dự phòng đã thiết kế \cite{r14}.
+
+Hai router biên C8235-E-G2 được lựa chọn nhằm đáp ứng số lượng lớn đường hầm VPN trong toàn hệ thống. Theo tài liệu kỹ thuật của Cisco, thiết bị hỗ trợ thông lượng IPsec 5 Gbps với kích thước gói tin 512 byte và tối đa 2.500 đường hầm IPsec khi sử dụng IOS XE 26.2.1 trở lên \cite{r9}. Khả năng vận hành thực tế ở quy mô 1.007 cửa hàng cần được đánh giá thông qua kiểm thử tải.
+
+Số lượng thiết bị sử dụng theo thống kê thiết bị; module SFP, vật tư lắp đặt và phần mềm điều khiển được tính riêng.
+
+\subsection{Lựa chọn thiết bị tại cửa hàng}
+
+Các cửa hàng sử dụng một cấu hình thiết bị mạng tiêu chuẩn nhằm đơn giản hóa quá trình triển khai, cấu hình, quản trị và thay thế thiết bị.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Lựa chọn thiết bị mạng cho một cửa hàng tiêu chuẩn}\label{tab:4-2}
+\begin{tabular}{|L{2.15cm}|L{3.03cm}|L{2.82cm}|L{1.50cm}|L{4.07cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Model đề xuất} & \textbf{Model mô phỏng} & \textbf{Số lượng} & \textbf{Lý do lựa chọn} \\ \hline
+Router & Cisco ISR C1121-4P & Cisco 1941 & 1 & Hỗ trợ OSPF, NAT và IPsec \\ \hline
+Switch & Cisco C1300-16P-2G & Cisco 2960-24TT & 1 & 16 cổng Gigabit Ethernet PoE+, ngân sách PoE 120 W \\ \hline
+Access Point & TP-Link EAP650 & AccessPoint-PT & 1 & Hỗ trợ Wi-Fi 6, PoE+ và quản lý tập trung \\ \hline
+Modem\slash{}ONT & Nhà cung cấp dịch vụ Internet & Router INTERNET & 1 & Kết nối đường truyền cáp quang \\ \hline
+\end{tabular}
+\end{table}
+
+
+
+Cisco C1300-16P-2G đáp ứng nhu cầu kết nối các thiết bị nghiệp vụ, đồng thời cấp nguồn trực tiếp cho camera và Access Point thông qua PoE. Thiết bị có 16 cổng Gigabit Ethernet PoE+ và 2 khe SFP Gigabit \cite{r15}.
+
+TP-Link EAP650 được lựa chọn thay cho Access Point Cisco tại cửa hàng nhằm giảm chi phí đầu tư trên quy mô toàn chuỗi. Thiết bị hỗ trợ Wi-Fi 6 và cấp nguồn theo chuẩn IEEE 802.3at \cite{r16}.
+
+Đối với các cửa hàng có nhu cầu đặc biệt, thiết bị có thể được nâng cấp như sau:
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phương án nâng cấp thiết bị tại cửa hàng}\label{tab:4-3}
+\begin{tabular}{|L{6.90cm}|L{8.08cm}|}
+\hline
+\textbf{Trường hợp} & \textbf{Thiết bị bổ sung hoặc thay thế} \\ \hline
+Cửa hàng có diện tích lớn & Bổ sung một Access Point TP-Link EAP650 \\ \hline
+Cửa hàng có từ 5 KDS, hoặc 4 KDS và 2 AP & Thay switch bằng Cisco C1300-24P-4G, 24 cổng PoE+ và ngân sách PoE 195 W. \\ \hline
+Cửa hàng trọng yếu cần đường truyền dự phòng & Sử dụng Cisco C1121-4PLTEP và module LTE \\ \hline
+Cửa hàng cần ngân sách PoE lớn hơn & Sử dụng Cisco C1300-16FP-2G với ngân sách PoE 240 W \\ \hline
+\end{tabular}
+\end{table}
+
+Các thiết bị nâng cấp không thuộc cấu hình tiêu chuẩn và không được tính vào dự toán cơ sở cho 1.007 cửa hàng.
+
+\subsection{Giấy phép và phần mềm quản lý}
+
+Ngoài phần cứng mạng, hệ thống cần các giấy phép phần mềm để sử dụng tính năng bảo mật, định tuyến và quản lý thiết bị không dây.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Danh mục giấy phép và phần mềm quản lý}\label{tab:4-4}
+\begin{tabular}{|L{4.71cm}|L{7.36cm}|L{2.43cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Giấy phép hoặc phần mềm} & \textbf{Quy mô} \\ \hline
+Core và Distribution Switch & Network Advantage & 4 thiết bị \\ \hline
+Access và Server Switch & Network Essentials & 9 thiết bị \\ \hline
+Router cửa hàng & Security License & 1.007 thiết bị \\ \hline
+Router biên & Giấy phép bảo mật và IPsec tương ứng & 2 thiết bị \\ \hline
+Quản lý Wi-Fi trụ sở & Cisco Catalyst 9800-CL Small & 2 máy ảo \\ \hline
+Quản lý Wi-Fi cửa hàng & Omada Software Controller & 1 máy ảo \\ \hline
+Access Point trụ sở & Gói Cisco Networking Subscription phù hợp & 12 AP \\ \hline
+\end{tabular}
+\end{table}
+
+Theo tài liệu kỹ thuật Cisco ISR 1000, các tính năng IPsec VPN và Zone-Based Firewall thuộc nhóm tính năng bảo mật nâng cao. Đối với dòng C112x có 4 cổng LAN, mã giấy phép Security dạng Smart Licensing được Cisco công bố là SL-1K-4P-SEC-SV(=) \cite{r17}. Mã đặt hàng, giới hạn thông lượng mã hóa và chi phí thực tế cần được xác nhận với nhà phân phối.
+
+Hệ thống Wi-Fi tại trụ sở sử dụng hai máy ảo Catalyst 9800-CL Small trên Server 4 và Server 5, với HA SSO: địa chỉ quản trị dùng chung 10.0.4.41, địa chỉ RMI 10.0.4.42 và 10.0.4.45. Hai máy ảo chạy cùng phiên bản; liên kết Redundancy Port (RP) riêng giữa hai máy chủ được tách khỏi VLAN 150. SRV-SW vẫn là điểm lỗi đơn. Phiên bản Small hỗ trợ tối đa 1.000 AP, đáp ứng 12 AP tại trụ sở \cite{r18}. Để tương thích với CW9171I, sử dụng IOS XE 17.18.2 trở lên \cite{r19}.
+
+Đối với cửa hàng, Omada Software Controller được triển khai trên Server 4 để quản lý tập trung 1.007 AP. Tài nguyên CPU và RAM của máy chủ cần được xác định thông qua kiểm thử khả năng quản lý ở quy mô toàn chuỗi \cite{r20}.
+
+\subsection{Lựa chọn đường truyền và vật tư kết nối}
+
+Phương án đường truyền được xác định dựa trên nhu cầu băng thông đã phân tích và kiến trúc WAN.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phương án lựa chọn đường truyền}\label{tab:4-5}
+\begin{tabular}{|L{2.82cm}|L{3.77cm}|L{5.09cm}|L{2.36cm}|}
+\hline
+\textbf{Vị trí} & \textbf{Loại đường truyền} & \textbf{Băng thông} & \textbf{Số lượng} \\ \hline
+Trụ sở chính & Internet cáp quang từ hai ISP & 1 Gbps/đường & 2 \\ \hline
+Cửa hàng tiêu chuẩn & Internet cáp quang đối xứng & Tối thiểu 30 Mbps, khuyến nghị 50 Mbps & 1/cửa hàng \\ \hline
+Cửa hàng trọng yếu & LTE dự phòng & Phụ thuộc gói cước và vùng phủ sóng & Theo nhu cầu \\ \hline
+Mạng LAN trụ sở & Gigabit Ethernet & 1 Gbps/liên kết & Theo sơ đồ vật lý \\ \hline
+Mạng LAN cửa hàng & Gigabit Ethernet & 1 Gbps/liên kết & Theo sơ đồ vật lý \\ \hline
+\end{tabular}
+\end{table}
+
+Các đường truyền Internet phục vụ VPN cần có địa chỉ IP public tĩnh theo phương án thiết kế đã xác định. Đối với LTE dự phòng, cần xác nhận khả năng cung cấp IP public tĩnh của nhà mạng trước khi triển khai.
+
+Cáp mạng Cat6 được sử dụng cho các kết nối Ethernet trong trụ sở và cửa hàng, với chiều dài mỗi kênh kết nối không vượt quá 100 m. Các vị trí vượt quá giới hạn này cần được khảo sát để chuyển sang kết nối cáp quang phù hợp.
+
+Ngoài ra, hệ thống cần tủ rack, patch panel, dây nhảy mạng, UPS và các phụ kiện lắp đặt. Số lượng cụ thể được xác định sau khi khảo sát mặt bằng thực tế.
+
+\section{Sơ đồ vật lý}
+
+\subsection{Sơ đồ vật lý tại trụ sở}
+
+Hạ tầng mạng được thiết kế cho mô hình trụ sở giả định gồm 4 tầng. Router biên, switch Core, switch Distribution và máy chủ được bố trí tại khu vực tập trung thiết bị mạng.
+
+Tám switch Access cung cấp kết nối cho các thiết bị tại các tầng. Mỗi switch Access có hai đường uplink, lần lượt kết nối đến DIST1 và DIST2. Switch máy chủ kết nối trực tiếp đến cả CORE1 và CORE2.
+
+Hai router biên kết nối với hai nhà cung cấp dịch vụ Internet khác nhau và đồng thời kết nối đến cả hai switch Core.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh4_1_vat_ly_tru_so}
-    \caption{Sơ đồ kết nối vật lý tại trụ sở}
-    \label{fig:vat-ly-tru-so}
+    \caption{Sơ đồ kết nối vật lý tại trụ sở chính}
+    \label{fig:4-1}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh4_1_vat_ly_tru_so_v2.png}
 \end{figure}
 
-\textbf{Số cổng truy cập.} Tám switch 48 cổng cung cấp 384 cổng cho 324 thiết bị. Trong 60 cổng còn trống, chỉ 24 cổng thuộc nhóm switch phục vụ văn phòng. Việc sử dụng 36 cổng còn lại trên ACC2 cho thiết bị văn phòng đòi hỏi bổ sung VLAN tương ứng.
-\begin{itemize}
-    \item ACC2 sử dụng 12 cổng cho 10 camera, một đầu ghi hình và một máy tính của bộ phận IT.
-    \item ACC1 và ACC3--ACC8 sử dụng 312 trong 336 cổng cho 300 thiết bị văn phòng và 12 AP.
-\end{itemize}
+\noindent{\small\itshape Ghi chú: Sơ đồ thể hiện các kết nối chính; PC-IT nối vào cổng Fa0/12 của ACC2 (VLAN 99) theo ma trận đấu nối tại trụ sở.\par}
 
-Mỗi switch Distribution sử dụng 12 trong 24 cổng, gồm 8 cổng nối lớp Access, 2 cổng lớp 3 nối lớp Core và 2 cổng thành viên của Po2.
+Trong Cisco Packet Tracer, nhóm sử dụng ACC1 và ACC2 làm hai switch Access đại diện cho tám switch trong phương án thực tế. Các switch ACC3 đến ACC8 có phương án kết nối tương tự ACC1.
 
-\textbf{Tốc độ liên kết.} Thiết kế sử dụng liên kết 1 Gbps tại trụ sở. Khi nâng băng thông WAN vượt 1 Gbps, cần đánh giá và nâng cấp đồng bộ các liên kết Core--Edge. Phương án 10 Gbps sử dụng mô-đun uplink phù hợp trên C9300 và cổng SFP+ trên C8235-E-G2.
+Do giới hạn model trong Packet Tracer, các uplink DIST--ACC và các liên kết thành phần Po2 dùng FastEthernet 100 Mbps thay vì Gigabit Ethernet như phương án thực tế; kết quả hiệu năng mô phỏng phải được diễn giải theo giới hạn này. Khi nâng WAN vượt 1 Gbps, cần xem xét module/cổng 10G tại Core và SFP+ phù hợp tại Edge.
 
-\textbf{Phạm vi mô phỏng.} Packet Tracer sử dụng ACC1 và ACC2 để đại diện cho hai nhóm switch Access. Các liên kết Distribution--Access và các cổng thành viên của Po2 sử dụng FastEthernet với tốc độ 100 Mbps mỗi cổng.
+\subsection{Sơ đồ vật lý tại cửa hàng}
 
-\subsection{Kết nối tại cửa hàng}
-\label{subsec:vat-ly-cua-hang}
+Tại mỗi cửa hàng, modem/ONT của nhà mạng kết nối trực tiếp với router. Router kết nối xuống switch thông qua một đường trunk Ethernet. Các thiết bị bán hàng, KDS, thiết bị thanh toán, camera, máy tính quản lý và Access Point đều kết nối tới switch.
 
-Router cửa hàng kết nối với modem/ONT của nhà mạng qua cổng WAN và với switch PoE qua đường trunk 802.1Q. Hình~\ref{fig:cong-switch-poe} minh họa cách phân bổ cổng và công suất PoE trên switch 16 cổng.
+Camera và Access Point được cấp nguồn thông qua PoE, trong khi các thiết bị nghiệp vụ còn lại sử dụng nguồn điện riêng.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh4_2_cong_switch_poe}
-    \caption{Sơ đồ cổng switch cửa hàng và ngân sách PoE}
-    \label{fig:cong-switch-poe}
+    \caption{Sơ đồ kết nối vật lý và phân bổ cổng tại cửa hàng}
+    \label{fig:4-2}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh4_2_cong_switch_poe_v2.png}
 \end{figure}
 
-\textbf{Số cổng.} Với EDC kết nối Ethernet và máy tính quản lý dùng mạng có dây, số cổng cần dùng gồm 11 cổng cố định (kể cả cổng nối router), cộng thêm một cổng cho mỗi màn hình KDS và mỗi AP. Cửa hàng tiêu chuẩn có 2 KDS và 1 AP sử dụng 14 cổng.
+Cả ba cửa hàng trong mô hình Cisco Packet Tracer sử dụng cùng một cách bố trí thiết bị vật lý. Đối với các cửa hàng trọng yếu, router được bổ sung kết nối LTE để phục vụ dự phòng đường truyền.
+
+\section{Phân bổ cổng và ma trận đấu nối}
+
+\subsection{Phân bổ cổng tại trụ sở}
+
+Nhu cầu kết nối tại lớp Access được tính dựa trên số lượng thiết bị thực tế, không bao gồm 5 máy chủ được kết nối riêng thông qua SRV-SW.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Nhu cầu sử dụng cổng truy cập tại trụ sở}\label{tab:4-6}
+\begin{tabular}{|L{8.99cm}|L{5.99cm}|}
+\hline
+\textbf{Nhóm thiết bị} & \textbf{Số cổng cần sử dụng} \\ \hline
+Thiết bị văn phòng & 300 \\ \hline
+Access Point & 12 \\ \hline
+Camera IP & 10 \\ \hline
+Đầu ghi hình NVR & 1 \\ \hline
+Máy tính quản trị IT & 1 \\ \hline
+Tổng nhu cầu & \textbf{324} \\ \hline
+Tổng số cổng của 8 switch Access & \textbf{384} \\ \hline
+Số cổng còn trống & \textbf{60} \\ \hline
+\end{tabular}
+\end{table}
+
+Tám switch C9200L-48P-4G-E cung cấp tổng cộng 384 cổng truy cập. Trong đó:
+
 \begin{itemize}
-    \item Switch 16 cổng đáp ứng tối đa 4 KDS với 1 AP hoặc 3 KDS với 2 AP.
-    \item Switch 24 cổng được chọn khi nhu cầu vượt 16 cổng. Cấu hình lớn nhất gồm 9 KDS và 2 AP sử dụng 22 cổng.
+\item ACC2 dành riêng cho 10 camera, 1 NVR và 1 máy tính quản trị, sử dụng 12/48 cổng.
+\item Bảy switch còn lại phục vụ 300 thiết bị văn phòng và 12 AP, sử dụng 312/336 cổng.
+\item Nhóm switch phục vụ người dùng còn 24 cổng dự phòng, tương đương khoảng 7\%.
+\item Khi nhu cầu kết nối tăng, có thể sử dụng các cổng còn trống trên ACC2 sau khi bổ sung cấu hình VLAN tương ứng.
 \end{itemize}
 
-\textbf{Công suất PoE.} Với 3 camera chuẩn 802.3af và 2 AP chuẩn 802.3at, công suất tối đa dự trù tại các cổng cấp nguồn là
-\[
-    P_{\mathrm{PoE}} = 3 \times 15{,}4 + 2 \times 30 = 106{,}2~\mathrm{W}.
-\]
-Switch C1300-16P-2G có ngân sách PoE 120 W \cite{cisco-c1300}, còn dư 13,8 W trong trường hợp này. Nếu chỉ cần tăng công suất cấp nguồn, có thể sử dụng C1300-16FP-2G với ngân sách 240 W.
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phân bổ cổng trên các switch tại trụ sở}\label{tab:4-7}
+\begin{tabular}{|L{3.88cm}|L{3.59cm}|L{3.16cm}|L{3.41cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Tổng số cổng chính} & \textbf{Số cổng sử dụng} & \textbf{Số cổng còn trống} \\ \hline
+CORE1 & 24 & 7 & 17 \\ \hline
+CORE2 & 24 & 7 & 17 \\ \hline
+DIST1 & 24 & 12 & 12 \\ \hline
+DIST2 & 24 & 12 & 12 \\ \hline
+ACC2 & 48 & 12 & 36 \\ \hline
+ACC1 và ACC3--ACC8 & 336 & 312 & 24 \\ \hline
+SRV-SW & 24 & 5 & 19 \\ \hline
+\end{tabular}
+\end{table}
 
-\subsection{Cáp kết nối}
-\label{subsec:cap-ket-noi}
+Các cổng uplink SFP riêng của switch Access và SRV-SW không được tính vào số cổng truy cập trong bảng trên.
 
-Các tuyến cáp đồng tại trụ sở và cửa hàng sử dụng cáp Cat6, với chiều dài mỗi kênh truyền không quá 100 m, kể cả dây nhảy. Loại cáp thẳng và cáp chéo tại Mục~\ref{sec:ma-tran-dau-noi} được ghi theo mô hình Packet Tracer.
+Tổng số module GLC-TE= cần sử dụng là 20 module, bao gồm:
 
-% =====================================================================
-\section{Lựa chọn thiết bị mạng}
-\label{sec:lua-chon-thiet-bi}
+\begin{itemize}
+\item 16 module cho hai uplink của mỗi switch Access.
+\item 2 module cho hai uplink của SRV-SW.
+\item 2 module cho kết nối Ethernet bổ sung trên hai router biên.
+\end{itemize}
 
-Bảng~\ref{tab:thiet-bi} đối chiếu thiết bị đề xuất với thiết bị mô phỏng theo từng chức năng. Số lượng cần trang bị cho toàn chuỗi được tổng hợp tại Bảng~\ref{tab:bom}.
+Cần xác nhận khả năng tương thích của module với C8235-E-G2 trước khi đặt hàng.
 
-{\small
-\begin{longtable}{|L{2.8cm}|L{4.2cm}|L{2.6cm}|L{4.5cm}|}
-    \hline
-    \rowcolor{tableheader}
-    \textbf{Vị trí} & \textbf{Thiết bị đề xuất} & \textbf{Packet Tracer} & \textbf{Cơ sở lựa chọn} \\ \hline
-    \endfirsthead
-    \hline
-    \rowcolor{tableheader}
-    \textbf{Vị trí} & \textbf{Thiết bị đề xuất} & \textbf{Packet Tracer} & \textbf{Cơ sở lựa chọn} \\ \hline
-    \endhead
-    \multicolumn{4}{|l|}{\textit{Trụ sở}} \\* \hline
-    Core & Catalyst C9300-24T-A & 3650-24PS & Định tuyến lớp 3 và dự phòng gateway của VLAN 150. \\ \hline
-    Distribution & Catalyst C9300-24T-A & 3560-24PS & Định tuyến liên VLAN, HSRP và ACL. \\ \hline
-    Access & Catalyst C9200L-48P-4G-E & 2960-24TT & 48 cổng PoE+ cấp nguồn cho AP và camera. \\ \hline
-    Máy chủ & Catalyst C9200L-24T-4G-E & 2960-24TT & Kết nối 5 máy chủ và 2 switch Core. \\ \hline
-    Mô-đun SFP & GLC-TE= & --- & Kết nối cáp đồng 1 Gbps qua khe SFP. \\ \hline
-    Router biên & Catalyst C8235-E-G2 & 2911 & Kết nối hai switch Core và duy trì VPN tới 1.007 cửa hàng. \\ \hline
-    AP trụ sở & Cisco CW9171I-RTG & AccessPoint-PT & Wi-Fi 7, cấp nguồn PoE+ và quản lý tập trung. \\ \hline
-    Điều khiển Wi-Fi trụ sở & Catalyst 9800-CL Small & --- & Hai máy ảo dự phòng cho 12 AP. \\ \hline
-    Điều khiển Wi-Fi cửa hàng & Omada Software Controller & --- & Quản lý tập trung các AP tại cửa hàng. \\ \hline
-    \multicolumn{4}{|l|}{\textit{Cửa hàng}} \\* \hline
-    Router & ISR C1121-4P & 1941 & Định tuyến liên VLAN, OSPF, NAT và VPN IPsec. \\ \hline
-    Switch 16 cổng & Catalyst C1300-16P-2G & 2960-24TT & Cấu hình tiêu chuẩn, ngân sách PoE 120 W. \\ \hline
-    Switch 24 cổng & Catalyst C1300-24P-4G & 2960-24TT & Cửa hàng cần trên 16 cổng, ngân sách PoE 195 W. \\ \hline
-    AP cửa hàng & TP-Link EAP650 & AccessPoint-PT & Wi-Fi 6, cấp nguồn PoE+ và quản lý qua Omada. \\ \hline
-    \multicolumn{4}{|l|}{\textit{Trụ sở và cửa hàng}} \\* \hline
-    Modem/ONT & Nhà mạng cung cấp & Router INTERNET & Kết nối với nhà mạng tại từng địa điểm. \\* \hline
-    \caption{Thiết bị đề xuất và thiết bị mô phỏng trong Packet Tracer}
-    \label{tab:thiet-bi}
+\subsection{Ma trận đấu nối tại trụ sở}
+
+Tên cổng trong ma trận dưới đây theo thiết bị trong Cisco Packet Tracer; các cổng trên thiết bị thương mại có thể khác tên nhưng giữ nguyên chức năng liên kết. ACC3--ACC8 là phần triển khai đầy đủ; mô hình Packet Tracer cơ sở chỉ có ACC1 và ACC2.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Ma trận đấu nối giữa các thiết bị mạng tại trụ sở}\label{tab:4-8}
+\begin{tabular}{|L{2.00cm}|L{2.36cm}|L{2.05cm}|L{2.36cm}|L{4.80cm}|}
+\hline
+\textbf{Thiết bị A} & \textbf{Cổng A} & \textbf{Thiết bị B} & \textbf{Cổng B} & \textbf{Chế độ kết nối} \\ \hline
+CORE1 & Gi1/0/1--2 & CORE2 & Gi1/0/1--2 & EtherChannel Po1, trunk VLAN 150, 998 \\ \hline
+CORE1 & Gi1/0/3 & DIST1 & Gi0/1 & Layer 3 \\ \hline
+CORE1 & Gi1/0/4 & DIST2 & Gi0/1 & Layer 3 \\ \hline
+CORE2 & Gi1/0/3 & DIST1 & Gi0/2 & Layer 3 \\ \hline
+CORE2 & Gi1/0/4 & DIST2 & Gi0/2 & Layer 3 \\ \hline
+CORE1 & Gi1/0/5 & EDGE1 & Gi0/1 & Layer 3 \\ \hline
+CORE2 & Gi1/0/5 & EDGE2 & Gi0/1 & Layer 3 \\ \hline
+CORE1 & Gi1/0/6 & EDGE2 & Gi0/2 & Layer 3 \\ \hline
+CORE2 & Gi1/0/6 & EDGE1 & Gi0/2 & Layer 3 \\ \hline
+CORE1 & Gi1/0/7 & SRV-SW & Gi0/1 & Trunk VLAN 150 \\ \hline
+CORE2 & Gi1/0/7 & SRV-SW & Gi0/2 & Trunk VLAN 150 \\ \hline
+DIST1 & Fa0/23--24 & DIST2 & Fa0/23--24 & EtherChannel Po2, trunk \\ \hline
+DIST1 & Fa0/1 & ACC1 & Gi0/1 & Trunk VLAN 40, 99, 110, 120 \\ \hline
+DIST2 & Fa0/1 & ACC1 & Gi0/2 & Trunk VLAN 40, 99, 110, 120 \\ \hline
+DIST1 & Fa0/2 & ACC2 & Gi0/1 & Trunk VLAN 30, 99 \\ \hline
+DIST2 & Fa0/2 & ACC2 & Gi0/2 & Trunk VLAN 30, 99 \\ \hline
+DIST1 & Fa0/3--8 & ACC3--ACC8 & Gi0/1 & Trunk VLAN 40, 99, 110, 120 \\ \hline
+DIST2 & Fa0/3--8 & ACC3--ACC8 & Gi0/2 & Trunk VLAN 40, 99, 110, 120 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Ma trận đấu nối thiết bị đầu cuối tại trụ sở trong Packet Tracer}\label{tab:4-9}
+\begin{tabular}{|L{2.38cm}|L{2.59cm}|L{7.45cm}|L{1.62cm}|}
+\hline
+\textbf{Switch} & \textbf{Cổng} & \textbf{Thiết bị kết nối} & \textbf{VLAN} \\ \hline
+ACC1 & Fa0/1--20 & PC và laptop nhân viên đại diện & 110 \\ \hline
+ACC1 & Fa0/21 & AP-NOIBO & 120 \\ \hline
+ACC1 & Fa0/22 & AP-KHACH & 40 \\ \hline
+ACC2 & Fa0/1--10 & Camera 1--10 & 30 \\ \hline
+ACC2 & Fa0/11 & NVR & 30 \\ \hline
+ACC2 & Fa0/12 & PC-IT & 99 \\ \hline
+SRV-SW & Fa0/1--5 & Server 1--5 & 150 \\ \hline
+\end{tabular}
+\end{table}
+
+Trong hệ thống thực tế, mỗi AP tại trụ sở có thể phục vụ đồng thời các SSID nội bộ và khách. Do đó, không cần tách riêng thành hai AP vật lý như trong mô hình Packet Tracer.
+
+\subsection{Phân bổ cổng tại cửa hàng}
+
+Switch C1300-16P-2G của cửa hàng được phân bổ cổng theo mẫu thống nhất như sau:
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phân bổ cổng switch tại một cửa hàng tiêu chuẩn}\label{tab:4-10}
+\begin{tabular}{|L{2.18cm}|L{4.35cm}|L{5.18cm}|L{2.33cm}|}
+\hline
+\textbf{Cổng vật lý} & \textbf{Thiết bị kết nối} & \textbf{VLAN} & \textbf{PoE} \\ \hline
+1 & POS & 10 & Không \\ \hline
+2 & Máy in hóa đơn & 10 & Không \\ \hline
+3 & LED Menu & 10 & Không \\ \hline
+4 & Order Queue Board & 10 & Không \\ \hline
+5 & KDS master & 20 & Không \\ \hline
+6 & KDS 2 & 20 & Không \\ \hline
+7 & EDC & 60 & Không \\ \hline
+8 & Laptop quản lý & 50 & Không \\ \hline
+9--11 & Camera 1--3 & 30 & 15,4 W/cổng \\ \hline
+12 & NVR & 30 & Không \\ \hline
+13 & Access Point 1 & Trunk 40, 50, 99 & 30 W \\ \hline
+14 & Access Point 2 (tùy chọn) & Trunk 40, 50, 99 & 30 W \\ \hline
+15 & Dự phòng & --- & --- \\ \hline
+16 & Router & Trunk 10, 20, 30, 40, 50, 60, 99 & Không \\ \hline
+SFP 1--2 & Dự phòng & --- & --- \\ \hline
+\end{tabular}
+\end{table}
+
+Cửa hàng tiêu chuẩn sử dụng 14/16 cổng Ethernet, bao gồm 13 cổng kết nối thiết bị đầu cuối và 1 cổng uplink đến router.
+
+Trong trường hợp bổ sung AP thứ hai, số cổng sử dụng tăng lên 15/16. Switch 16 cổng đáp ứng tối đa 4 màn hình KDS khi sử dụng 1 AP hoặc 3 màn hình KDS khi sử dụng 2 AP.
+
+Trường hợp cửa hàng có 9 màn hình KDS và 2 AP cần tổng cộng 22 cổng. Khi đó, switch C1300-24P-4G được sử dụng thay cho switch 16 cổng.
+
+\subsubsection*{Tính toán ngân sách PoE}
+
+Công suất PoE được tính theo giới hạn thiết kế của các chuẩn cấp nguồn IEEE 802.3af và IEEE 802.3at.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Tính toán nhu cầu công suất PoE tại cửa hàng}\label{tab:4-11}
+\begin{tabular}{|L{4.10cm}|L{2.01cm}|L{4.82cm}|L{3.11cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Số lượng} & \textbf{Công suất dự kiến tối đa} & \textbf{Tổng công suất} \\ \hline
+Camera IP & 3 & 15,4 W & 46,2 W \\ \hline
+Access Point chính & 1 & 30 W & 30 W \\ \hline
+Access Point bổ sung & 1 & 30 W & 30 W \\ \hline
+Tổng với 1 AP &  &  & \textbf{76,2 W} \\ \hline
+Tổng với 2 AP &  &  & \textbf{106,2 W} \\ \hline
+\end{tabular}
+\end{table}
+
+Switch C1300-16P-2G có ngân sách PoE 120 W \cite{r15}. Như vậy, cấu hình tiêu chuẩn còn dư 43,8 W và cấu hình sử dụng hai AP còn dư 13,8 W.
+
+Đây là mức tính toán theo giới hạn của chuẩn cấp nguồn, không phải kết quả đo công suất tiêu thụ thực tế. Công suất cần được xác nhận lại dựa trên model camera và AP được lắp đặt.
+
+\subsection{Ma trận đấu nối tại cửa hàng}
+
+Ma trận đấu nối dưới đây sử dụng cửa hàng CH-HN001 làm mẫu. Các cửa hàng CH-DN001 và CH-HCM001 có cách đấu nối tương tự.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Ma trận đấu nối mẫu tại cửa hàng trong Cisco Packet Tracer}\label{tab:4-12}
+\begin{tabular}{|L{2.51cm}|L{1.76cm}|L{3.66cm}|L{1.77cm}|L{3.86cm}|}
+\hline
+\textbf{Thiết bị A} & \textbf{Cổng A} & \textbf{Thiết bị B} & \textbf{Cổng B} & \textbf{Chế độ} \\ \hline
+Router CH-HN001 & Gi0/1 & SW-HN001 & Gi0/1 & Trunk \\ \hline
+SW-HN001 & Fa0/1 & POS & NIC & Access VLAN 10 \\ \hline
+SW-HN001 & Fa0/2 & Máy in hóa đơn & NIC & Access VLAN 10 \\ \hline
+SW-HN001 & Fa0/3 & LED Menu & NIC & Access VLAN 10 \\ \hline
+SW-HN001 & Fa0/4 & Order Queue Board & NIC & Access VLAN 10 \\ \hline
+SW-HN001 & Fa0/5 & KDS master & NIC & Access VLAN 20 \\ \hline
+SW-HN001 & Fa0/6 & KDS 2 & NIC & Access VLAN 20 \\ \hline
+SW-HN001 & Fa0/7 & EDC & NIC & Access VLAN 60 \\ \hline
+SW-HN001 & Fa0/8 & Laptop quản lý & NIC & Access VLAN 50 \\ \hline
+SW-HN001 & Fa0/9--11 & Camera 1--3 & NIC & Access VLAN 30 \\ \hline
+SW-HN001 & Fa0/12 & NVR & NIC & Access VLAN 30 \\ \hline
+SW-HN001 & Fa0/13 & AP khách & Port 0 & Access VLAN 40 \\ \hline
+\end{tabular}
+\end{table}
+
+Trên thiết bị thực tế, cổng kết nối AP sử dụng chế độ trunk để phục vụ nhiều VLAN. Trong Packet Tracer, AccessPoint-PT chỉ được sử dụng để mô phỏng mạng Wi-Fi khách nên cổng kết nối sử dụng chế độ access VLAN 40.
+
+\subsection{Ma trận đấu nối WAN}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Ma trận đấu nối WAN trong Cisco Packet Tracer}\label{tab:4-13}
+\begin{tabular}{|L{2.51cm}|L{1.76cm}|L{2.54cm}|L{1.67cm}|L{5.09cm}|}
+\hline
+\textbf{Thiết bị A} & \textbf{Cổng A} & \textbf{Thiết bị B} & \textbf{Cổng B} & \textbf{Mục đích} \\ \hline
+EDGE1 & Gi0/0 & INTERNET & Gi0/0 & ISP 1 \\ \hline
+EDGE2 & Gi0/0 & INTERNET & Gi1/0 & ISP 2 \\ \hline
+CH-HN001 & Gi0/0 & INTERNET & Gi2/0 & WAN Hà Nội \\ \hline
+CH-DN001 & Gi0/0 & INTERNET & Gi3/0 & WAN Đà Nẵng \\ \hline
+CH-HCM001 & Gi0/0 & INTERNET & Gi4/0 & WAN TP. Hồ Chí Minh \\ \hline
+SAAS & NIC & INTERNET & Gi5/0 & Mô phỏng dịch vụ cloud \\ \hline
+CH-HN300 & Gi0/0 & INTERNET & Gi6/0 & Kiểm thử mở rộng \\ \hline
+CH-HN001 & S0/0/0 & INTERNET & S7/0 & Mô phỏng LTE dự phòng \\ \hline
+\end{tabular}
+\end{table}
+
+Router INTERNET đại diện cho hạ tầng của các nhà cung cấp dịch vụ Internet và không tham gia hệ thống định tuyến OSPF nội bộ của doanh nghiệp.
+
+Cửa hàng CH-HN300 được bổ sung trong kịch bản kiểm thử khả năng mở rộng, không thuộc ba cửa hàng của mô hình cơ sở. Liên kết Serial được sử dụng để giả lập việc chuyển sang đường truyền LTE, không phản ánh tốc độ thực tế của mạng di động.
+
+\section{Bảng địa chỉ từng thiết bị}
+
+Các địa chỉ IP trong mục này được gán cụ thể cho thiết bị dựa trên phương án quy hoạch địa chỉ.
+
+\subsection{Địa chỉ các thiết bị mạng tại trụ sở}
+
+{\singlespacing\small
+\begin{longtable}{|L{3.24cm}|L{3.68cm}|L{7.59cm}|}
+\caption{Địa chỉ IP các interface và Loopback0 của thiết bị mạng tại trụ sở}\label{tab:4-14} \\
+\hline
+\textbf{Thiết bị} & \textbf{Interface} & \textbf{Địa chỉ IP} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thiết bị} & \textbf{Interface} & \textbf{Địa chỉ IP} \\ \hline
+\endhead
+CORE1 & Loopback0 & 10.0.254.1/32 \\ \hline
+CORE1 & Gi1/0/3 & 10.0.255.5/30 \\ \hline
+CORE1 & Gi1/0/4 & 10.0.255.9/30 \\ \hline
+CORE1 & Gi1/0/5 & 10.0.255.21/30 \\ \hline
+CORE1 & Gi1/0/6 & 10.0.255.29/30 \\ \hline
+CORE1 & VLAN 150 & 10.0.4.34/28 \\ \hline
+CORE1 & VLAN 998 & 10.0.255.1/30 \\ \hline
+CORE2 & Loopback0 & 10.0.254.2/32 \\ \hline
+CORE2 & Gi1/0/3 & 10.0.255.13/30 \\ \hline
+CORE2 & Gi1/0/4 & 10.0.255.17/30 \\ \hline
+CORE2 & Gi1/0/5 & 10.0.255.25/30 \\ \hline
+CORE2 & Gi1/0/6 & 10.0.255.33/30 \\ \hline
+CORE2 & VLAN 150 & 10.0.4.35/28 \\ \hline
+CORE2 & VLAN 998 & 10.0.255.2/30 \\ \hline
+DIST1 & Loopback0 & 10.0.254.3/32 \\ \hline
+DIST1 & Gi0/1 & 10.0.255.6/30 \\ \hline
+DIST1 & Gi0/2 & 10.0.255.14/30 \\ \hline
+DIST2 & Loopback0 & 10.0.254.4/32 \\ \hline
+DIST2 & Gi0/1 & 10.0.255.10/30 \\ \hline
+DIST2 & Gi0/2 & 10.0.255.18/30 \\ \hline
+EDGE1 & Loopback0 & 10.0.254.5/32 \\ \hline
+EDGE1 & Gi0/0 & 203.0.113.1/30 \\ \hline
+EDGE1 & Gi0/1 & 10.0.255.22/30 \\ \hline
+EDGE1 & Gi0/2 & 10.0.255.34/30 \\ \hline
+EDGE2 & Loopback0 & 10.0.254.6/32 \\ \hline
+EDGE2 & Gi0/0 & 198.51.100.1/30 \\ \hline
+EDGE2 & Gi0/1 & 10.0.255.26/30 \\* \hline
+EDGE2 & Gi0/2 & 10.0.255.30/30 \\* \hline
 \end{longtable}
 }
 
-\textbf{Router biên.} Mỗi C8235-E-G2 có hai cổng RJ45 2,5 Gbps và hai khe SFP/SFP+ 10 Gbps. Cisco công bố thông lượng IPsec 5 Gbps với gói 512 byte. Từ phiên bản IOS XE 26.2.1, giới hạn số đường hầm IPsec tăng từ 700 lên 2.500 \cite{cisco-c8235}. Với 1.007 đường hầm IPsec trên mỗi router biên, thiết kế yêu cầu phiên bản hỗ trợ mức 2.500 đường hầm. Khả năng duy trì đồng thời các quan hệ láng giềng OSPF cần được kiểm thử tải riêng.
-
-\textbf{Switch Core và Distribution.} Bốn switch C9300-24T-A sử dụng gói Network Advantage để hỗ trợ HSRP \cite{cisco-c9300-hsrp}. Theo đơn giá tham khảo của nhóm, chi phí tăng thêm so với bốn switch C9300-24T-E là 8.460 USD, tương đương 221,48 triệu đồng.
-
-\textbf{Mô-đun SFP đồng.} Dự toán gồm 16 mô-đun cho 8 switch Access, 2 cho SRV-SW và 2 cho cổng thứ ba trên cặp router biên. Cần xác nhận khả năng tương thích của GLC-TE với C8235-E-G2 trước khi đặt mua hai mô-đun dành cho router.
-
-\textbf{Wi-Fi tại trụ sở.} Mỗi tầng bố trí 3 AP, tổng cộng 12 AP. Cặp Catalyst 9800-CL Small trên Server 4 và Server 5 chạy cùng phiên bản IOS XE từ 17.18.2 để hỗ trợ CW9171I \cite{cisco-cw9171i,cisco-9800cl}. Hai máy ảo hoạt động ở chế độ HA SSO, dùng chung địa chỉ quản trị 10.0.4.41 và có địa chỉ RMI riêng là 10.0.4.42 và 10.0.4.45 \cite{cisco-9800-ha-sso}. Đường đồng bộ RP nối trực tiếp hai máy chủ. Cả hai vẫn phụ thuộc vào SRV-SW để kết nối với mạng nội bộ.
-
-\textbf{Wi-Fi tại cửa hàng.} Mỗi cửa hàng dùng một EAP650 cấp nguồn qua PoE+ \cite{tplink-eap650}. Với ít nhất 1.007 AP, cần đánh giá tài nguyên CPU, bộ nhớ và tải quản lý của Omada Software Controller trên Server 4 trước khi triển khai toàn chuỗi \cite{omada-controller}.
+Địa chỉ của Loopback901--903 và các đường hầm VPN được cấu hình theo bảng quy hoạch đường hầm.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.2cm}|L{3.6cm}|L{3.4cm}|L{3.9cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Vị trí} & \textbf{Mẫu ban đầu} & \textbf{Mẫu đề xuất} & \textbf{Hạn đặt hàng mẫu ban đầu} \\ \hline
-        Router cửa hàng & C1111-4P & C1121-4P & 28/07/2026 \cite{eol-c1111} \\ \hline
-        Router biên & C8200-1N-4T & C8235-E-G2 & 31/07/2027 \cite{eol-c8200} \\ \hline
-        Switch cửa hàng & C1000-16P-2G-L & C1300-16P-2G & 30/04/2025 \cite{eol-c1000} \\ \hline
-        AP trụ sở & C9105AXI-E & CW9171I-RTG & 31/12/2026 \cite{eol-c9105} \\ \hline
-    \end{tabular}
-    \caption{Lựa chọn thiết bị theo thời hạn đặt hàng do Cisco công bố}
-    \label{tab:han-dat-hang}
+\centering\singlespacing\small
+\caption{Địa chỉ SVI của các switch Distribution}\label{tab:4-15}
+\begin{tabular}{|L{1.40cm}|L{4.21cm}|L{4.21cm}|L{4.21cm}|}
+\hline
+\textbf{VLAN} & \textbf{DIST1} & \textbf{DIST2} & \textbf{Gateway ảo HSRP} \\ \hline
+110 & 10.0.0.2/23 & 10.0.0.3/23 & 10.0.0.1 \\ \hline
+120 & 10.0.2.2/24 & 10.0.2.3/24 & 10.0.2.1 \\ \hline
+40 & 10.0.3.2/24 & 10.0.3.3/24 & 10.0.3.1 \\ \hline
+30 & 10.0.4.2/27 & 10.0.4.3/27 & 10.0.4.1 \\ \hline
+99 & 10.0.4.66/26 & 10.0.4.67/26 & 10.0.4.65 \\ \hline
+\end{tabular}
 \end{table}
 
-% =====================================================================
-\section{Ma trận đấu nối thiết bị}
-\label{sec:ma-tran-dau-noi}
+Đối với VLAN 150, gateway ảo HSRP là 10.0.4.33, được triển khai trên CORE1 và CORE2.
 
-% TODO: phụ lục ma trận đấu nối trụ sở (tab:pl-dau-noi-tru-so, app:dau-noi) chưa có trong báo cáo.
-Tên cổng được ghi theo thiết bị trên Packet Tracer. Dải cổng biểu thị nhiều liên kết có cùng cấu hình. Ma trận đấu nối đầy đủ tại trụ sở và mạng Internet mô phỏng gồm 30 mục, được trình bày tại Bảng~\ref{tab:pl-dau-noi-tru-so}, Phụ lục~\ref{app:dau-noi}.
-
-Bảng~\ref{tab:dau-noi-cua-hang} là ma trận của cửa hàng mẫu, tất cả liên kết sử dụng cáp thẳng. Cửa hàng khác áp dụng cùng quy ước cổng và thay địa chỉ theo khối mạng được cấp.
+\subsection{Địa chỉ máy chủ và phần mềm quản lý}
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{1.0cm}|L{3.7cm}|L{4.3cm}|L{5.1cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{STT} & \textbf{Thiết bị và cổng A} & \textbf{Thiết bị và cổng B} & \textbf{Cấu hình liên kết} \\ \hline
-        1 & CH-HN001 Gi0/1 & SW-HN001 Gi0/1 & Trunk VLAN 10, 20, 30, 40, 50, 60, 99 \\ \hline
-        2 & SW-HN001 Fa0/1 & POS NIC & Access VLAN 10, 10.16.0.2 \\ \hline
-        3 & SW-HN001 Fa0/2 & Máy in hóa đơn NIC & Access VLAN 10, 10.16.0.3 \\ \hline
-        4 & SW-HN001 Fa0/3 & LED menu NIC & Access VLAN 10, 10.16.0.4 \\ \hline
-        5 & SW-HN001 Fa0/4 & Order Queue Board NIC & Access VLAN 10, 10.16.0.5 \\ \hline
-        6 & SW-HN001 Fa0/5 & KDS master NIC & Access VLAN 20, 10.16.0.18 \\ \hline
-        7 & SW-HN001 Fa0/6 & KDS 2 NIC & Access VLAN 20, 10.16.0.19 \\ \hline
-        8 & SW-HN001 Fa0/7 & Thiết bị thanh toán (EDC) NIC & Access VLAN 60, 10.16.0.66 \\ \hline
-        9 & SW-HN001 Fa0/8 & Laptop quản lý NIC & Access VLAN 50, DHCP \\ \hline
-        10 & SW-HN001 Fa0/9--11 & Camera 1--3 NIC & Access VLAN 30, 10.16.0.34--.36 \\ \hline
-        11 & SW-HN001 Fa0/12 & Đầu ghi hình (NVR) NIC & Access VLAN 30, 10.16.0.37 \\ \hline
-        12 & SW-HN001 Fa0/13 & AP khách Port 0 & Access VLAN 40 \\ \hline
-        -- & SW-HN001 Fa0/14--24 & --- & Dự phòng, shutdown \\ \hline
-    \end{tabular}
-    \caption{Ma trận đấu nối tại cửa hàng mẫu CH-HN001}
-    \label{tab:dau-noi-cua-hang}
+\centering\singlespacing\small
+\caption{Địa chỉ IP máy chủ và dịch vụ quản lý tại trụ sở}\label{tab:4-16}
+\begin{tabular}{|L{4.69cm}|L{3.79cm}|L{6.03cm}|}
+\hline
+\textbf{Thiết bị hoặc dịch vụ} & \textbf{Địa chỉ IP} & \textbf{Chức năng} \\ \hline
+Server 1 & 10.0.4.36/28 & Quản lý tài khoản, DNS, DHCP, NTP \\ \hline
+Server 2 & 10.0.4.37/28 & FTP \\ \hline
+Server 3 & 10.0.4.38/28 & HTTP và đồng bộ POS \\ \hline
+Server 4 & 10.0.4.39/28 & Syslog, SNMP \\ \hline
+Server 5 & 10.0.4.40/28 & Sao lưu và dịch vụ nội bộ \\ \hline
+Cisco 9800-CL & 10.0.4.41/28 & Địa chỉ quản trị dùng chung \\ \hline
+WLC trên Server 4 & 10.0.4.42/28 & Địa chỉ RMI \\ \hline
+Omada Software Controller & 10.0.4.43/28 & Quản lý AP cửa hàng \\ \hline
+SRV-SW & 10.0.4.44/28 & Quản trị switch máy chủ \\ \hline
+WLC trên Server 5 & 10.0.4.45/28 & Địa chỉ RMI \\ \hline
+\end{tabular}
 \end{table}
 
-Trong Packet Tracer, router 1941 sử dụng các giao diện con trên Gi0/1 để định tuyến liên VLAN. Phương án triển khai trên C1121-4P sử dụng cổng LAN ở chế độ trunk và các SVI làm gateway. Dải cổng dự phòng trong bảng thuộc switch 24 cổng của mô hình. Với cấu hình tiêu chuẩn, switch 16 cổng tại cửa hàng còn 2 cổng trống.
+Tất cả các thiết bị thuộc VLAN 150 sử dụng gateway mặc định 10.0.4.33. Địa chỉ 10.0.4.46 được dành cho nhu cầu phát sinh.
 
-AP mô phỏng AccessPoint-PT chỉ phát một SSID nên được nối vào cổng access của VLAN tương ứng. Khi triển khai thực tế, AP phát nhiều SSID và kết nối qua cổng trunk như Hình~\ref{fig:cong-switch-poe}.
-
-% =====================================================================
-\section{Danh mục thiết bị (BOM) và dự toán chi phí}
-\label{sec:bom-chi-phi}
-
-\subsection{Cơ sở lập dự toán}
-\label{subsec:co-so-du-toan}
-
-Nhóm sử dụng đơn giá tham khảo tại thị trường Hoa Kỳ từ CDW, SHI, Hummingbird Networks và Barcodes Inc. Tỷ giá quy đổi trong dự toán là 26.180 đồng/USD theo số liệu nhóm ghi nhận lúc 23 giờ ngày 11/12/2026 tại Vietcombank. Giá mua tại Việt Nam cần được xác nhận bằng báo giá của nhà phân phối.
-
-Chi phí từng hạng mục được tính bằng số lượng nhân với đơn giá USD và tỷ giá quy đổi. Các tổng cộng được tính trước khi làm tròn đến hai chữ số thập phân theo đơn vị triệu đồng.
-
-\subsection{Danh mục và đơn giá thiết bị}
-\label{subsec:danh-muc-don-gia}
-
-Danh mục cơ sở áp dụng cho một trụ sở và 1.007 cửa hàng tiêu chuẩn. Mỗi cửa hàng sử dụng một router, một switch 16 cổng và một AP. Toàn chuỗi cần 1.007 bộ thiết bị cửa hàng. Số lượng trong Bảng~\ref{tab:bom} chưa bao gồm thiết bị dự phòng thay thế.
+\subsection{Địa chỉ thiết bị đầu cuối tại trụ sở}
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.2cm}|L{3.3cm}|R{0.7cm}|R{1.6cm}|R{2.2cm}|L{2.3cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Hạng mục} & \textbf{Mã thiết bị} & \textbf{SL} & \textbf{Đơn giá (USD)} & \textbf{Thành tiền (triệu đồng)} & \textbf{Nguồn giá} \\ \hline
-        \multicolumn{6}{|l|}{\textit{Trụ sở}} \\ \hline
-        Switch Core và Distribution & C9300-24T-A & 4 & 5.597,99 & 586,22 & CDW \\ \hline
-        Switch Access PoE+ & C9200L-48P-4G-E & 8 & 3.523,99 & 738,06 & CDW \\ \hline
-        Switch máy chủ & C9200L-24T-4G-E & 1 & 1.264,00 & 33,09 & SHI \\ \hline
-        Mô-đun SFP đồng & GLC-TE= & 20 & 276,99 & 145,03 & CDW \\ \hline
-        Router biên & C8235-E-G2 & 2 & 5.207,49 & 272,66 & Hummingbird Networks \\ \hline
-        AP Wi-Fi 7 & CW9171I-RTG & 12 & 616,99 & 193,83 & CDW \\ \hline
-        \multicolumn{4}{|l|}{\textbf{Tổng trụ sở (75.206,54 USD)}} & \textbf{1.968,91} & \\ \hline
-        \multicolumn{6}{|l|}{\textit{Một cửa hàng tiêu chuẩn}} \\ \hline
-        Router cửa hàng & C1121-4P & 1 & 778,74 & 20,39 & Barcodes Inc. \\ \hline
-        Switch 16 cổng PoE+ & C1300-16P-2G & 1 & 732,76 & 19,18 & Hummingbird Networks \\ \hline
-        AP Wi-Fi 6 & EAP650 & 1 & 125,99 & 3,30 & CDW \\ \hline
-        \multicolumn{4}{|l|}{\textbf{Tổng một cửa hàng (1.637,49 USD)}} & \textbf{42,87} & \\ \hline
-    \end{tabular}
-    \caption{Danh mục và chi phí thiết bị mạng theo cấu hình tiêu chuẩn}
-    \label{tab:bom}
+\centering\singlespacing\small
+\caption{Phân bổ địa chỉ IP cho thiết bị đầu cuối và quản trị tại trụ sở}\label{tab:4-17}
+\begin{tabular}{|L{3.13cm}|L{6.16cm}|L{2.70cm}|L{2.05cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Địa chỉ hoặc dải cấp phát} & \textbf{Gateway / Prefix} & \textbf{Phương thức} \\ \hline
+Máy in văn phòng & 10.0.0.4--10.0.0.10 & 10.0.0.1/23 & Tĩnh \\ \hline
+Thiết bị văn phòng có dây & 10.0.0.11--10.0.1.254 & 10.0.0.1/23 & DHCP \\ \hline
+Thiết bị Wi-Fi nội bộ & 10.0.2.11--10.0.2.254 & 10.0.2.1/24 & DHCP \\ \hline
+Thiết bị Wi-Fi khách & 10.0.3.11--10.0.3.254 & 10.0.3.1/24 & DHCP \\ \hline
+Camera 1--10 & 10.0.4.4--10.0.4.13 & 10.0.4.1/27 & Tĩnh \\ \hline
+NVR & 10.0.4.14 & 10.0.4.1/27 & Tĩnh \\ \hline
+Switch Access & ACC1--ACC8: 10.0.4.68--10.0.4.75 (theo thứ tự); .76--.79 dự phòng & 10.0.4.65/26 & Tĩnh \\ \hline
+Access Point & Dải 10.0.4.80--10.0.4.99 & 10.0.4.65/26 & DHCP \\ \hline
+PC-IT & 10.0.4.100 & 10.0.4.65/26 & Tĩnh \\ \hline
+\end{tabular}
 \end{table}
+
+Dải cấp phát không đồng nghĩa tất cả địa chỉ đã được sử dụng. Gán tuần tự ACC1--ACC8 là quy ước đề xuất trong dải quản trị đã chốt; cần đối chiếu với cấu hình thực tế.
+
+\subsection{Địa chỉ thiết bị tại cửa hàng}
+
+Ba cửa hàng trong mô hình cơ sở sử dụng các khối địa chỉ:
+
+\begin{itemize}
+\item CH-HN001: 10.16.0.0/24.
+\item CH-DN001: 10.20.0.0/24.
+\item CH-HCM001: 10.24.0.0/24.
+\end{itemize}
+
+Các thiết bị cùng chức năng tại mỗi cửa hàng có phần địa chỉ host giống nhau để thuận tiện cho việc cấu hình và quản trị.
+
+{\singlespacing\small
+\begin{longtable}{|L{2.92cm}|L{1.36cm}|L{3.09cm}|L{3.09cm}|L{3.11cm}|}
+\caption{Địa chỉ IP thiết bị tại ba cửa hàng trong mô hình cơ sở}\label{tab:4-18} \\
+\hline
+\textbf{Thiết bị} & \textbf{VLAN / Prefix} & \textbf{CH-HN001} & \textbf{CH-DN001} & \textbf{CH-HCM001} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thiết bị} & \textbf{VLAN / Prefix} & \textbf{CH-HN001} & \textbf{CH-DN001} & \textbf{CH-HCM001} \\ \hline
+\endhead
+Gateway bán hàng & 10 /28 & 10.16.0.1 & 10.20.0.1 & 10.24.0.1 \\ \hline
+POS & 10 /28 & 10.16.0.2 & 10.20.0.2 & 10.24.0.2 \\ \hline
+Máy in hóa đơn & 10 /28 & 10.16.0.3 & 10.20.0.3 & 10.24.0.3 \\ \hline
+LED Menu & 10 /28 & 10.16.0.4 & 10.20.0.4 & 10.24.0.4 \\ \hline
+Order Queue Board & 10 /28 & 10.16.0.5 & 10.20.0.5 & 10.24.0.5 \\ \hline
+Gateway KDS & 20 /28 & 10.16.0.17 & 10.20.0.17 & 10.24.0.17 \\ \hline
+KDS master & 20 /28 & 10.16.0.18 & 10.20.0.18 & 10.24.0.18 \\ \hline
+KDS 2 & 20 /28 & 10.16.0.19 & 10.20.0.19 & 10.24.0.19 \\ \hline
+Gateway camera & 30 /28 & 10.16.0.33 & 10.20.0.33 & 10.24.0.33 \\ \hline
+Camera 1 & 30 /28 & 10.16.0.34 & 10.20.0.34 & 10.24.0.34 \\ \hline
+Camera 2 & 30 /28 & 10.16.0.35 & 10.20.0.35 & 10.24.0.35 \\ \hline
+Camera 3 & 30 /28 & 10.16.0.36 & 10.20.0.36 & 10.24.0.36 \\ \hline
+NVR & 30 /28 & 10.16.0.37 & 10.20.0.37 & 10.24.0.37 \\ \hline
+Gateway quản lý & 50 /28 & 10.16.0.49 & 10.20.0.49 & 10.24.0.49 \\ \hline
+Laptop quản lý & 50 /28 & DHCP & DHCP & DHCP \\ \hline
+Gateway thanh toán & 60 /29 & 10.16.0.65 & 10.20.0.65 & 10.24.0.65 \\ \hline
+EDC & 60 /29 & 10.16.0.66 & 10.20.0.66 & 10.24.0.66 \\ \hline
+Gateway quản trị & 99 /29 & 10.16.0.73 & 10.20.0.73 & 10.24.0.73 \\ \hline
+Switch & 99 /29 & 10.16.0.74 & 10.20.0.74 & 10.24.0.74 \\ \hline
+Access Point & 99 /29 & 10.16.0.75 & 10.20.0.75 & 10.24.0.75 \\* \hline
+Gateway Wi-Fi khách & 40 /24 & 192.168.100.1 & 192.168.100.1 & 192.168.100.1 \\* \hline
+\end{longtable}
+}
+
+Laptop quản lý được cấp phát địa chỉ động trong dải có phần host từ .50 đến .62 thuộc VLAN 50 của từng cửa hàng. Khi mở rộng KDS tại mỗi cửa hàng, KDS 3--9 nhận địa chỉ có phần host .20--.26 thuộc VLAN 20, và AP thứ hai nhận địa chỉ có phần host .76 thuộc VLAN 99. Các địa chỉ bổ sung giữ nguyên quy tắc khối /24 của từng cửa hàng.
+
+Các thiết bị Wi-Fi khách được cấp phát trong dải 192.168.100.10--\allowbreak{}192.168.100.254 độc lập tại mỗi cửa hàng. Địa chỉ AP VLAN 99 thuộc phương án thực tế; AP khách trong Packet Tracer kết nối access VLAN 40. Các VM WLC/Omada không được mô phỏng trong Packet Tracer.
+
+\subsection{Địa chỉ interface WAN}
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{5.5cm}|L{3.4cm}|R{2.4cm}|R{2.8cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Phương án} & \textbf{Mã thiết bị} & \textbf{Đơn giá (USD)} & \textbf{Tăng thêm (triệu đồng)} \\ \hline
-        Thay switch 16 cổng bằng switch 24 cổng & C1300-24P-4G & 1.033,99 & 7,89 \\ \hline
-        Bổ sung AP thứ hai & EAP650 & 125,99 & 3,30 \\ \hline
-    \end{tabular}
-    \caption{Chi phí tăng thêm theo nhu cầu của từng cửa hàng}
-    \label{tab:chi-phi-tang-them}
+\centering\singlespacing\small
+\caption{Địa chỉ IP các interface WAN và máy chủ SAAS trong mô phỏng}\label{tab:4-19}
+\begin{tabular}{|L{3.02cm}|L{1.94cm}|L{4.54cm}|L{4.54cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Interface} & \textbf{Địa chỉ IP} & \textbf{Next-hop} \\ \hline
+EDGE1 & Gi0/0 & 203.0.113.1/30 & 203.0.113.2 \\ \hline
+EDGE2 & Gi0/0 & 198.51.100.1/30 & 198.51.100.2 \\ \hline
+CH-HN001 & Gi0/0 & 192.0.2.1/30 & 192.0.2.2 \\ \hline
+CH-DN001 & Gi0/0 & 192.0.2.5/30 & 192.0.2.6 \\ \hline
+CH-HCM001 & Gi0/0 & 192.0.2.9/30 & 192.0.2.10 \\ \hline
+CH-HN300 & Gi0/0 & 192.0.2.13/30 & 192.0.2.14 \\ \hline
+CH-HN001 (LTE) & S0/0/0 & 192.0.2.17/30 & 192.0.2.18 \\ \hline
+SAAS & NIC & 192.0.2.130/26 & 192.0.2.129 \\ \hline
+\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:chi-phi-tang-them} chỉ tính phần chênh lệch 301,23 USD khi thay switch và toàn bộ đơn giá khi bổ sung AP. Số cửa hàng cần nâng cấp được xác định sau khảo sát.
+Các dải địa chỉ WAN trên thuộc nhóm địa chỉ dành riêng cho tài liệu và mô phỏng theo RFC 5737 \cite{r7}. Khi triển khai thực tế, các địa chỉ này được thay thế bằng địa chỉ IP public do nhà cung cấp dịch vụ Internet cấp.
 
-Nhà mạng cung cấp 2 modem/ONT tại trụ sở và một modem/ONT cho mỗi cửa hàng. Khối lượng cáp Cat6, cáp quang, tủ rack, bộ lưu điện và phụ kiện phụ thuộc vào mặt bằng từng địa điểm.
+\section{BOM và chi phí đầu tư, vận hành}
 
-\subsection{Tổng hợp chi phí}
-\label{subsec:tong-hop-chi-phi}
+\subsection{Danh mục thiết bị mạng}
+
+Danh mục thiết bị (Bill of Materials -- BOM) được xây dựng cho một trụ sở chính và 1.007 cửa hàng sử dụng cấu hình tiêu chuẩn.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{6.6cm}|R{3.6cm}|R{4.4cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Phạm vi} & \textbf{Chi phí (USD)} & \textbf{Chi phí quy đổi (triệu đồng)} \\ \hline
-        Trụ sở & 75.206,54 & 1.968,91 \\ \hline
-        Một cửa hàng tiêu chuẩn & 1.637,49 & 42,87 \\ \hline
-        Trụ sở và 3 cửa hàng đại diện & 80.119,01 & 2.097,52 \\ \hline
-        1.007 cửa hàng & 1.648.952,43 & 43.169,57 \\ \hline
-        \textbf{Trụ sở và 1.007 cửa hàng} & \textbf{1.724.158,97} & \textbf{45.138,48} \\ \hline
-    \end{tabular}
-    \caption{Tổng hợp chi phí phần cứng mạng theo phạm vi triển khai}
-    \label{tab:tong-hop-chi-phi}
+\centering\singlespacing\small
+\caption{BOM phần cứng mạng cần mua cho toàn hệ thống}\label{tab:4-20}
+\begin{tabular}{|L{1.04cm}|L{4.38cm}|L{2.09cm}|L{2.92cm}|L{3.13cm}|}
+\hline
+\textbf{STT} & \textbf{Model thiết bị} & \textbf{Trụ sở} & \textbf{Một cửa hàng} & \textbf{Toàn hệ thống} \\ \hline
+1 & C9300-24T-A & 4 & --- & 4 \\ \hline
+2 & C9200L-48P-4G-E & 8 & --- & 8 \\ \hline
+3 & C9200L-24T-4G-E & 1 & --- & 1 \\ \hline
+4 & GLC-TE= & 20 & --- & 20 \\ \hline
+5 & C8235-E-G2 & 2 & --- & 2 \\ \hline
+6 & CW9171I-RTG & 12 & --- & 12 \\ \hline
+7 & C1121-4P & --- & 1 & 1.007 \\ \hline
+8 & C1300-16P-2G & --- & 1 & 1.007 \\ \hline
+9 & TP-Link EAP650 & --- & 1 & 1.007 \\ \hline
+ & Tổng hạng mục phần cứng cần mua & \textbf{47} & \textbf{3} & \textbf{3.068} \\ \hline
+\end{tabular}
 \end{table}
 
-Chi phí phần cứng toàn chuỗi ước tính \textbf{45,14 tỷ đồng}, trong đó thiết bị tại các cửa hàng chiếm 95,64\%. Khi phân bổ cả chi phí thiết bị trụ sở, chi phí bình quân tăng từ 42,87 lên 44,82 triệu đồng mỗi cửa hàng.
+Danh mục gồm 3.048 thiết bị mạng chủ động và 20 module SFP, tổng 3.068 hạng mục cần mua. Không bao gồm 1.009 modem/ONT do nhà mạng cung cấp, thiết bị nghiệp vụ, máy chủ và thiết bị nâng cấp tùy chọn.
 
-\subsection{Phương án tối ưu chi phí}
-\label{subsec:toi-uu-chi-phi}
+\subsection{Phương pháp dự toán chi phí}
 
-Với một AP tại mỗi cửa hàng, việc chọn EAP650 thay cho CW9171I-RTG giảm 491 USD mỗi điểm. Tổng chi phí phần cứng của toàn chuỗi giảm từ 58.082,84 xuống 45.138,48 triệu đồng, tương đương 12.944,36 triệu đồng (22,3\%). Mức chênh lệch này chưa tính chi phí máy chủ, triển khai và đào tạo để vận hành đồng thời Catalyst 9800-CL và Omada.
+Đơn giá thiết bị được tham khảo từ các nhà phân phối CDW, SHI, Hummingbird Networks và Barcodes Inc. theo dữ liệu khảo sát của nhóm.
 
-\textbf{Phạm vi dự toán.} Tổng chi phí trên chỉ bao gồm phần cứng mạng. Giấy phép phần mềm và bảo mật, thiết bị nghiệp vụ, thuế, vật tư, thi công, đường truyền và bảo trì chưa có đủ báo giá. Riêng với 1.007 router cửa hàng, cần xác nhận quyền sử dụng IPsec và tường lửa phân vùng trong gói Security \cite{cisco-isr1000-security}.
+Tỷ giá quy đổi được sử dụng thống nhất theo tài liệu dự toán:
 
-% TODO: dàn ý gốc còn kế hoạch triển khai/lắp đặt và mục "Biện hộ cho thiết kế chi tiết"
-% (giải trình hiệu năng, khả năng mở rộng và chi phí đầu tư), chưa có nội dung.
+\begin{center}
+\textbf{1 USD = 26.180 VNĐ.}
+\end{center}
+
+Đây là tỷ giá tham chiếu được ghi nhận trong tài liệu của nhóm tại thời điểm 23 giờ ngày 11/12/2026.
+
+Chi phí được tính bằng cách nhân số lượng thiết bị với đơn giá và tỷ giá quy đổi. Các giá trị tiền Việt Nam được làm tròn đến hai chữ số thập phân, đơn vị triệu đồng.
+
+Đơn giá trong dự toán là giá bán lẻ tham khảo tại thị trường Mỹ, không phải báo giá chính thức của nhà phân phối tại Việt Nam.
+
+\subsection{Chi phí đầu tư thiết bị tại trụ sở}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Dự toán chi phí phần cứng mạng tại trụ sở chính}\label{tab:4-21}
+\begin{tabular}{|L{3.13cm}|L{1.11cm}|L{2.50cm}|L{3.44cm}|L{3.38cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{SL} & \textbf{Đơn giá (USD)} & \textbf{Thành tiền (triệu VNĐ)} & \textbf{Nguồn giá} \\ \hline
+C9300-24T-A & 4 & 5.597,99 & 586,22 & CDW \\ \hline
+C9200L-48P-4G-E & 8 & 3.523,99 & 738,06 & CDW \\ \hline
+C9200L-24T-4G-E & 1 & 1.264,00 & 33,09 & SHI \\ \hline
+GLC-TE= & 20 & 276,99 & 145,03 & CDW \\ \hline
+C8235-E-G2 & 2 & 5.207,49 & 272,66 & Hummingbird Networks \\ \hline
+CW9171I-RTG & 12 & 616,99 & 193,83 & CDW \\ \hline
+Tổng cộng &  & \textbf{---} & \textbf{1.968,91} &  \\ \hline
+\end{tabular}
+\end{table}
+
+Tổng chi phí phần cứng mạng tại trụ sở là 75.206,54 USD, tương đương 1.968,91 triệu đồng. Chi phí tập trung chủ yếu vào switch Core, Distribution và Access.
+
+\subsection{Chi phí đầu tư thiết bị tại cửa hàng}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Dự toán chi phí phần cứng mạng cho một cửa hàng tiêu chuẩn}\label{tab:4-22}
+\begin{tabular}{|L{3.13cm}|L{1.11cm}|L{2.50cm}|L{3.44cm}|L{3.38cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{SL} & \textbf{Đơn giá (USD)} & \textbf{Thành tiền (triệu VNĐ)} & \textbf{Nguồn giá} \\ \hline
+C1121-4P & 1 & 778,74 & 20,39 & Barcodes Inc \\ \hline
+C1300-16P-2G & 1 & 732,76 & 19,18 & Hummingbird Networks \\ \hline
+TP-Link EAP650 & 1 & 125,99 & 3,30 & CDW \\ \hline
+Tổng cộng &  & \textbf{---} & \textbf{42,87} &  \\ \hline
+\end{tabular}
+\end{table}
+
+Chi phí phần cứng mạng tại một cửa hàng tiêu chuẩn là 1.637,49 USD, tương đương khoảng 42,87 triệu đồng.
+
+Đối với cửa hàng cần nâng cấp, chi phí đầu tư thay đổi theo cấu hình lựa chọn.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Chi phí nâng cấp tùy chọn tại cửa hàng}\label{tab:4-23}
+\begin{tabular}{|L{4.86cm}|L{3.38cm}|L{6.27cm}|}
+\hline
+\textbf{Thiết bị nâng cấp} & \textbf{Đơn giá tham khảo} & \textbf{Chi phí tăng thêm} \\ \hline
+C1300-24P-4G & 1.033,99 USD & 7,89 triệu VNĐ so với switch tiêu chuẩn \\ \hline
+AP EAP650 bổ sung & 125,99 USD & 3,30 triệu VNĐ \\ \hline
+C1121-4PLTEP và module LTE & Chưa có báo giá & Chưa xác định \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Tổng hợp chi phí đầu tư}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Tổng hợp chi phí đầu tư phần cứng mạng}\label{tab:4-24}
+\begin{tabular}{|L{5.23cm}|L{4.10cm}|L{5.18cm}|}
+\hline
+\textbf{Phạm vi} & \textbf{Tổng chi phí (USD)} & \textbf{Tổng chi phí (triệu VNĐ)} \\ \hline
+Trụ sở chính & 75.206,54 & 1.968,91 \\ \hline
+Một cửa hàng tiêu chuẩn & 1.637,49 & 42,87 \\ \hline
+Trụ sở và 3 cửa hàng & 80.119,01 & 2.097,52 \\ \hline
+1.007 cửa hàng & 1.648.952,43 & 43.169,57 \\ \hline
+Trụ sở và 1.007 cửa hàng & \textbf{1.724.158,97} & \textbf{45.138,48} \\ \hline
+\end{tabular}
+\end{table}
+
+Tổng chi phí đầu tư phần cứng mạng cho quy mô toàn chuỗi là khoảng \textbf{45,138 tỷ đồng}, trong đó chi phí tại các cửa hàng chiếm khoảng 95,64\%.
+
+Chi phí tương ứng với mô hình một trụ sở và ba cửa hàng là khoảng 2,098 tỷ đồng nếu được triển khai bằng thiết bị thực tế. Chi phí này không phải chi phí thực hiện mô phỏng trên Cisco Packet Tracer.
+
+Các tổng chi phí được tính trực tiếp từ đơn giá USD trước khi làm tròn, nhằm tránh sai số tích lũy khi nhân với số lượng lớn cửa hàng.
+
+\subsection{Phân tích tối ưu chi phí}
+
+Một trong những phương án tối ưu chi phí của thiết kế là sử dụng TP-Link EAP650 tại cửa hàng thay cho Cisco CW9171I-RTG.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{So sánh chi phí theo phương án lựa chọn Access Point}\label{tab:4-25}
+\begin{tabular}{|L{7.88cm}|L{7.10cm}|}
+\hline
+\textbf{Phương án} & \textbf{Chi phí phần cứng mạng toàn chuỗi (triệu VNĐ)} \\ \hline
+Sử dụng Cisco CW9171I-RTG tại cả trụ sở và cửa hàng & 58.082,84 \\ \hline
+Sử dụng Cisco tại trụ sở và TP-Link EAP650 tại cửa hàng & 45.138,48 \\ \hline
+Chi phí tiết kiệm & \textbf{12.944,36} \\ \hline
+Tỷ lệ tiết kiệm & \textbf{22,3\%} \\ \hline
+\end{tabular}
+\end{table}
+
+Phương án sử dụng TP-Link EAP650 tại cửa hàng giúp giảm khoảng 12,944 tỷ đồng chi phí đầu tư phần cứng mạng so với việc sử dụng Cisco CW9171I-RTG cho toàn chuỗi.
+
+Đổi lại, doanh nghiệp phải vận hành hai hệ thống quản lý Wi-Fi riêng biệt. Chi phí triển khai Omada Controller, đào tạo nhân sự và tài nguyên máy chủ bổ sung chưa được khấu trừ trong khoản tiết kiệm trên.
+
+\subsection{Chi phí vận hành và các khoản chưa được tính}
+
+Dự toán phần cứng chưa bao gồm toàn bộ chi phí triển khai và vận hành thực tế.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các khoản chi phí đầu tư và vận hành hệ thống}\label{tab:4-26}
+\begin{tabular}{|L{2.80cm}|L{7.82cm}|L{3.88cm}|}
+\hline
+\textbf{Nhóm chi phí} & \textbf{Hạng mục} & \textbf{Giá trị} \\ \hline
+CAPEX & Phần cứng mạng toàn chuỗi & 45.138,48 triệu VNĐ \\ \hline
+CAPEX & Vật tư, cáp mạng, tủ rack và UPS & Chưa có báo giá \\ \hline
+CAPEX & Lắp đặt và cấu hình tại trụ sở & Chưa có báo giá \\ \hline
+CAPEX & Lắp đặt và cấu hình tại 1.007 cửa hàng & Chưa có báo giá \\ \hline
+CAPEX & Thiết bị LTE cho cửa hàng trọng yếu & Chưa có báo giá \\ \hline
+CAPEX/OPEX & Giấy phép phần mềm và bảo mật & Chưa có báo giá \\ \hline
+OPEX & Cước hai đường truyền Internet tại trụ sở & Chưa có báo giá \\ \hline
+OPEX & Cước Internet tại 1.007 cửa hàng & Chưa có báo giá \\ \hline
+OPEX & Cước LTE và dịch vụ IP tĩnh & Chưa có báo giá \\ \hline
+OPEX & Bảo trì, hỗ trợ kỹ thuật và nhân sự vận hành & Chưa có báo giá \\ \hline
+\end{tabular}
+\end{table}
+
+Trong đó:
+
+\begin{itemize}
+\item \textbf{CAPEX} là chi phí đầu tư ban đầu cho phần cứng, vật tư, triển khai và các giấy phép mua một lần.
+\item \textbf{OPEX} là chi phí định kỳ để vận hành, duy trì đường truyền, sử dụng giấy phép thuê bao và bảo trì hệ thống.
+\end{itemize}
+
+Chi phí giấy phép Security tại cửa hàng có ảnh hưởng đáng kể đến tổng mức đầu tư do cần triển khai cho 1.007 router. Nếu đơn giá giấy phép tăng thêm 100 USD cho mỗi router, tổng chi phí toàn chuỗi sẽ tăng khoảng 2.636,33 triệu đồng.
+
+Ngoài ra, dự toán chưa bao gồm thuế giá trị gia tăng, thuế nhập khẩu và chi phí mua các thiết bị nghiệp vụ như POS, KDS, camera, NVR và máy chủ.
+
+\subsection{Tổng chi phí sở hữu trong ba năm}
+
+Tổng chi phí sở hữu (Total Cost of Ownership -- TCO) trong ba năm được xác định theo công thức:
+
+\begin{center}
+\textbf{TCO\textsubscript{3} = CAPEX + 3 $\times$ OPEX năm}
+\end{center}
+
+Trong đó:
+
+\begin{itemize}
+\item CAPEX: Tổng chi phí đầu tư ban đầu.
+\item OPEX năm: Tổng chi phí vận hành trung bình trong một năm.
+\end{itemize}
+
+Với dữ liệu hiện có, nhóm xác định được chi phí đầu tư phần cứng mạng cơ sở là 45.138,48 triệu đồng. Các khoản chi phí còn lại cần được xác định thông qua báo giá chính thức và khảo sát triển khai thực tế.
+
+Do chưa có đầy đủ dữ liệu về chi phí vận hành và giấy phép, nhóm chưa đưa ra giá trị TCO ba năm cụ thể nhằm tránh sử dụng các số liệu giả định thiếu căn cứ.
+

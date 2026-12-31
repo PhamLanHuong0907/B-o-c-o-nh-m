@@ -1,642 +1,997 @@
-\chapter{Thiết kế logic hệ thống mạng}
+\chapter{Cơ sở lý luận và thiết kế logic}
 \label{ch:thiet-ke-logic}
 
-% Nội dung Chương 3 (Giai đoạn 1 - Bước 3: Thiết kế logic)
+\section{Cơ sở lý thuyết}
 
-% =====================================================================
-\section{Kiến trúc tổng thể hệ thống mạng}
-\label{sec:kien-truc-tong-the}
+\subsection{Công nghệ kết nối và định tuyến}
 
-Hệ thống kết nối 1.007 cửa hàng với trụ sở theo mô hình hub-and-spoke (Hình~\ref{fig:mo-hinh-wan}). Mạng LAN tại trụ sở gồm ba lớp Core, Distribution và Access. Mỗi cửa hàng thiết lập hai đường hầm GRE over IPsec qua Internet cáp quang, lần lượt đến EDGE1 và EDGE2.
+\begin{itemize}
+    \item \textbf{VLAN (Virtual Local Area Network):} Phân chia một mạng vật lý thành các mạng logic độc lập, giúp giới hạn miền quảng bá và kiểm soát lưu lượng giữa các nhóm thiết bị.
+    \item \textbf{IEEE 802.1Q:} Hỗ trợ truyền lưu lượng của nhiều VLAN trên cùng một liên kết trunk thông qua cơ chế gắn thẻ VLAN.
+    \item \textbf{VLSM (Variable Length Subnet Mask):} Phân chia không gian địa chỉ IP thành các mạng con có độ dài mặt nạ khác nhau, phù hợp với nhu cầu sử dụng của từng mạng.
+    \item \textbf{OSPF (Open Shortest Path First):} Giao thức định tuyến động theo trạng thái liên kết, sử dụng thông tin về cấu trúc mạng để lựa chọn đường đi có tổng chi phí thấp nhất, hỗ trợ phân vùng và tổng hợp tuyến \cite{r6}.
+    \item \textbf{GRE (Generic Routing Encapsulation):} Cơ chế đóng gói gói tin bên trong một đường hầm logic, hỗ trợ truyền lưu lượng multicast cần thiết cho giao thức OSPF.
+    \item \textbf{IPsec (Internet Protocol Security):} Tập hợp các giao thức bảo vệ dữ liệu ở lớp mạng, hỗ trợ mã hóa, xác thực và bảo đảm tính toàn vẹn của dữ liệu truyền tải.
+    \item \textbf{NAT (Network Address Translation):} Chuyển đổi địa chỉ mạng, cho phép các thiết bị sử dụng địa chỉ IP nội bộ truy cập Internet.
+\end{itemize}
 
-Trụ sở có 324 thiết bị đầu cuối, thuộc nhóm campus cỡ vừa (200--1.000 thiết bị) theo phân loại của Teare \cite{teare}. Các cửa hàng dùng chung một thiết kế mẫu, chỉ khác nhau về địa chỉ và mã định danh. Vì vậy, nhóm thiết kế chi tiết trụ sở và một cửa hàng mẫu, sau đó nhân rộng theo quy tắc đánh địa chỉ.
+\subsection{Công nghệ dự phòng và bảo mật}
+
+\begin{itemize}
+    \item \textbf{HSRP (Hot Standby Router Protocol):} Cho phép nhiều thiết bị lớp 3 sử dụng chung một địa chỉ gateway ảo, hỗ trợ chuyển đổi thiết bị đảm nhiệm gateway khi xảy ra sự cố.
+    \item \textbf{Rapid PVST+:} Cơ chế cây bao trùm theo từng VLAN, ngăn vòng lặp lớp 2 và hỗ trợ chuyển đổi liên kết dự phòng.
+    \item \textbf{EtherChannel và LACP:} Gộp nhiều liên kết vật lý thành một liên kết logic, tăng năng lực truyền tải và khả năng duy trì kết nối khi một liên kết thành phần gặp sự cố.
+    \item \textbf{ACL (Access Control List):} Tập hợp các quy tắc cho phép hoặc từ chối lưu lượng dựa trên địa chỉ nguồn, đích, giao thức và cổng dịch vụ.
+    \item \textbf{Zone-Based Firewall:} Phân chia các interface thành những vùng bảo mật và áp dụng chính sách kiểm soát lưu lượng giữa các vùng, có khả năng theo dõi trạng thái kết nối \cite{r10}.
+    \item \textbf{QoS (Quality of Service):} Phân loại, đánh dấu, ưu tiên và giới hạn lưu lượng nhằm bảo vệ các ứng dụng quan trọng khi xảy ra cạnh tranh băng thông.
+\end{itemize}
+
+\subsection{Công nghệ quản trị mạng}
+
+\begin{itemize}
+    \item \textbf{DHCP:} Tự động cấp phát địa chỉ IP và các thông số mạng cho thiết bị.
+    \item \textbf{DNS:} Phân giải tên miền thành địa chỉ IP.
+    \item \textbf{SSH:} Cung cấp kết nối quản trị thiết bị từ xa qua kênh mã hóa.
+    \item \textbf{SNMP:} Thu thập thông tin trạng thái, lưu lượng, CPU và bộ nhớ thiết bị.
+    \item \textbf{Syslog:} Thu thập và lưu trữ nhật ký hoạt động của thiết bị mạng.
+    \item \textbf{NTP:} Đồng bộ thời gian giữa các thành phần trong hệ thống.
+    \item \textbf{IP SLA:} Chủ động gửi các gói kiểm tra để theo dõi khả năng kết nối, độ trễ và chất lượng đường truyền.
+\end{itemize}
+
+\section{Tiêu chí thiết kế và cách tiếp cận}
+
+\subsection{Cách tiếp cận thiết kế}
+
+Thiết kế logic áp dụng Top-Down Network Design: chuyển các yêu cầu thành kiến trúc, phân vùng địa chỉ, định tuyến, dự phòng, bảo mật, QoS và quản trị. Bảng dưới đây liên kết trực tiếp sáu bài toán với các giải pháp được lựa chọn.
+
+\subsection{Cơ sở lựa chọn giải pháp}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Đối chiếu bài toán và giải pháp thiết kế logic}\label{tab:3-4}
+\begin{tabular}{|L{1.45cm}|L{6.36cm}|L{6.70cm}|}
+\hline
+\textbf{Bài toán} & \textbf{Giải pháp thiết kế được lựa chọn} & \textbf{Cơ sở lựa chọn} \\ \hline
+BT01 & WAN Hub-and-Spoke, LAN phân cấp tại trụ sở, Local Internet Breakout & Phù hợp với mô hình quản lý tập trung và đặc điểm trao đổi dữ liệu của chuỗi cửa hàng. \\ \hline
+BT02 & Quy hoạch địa chỉ theo VLSM, OSPF đa vùng và tổng hợp tuyến & Hạn chế trùng lặp địa chỉ, giảm kích thước bảng định tuyến tại mạng lõi và hỗ trợ mở rộng. \\ \hline
+BT03 & Phân loại lưu lượng và QoS & Bảo vệ lưu lượng nghiệp vụ khi các ứng dụng sử dụng chung đường truyền. \\ \hline
+BT04 & VLAN, ACL, Zone-Based Firewall và IPsec & Phân vùng mạng, giới hạn quyền truy cập và bảo vệ dữ liệu truyền qua Internet. \\ \hline
+BT05 & HSRP, Rapid PVST+, EtherChannel, hai router biên và các đường hầm dự phòng & Hạn chế ảnh hưởng của sự cố thiết bị và đường truyền. \\ \hline
+BT06 & SSH, SNMP, Syslog, NTP, IP SLA và quản lý Wi-Fi tập trung & Hỗ trợ vận hành, phát hiện sự cố và chuẩn hóa quản trị mạng. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Thiết kế kiến trúc tổng thể}
+
+\subsection{Kiến trúc mạng WAN}
+
+Hệ thống WAN được thiết kế theo mô hình Hub-and-Spoke, trong đó trụ sở chính đóng vai trò trung tâm (Hub), các cửa hàng đóng vai trò các điểm kết nối (Spoke).
+
+Mô hình này phù hợp với đặc điểm nghiệp vụ của doanh nghiệp, do các cửa hàng chủ yếu trao đổi dữ liệu với trụ sở chính và không có nhu cầu kết nối trực tiếp với nhau.
+
+Kiến trúc mạng WAN gồm hai lớp:
+
+\begin{itemize}
+\item \textbf{Underlay:} hạ tầng kết nối Internet vật lý giữa các địa điểm. Trụ sở sử dụng hai nhà cung cấp dịch vụ Internet, còn cửa hàng thông thường sử dụng một đường truyền cáp quang.
+\item \textbf{Overlay:} các đường hầm GRE over IPsec được xây dựng trên hạ tầng Internet, tạo kết nối mạng nội bộ giữa cửa hàng và trụ sở.
+\end{itemize}
+
+Hai router biên EDGE1 và EDGE2 tại trụ sở đảm nhiệm chức năng kết thúc đường hầm VPN, định tuyến giữa các miền và kết nối Internet.
+
+Mỗi cửa hàng thiết lập hai đường hầm VPN tới hai router biên. Các cửa hàng trọng yếu có thể sử dụng thêm kết nối LTE/5G dự phòng.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_1_mo_hinh_wan}
-    \caption{Mô hình kết nối tổng thể mạng WAN}
-    \label{fig:mo-hinh-wan}
+    \caption{Kiến trúc mạng WAN Hub-and-Spoke của toàn chuỗi}
+    \label{fig:3-1}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_1_mo_hinh_wan_v2.png}
 \end{figure}
 
-OSPF chia mạng thành Area 0 tại trụ sở và ba vùng cửa hàng. Area 1, Area 2 và Area 3 lần lượt tương ứng với miền Bắc, miền Trung và miền Nam. EDGE1 và EDGE2 là hai router biên vùng (ABR) kết nối cả ba vùng với Area 0. Trong điều kiện bình thường, lưu lượng VPN ưu tiên EDGE1, còn lưu lượng Internet của trụ sở ưu tiên EDGE2.
+\subsection{Kiến trúc mạng LAN tại trụ sở}
 
-\textbf{Giới hạn của thiết kế:} Hai router biên cùng đặt tại trụ sở nên chỉ bảo đảm dự phòng ở cấp thiết bị và đường truyền, chưa đáp ứng trường hợp toàn bộ trụ sở gặp sự cố. Phương án xây dựng trung tâm dữ liệu dự phòng nằm ngoài phạm vi đề tài.
+Mạng LAN tại trụ sở được tổ chức theo mô hình phân cấp ba lớp: Core, Distribution và Access, kết hợp khối Enterprise Edge để kết nối mạng WAN và Internet.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{7.5cm}|L{7.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Yêu cầu hệ thống} & \textbf{Giải pháp thiết kế} \\ \hline
-        POS, kho, đơn trực tuyến và báo cáo đồng bộ về hệ thống trung tâm & Mô hình hub-and-spoke với trụ sở làm điểm kết nối trung tâm \\ \hline
-        Bảo vệ dữ liệu nội bộ của 1.007 cửa hàng khi truyền qua Internet & Internet cáp quang kết hợp VPN IPsec \\ \hline
-        Quy mô lớn, cần phân cấp định tuyến và tự chuyển tuyến khi sự cố & OSPF đa vùng kết hợp GRE over IPsec \\ \hline
-        Dynamics 365 (ERP) là dịch vụ SaaS, mục tiêu RTT dưới 150 ms & Local Internet Breakout tại cửa hàng \\ \hline
-        Trụ sở là trung tâm kết nối và quản lý toàn chuỗi & Hai ISP và hai router biên EDGE1, EDGE2 \\ \hline
-    \end{tabular}
-    \caption{Đối chiếu yêu cầu hệ thống và giải pháp thiết kế}
-    \label{tab:yeu-cau-giai-phap}
+\centering\singlespacing\small
+\caption{Vai trò các thành phần mạng LAN tại trụ sở}\label{tab:3-5}
+\begin{tabular}{|L{2.75cm}|L{12.23cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Chức năng trong thiết kế} \\ \hline
+Core & Chuyển tiếp dữ liệu tốc độ cao giữa các switch Distribution, router biên và vùng máy chủ. \\ \hline
+Distribution & Định tuyến liên VLAN, cung cấp gateway dự phòng và thực thi chính sách kiểm soát truy cập. \\ \hline
+Access & Kết nối thiết bị đầu cuối, Access Point và camera; cung cấp nguồn PoE cho thiết bị tương thích. \\ \hline
+Server Switch & Kết nối các máy chủ tới lớp Core. \\ \hline
+Enterprise Edge & Kết nối Internet, kết thúc VPN, định tuyến WAN và thực hiện các chính sách bảo mật tại biên mạng. \\ \hline
+\end{tabular}
 \end{table}
-
-% =====================================================================
-\section{Mô hình mạng LAN tại trụ sở}
-\label{sec:lan-tru-so}
-
-Trong mô hình ba lớp (Hình~\ref{fig:lan-tru-so}), lớp Core chuyển mạch tốc độ cao giữa lớp Distribution, router biên và vùng máy chủ. Lớp Distribution định tuyến liên VLAN, cung cấp gateway dự phòng và thực thi ACL. Lớp Access kết nối thiết bị đầu cuối và cấp nguồn PoE.
-
-Với quy mô này, lớp Core và Distribution có thể gộp làm một \cite{collapsed-core}. Nhóm giữ hai lớp riêng để tách kết nối máy chủ và router biên khỏi lớp thực thi chính sách, đồng thời thuận tiện khi mở rộng trụ sở. Đổi lại, thiết kế cần thêm hai switch lớp 3.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_2_lan_tru_so}
-    \caption{Sơ đồ mạng LAN trụ sở}
-    \label{fig:lan-tru-so}
+    \caption{Kiến trúc mạng LAN phân cấp tại trụ sở chính}
+    \label{fig:3-2}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_2_lan_tru_so_v2.png}
 \end{figure}
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.1cm}|L{5.6cm}|L{5.9cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Thành phần} & \textbf{Quyết định thiết kế} & \textbf{Cơ sở lựa chọn} \\ \hline
-        CORE1 -- CORE2 & Hai switch độc lập, kết nối EtherChannel Po1 (LACP), trunk VLAN 150 và 998. & Duy trì khả năng hoạt động độc lập và hạn chế ảnh hưởng khi một switch gặp sự cố. \\ \hline
-        Core -- Distribution và Core -- Edge & Liên kết L3 sử dụng subnet /30 và OSPF. & Loại bỏ vòng lặp L2 trên các liên kết này, hỗ trợ chia tải và dự phòng định tuyến. \\ \hline
-        DIST1 -- DIST2 & EtherChannel Po2 (LACP), trunk VLAN 30, 40, 99, 110 và 120. & Duy trì kết nối L2 giữa hai thiết bị Distribution và hỗ trợ hoạt động của HSRP. \\ \hline
-        Access & ACC2 phục vụ VLAN 30, 99. Các switch còn lại phục vụ VLAN 40, 99, 110, 120. & Giới hạn phạm vi VLAN camera và tách biệt với mạng người dùng tại lớp Access. \\ \hline
-    \end{tabular}
-    \caption{Các quyết định thiết kế LAN trụ sở}
-    \label{tab:quyet-dinh-lan-tru-so}
-\end{table}
+Các quyết định thiết kế chính gồm:
 
-% =====================================================================
-\section{Mô hình mạng LAN tại cửa hàng}
-\label{sec:lan-cua-hang}
+\begin{itemize}
+\item CORE1 và CORE2 hoạt động độc lập, kết nối với nhau bằng EtherChannel Po1.
+\item DIST1 và DIST2 đảm nhiệm gateway cho các VLAN người dùng và quản trị, kết nối với nhau bằng EtherChannel Po2.
+\item Các switch Access có hai uplink, lần lượt kết nối tới DIST1 và DIST2.
+\item Các kết nối giữa Core, Distribution và Edge sử dụng liên kết lớp 3 và định tuyến OSPF.
+\item Switch máy chủ kết nối trực tiếp tới cả CORE1 và CORE2.
+\item ACC2 được dành cho camera và thiết bị quản trị; ACC1 và ACC3--ACC8 phục vụ các thiết bị còn lại.
+\end{itemize}
 
-Mỗi cửa hàng sử dụng một router và một switch PoE. Bảy VLAN tách các nhóm thiết bị theo chức năng và phạm vi truy cập (Hình~\ref{fig:lan-cua-hang}).
+Kiến trúc trên giúp phân tách chức năng chuyển tiếp, kiểm soát truy cập và kết nối thiết bị đầu cuối, đồng thời tạo điều kiện triển khai các cơ chế dự phòng.
+
+\subsection{Kiến trúc mạng LAN tại cửa hàng}
+
+Do quy mô mạng tại cửa hàng nhỏ hơn trụ sở chính, nhóm lựa chọn mô hình gồm một router và một switch PoE thay vì triển khai kiến trúc phân cấp ba lớp.
+
+Router cửa hàng đảm nhiệm các chức năng:
+
+\begin{itemize}
+\item Cung cấp gateway cho các VLAN.
+\item Định tuyến lưu lượng nội bộ và lưu lượng về trụ sở.
+\item Thiết lập các đường hầm VPN.
+\item Thực hiện NAT đối với lưu lượng truy cập Internet.
+\item Kiểm soát truy cập giữa các vùng mạng.
+\end{itemize}
+
+Router kết nối với switch thông qua một liên kết trunk IEEE 802.1Q, mang lưu lượng của bảy VLAN. Access Point kết nối với switch để cung cấp các mạng không dây tương ứng cho nhân viên và khách hàng.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_3_lan_cua_hang}
-    \caption{Sơ đồ mạng LAN cửa hàng mẫu CH-HN001}
-    \label{fig:lan-cua-hang}
+    \caption{Kiến trúc mạng LAN tại cửa hàng CH-HN001}
+    \label{fig:3-3}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_3_lan_cua_hang_v2.png}
 \end{figure}
 
-Router là gateway của cả bảy VLAN và kết nối với switch qua trunk 802.1Q. AP phát Wi-Fi khách trên VLAN 40, Wi-Fi nhân viên trên VLAN 50 và được quản trị qua VLAN 99. Thiết bị thanh toán (EDC) thuộc VLAN 60 nếu kết nối Ethernet, hoặc dùng mạng di động độc lập nếu có SIM riêng.
+Trong Cisco Packet Tracer, router cửa hàng sử dụng các subinterface để mô phỏng định tuyến liên VLAN. Đối với thiết bị thực tế có các cổng switch tích hợp, gateway VLAN được triển khai thông qua các interface VLAN (SVI).
 
-% =====================================================================
-\section{Thiết kế kết nối WAN}
-\label{sec:ket-noi-wan}
+\section{Thiết kế VLAN và quy hoạch địa chỉ IP}
 
-\subsection{Mô hình kết nối và phân luồng dữ liệu}
-\label{subsec:phan-luong-du-lieu}
+\subsection{Quy hoạch địa chỉ toàn chuỗi}
 
-\textbf{Hạ tầng truyền dẫn (underlay).} Trụ sở sử dụng hai đường truyền từ hai ISP khác nhau. Mỗi cửa hàng sử dụng một đường Internet cáp quang.
+Hệ thống lựa chọn dải địa chỉ private 10.0.0.0/8 để quy hoạch các mạng nội bộ. Các khối địa chỉ được phân bổ theo địa điểm và chức năng, tạo điều kiện tổng hợp tuyến giữa các vùng OSPF.
 
-\textbf{Kết nối logic (overlay).} Hai đường hầm GRE over IPsec chuyển dữ liệu nghiệp vụ và quản trị giữa cửa hàng và trụ sở. Lưu lượng đến Dynamics 365, đơn vị thanh toán và Internet của khách đi trực tiếp qua ISP tại cửa hàng (local breakout), như thể hiện ở Hình~\ref{fig:phan-luong-du-lieu}.
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Quy hoạch các khối địa chỉ IP toàn chuỗi}\label{tab:3-6}
+\begin{tabular}{|L{3.64cm}|L{11.34cm}|}
+\hline
+\textbf{Khối địa chỉ} & \textbf{Phạm vi sử dụng} \\ \hline
+10.0.0.0/16 & Trụ sở chính \\ \hline
+10.16.0.0/14 & Các cửa hàng miền Bắc \\ \hline
+10.20.0.0/14 & Các cửa hàng miền Trung \\ \hline
+10.24.0.0/14 & Các cửa hàng miền Nam \\ \hline
+10.250.0.0/17 & Đường hầm kết nối tới EDGE1 và các đường hầm GRE nội bộ \\ \hline
+10.251.0.0/17 & Đường hầm kết nối tới EDGE2 \\ \hline
+192.168.100.0/24 & Wi-Fi khách hàng tại các cửa hàng \\ \hline
+\end{tabular}
+\end{table}
 
-Oppenheimer khuyến nghị tập trung kết nối Internet tại lớp Core để đơn giản hóa việc kiểm soát an ninh \cite{oppenheimer2011topdown}. Nhóm chọn local breakout vì Dynamics 365 là dịch vụ SaaS, nếu đi vòng qua trụ sở sẽ tăng độ trễ và tải trên đường truyền trung tâm. Rủi ro an ninh được kiểm soát bằng tường lửa phân vùng tại từng cửa hàng (Mục~\ref{subsec:chinh-sach-cua-hang}).
+Mỗi miền được cấp một khối /14, cho phép chia thành 1.024 mạng /24. Mỗi cửa hàng được cấp một mạng /24 riêng.
+
+Địa chỉ mạng của cửa hàng thứ n được xác định bằng địa chỉ đầu của miền cộng với (n $-$ 1) $\times$ 256.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Minh họa quy tắc cấp phát địa chỉ cửa hàng}\label{tab:3-7}
+\begin{tabular}{|L{9.19cm}|L{5.79cm}|}
+\hline
+\textbf{Cửa hàng} & \textbf{Mạng được cấp phát} \\ \hline
+CH-HN001 & 10.16.0.0/24 \\ \hline
+CH-HN002 & 10.16.1.0/24 \\ \hline
+CH-HN300 & 10.17.43.0/24 \\ \hline
+CH-DN001 & 10.20.0.0/24 \\ \hline
+CH-HCM001 & 10.24.0.0/24 \\ \hline
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_4_phan_luong_du_lieu}
-    \caption{Phân luồng dữ liệu VPN và Internet tại cửa hàng}
-    \label{fig:phan-luong-du-lieu}
+    \caption{Cây phân cấp địa chỉ IP toàn chuỗi}
+    \label{fig:3-4}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_5_cay_dia_chi_ip_v2.png}
 \end{figure}
 
-\subsection{Phạm vi dự phòng}
-\label{subsec:pham-vi-du-phong}
+Riêng mạng Wi-Fi khách hàng sử dụng chung dải 192.168.100.0/24 tại mọi cửa hàng. Do lưu lượng mạng này được NAT tại chỗ và không quảng bá vào OSPF, việc sử dụng lại dải địa chỉ không gây trùng lặp trong mạng WAN nội bộ.
 
-Hai đường hầm bảo vệ kết nối khi một router biên hoặc một ISP tại trụ sở gặp sự cố. Đường đi của lưu lượng trong các tình huống này được trình bày ở Mục~\ref{subsec:du-phong-wan}.
+\subsection{Phân chia VLAN tại trụ sở chính}
 
-Cả hai đường hầm cùng phụ thuộc vào đường truyền và router tại cửa hàng. Khi đường Internet của cửa hàng hỏng, cả hai đường hầm mất kết nối nhưng mạng LAN vẫn hoạt động. Khi router cửa hàng hỏng, cửa hàng mất thêm định tuyến liên VLAN, chỉ các thiết bị cùng VLAN còn liên lạc được qua switch.
-
-% =====================================================================
-\section{Quy hoạch địa chỉ IP theo VLSM}
-\label{sec:vlan-ip}
-
-\subsection{Phân cấp địa chỉ IP toàn hệ thống}
-\label{subsec:phan-cap-ip}
-
-Hệ thống sử dụng dải địa chỉ IP riêng 10.0.0.0/8. Trụ sở được cấp một khối /16, mỗi miền được cấp một khối /14 và mỗi cửa hàng được cấp một khối /24 (Hình~\ref{fig:cay-dia-chi-ip}). Phương án phân cấp này hỗ trợ tổng hợp tuyến và mở rộng tối đa 1.024 cửa hàng tại mỗi miền.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{hinh3_5_cay_dia_chi_ip}
-    \caption{Cây phân cấp địa chỉ IP}
-    \label{fig:cay-dia-chi-ip}
-\end{figure}
-
-Gọi $A_0$ là địa chỉ đầu khối /14 của miền, biểu diễn dưới dạng số nguyên 32 bit. Mỗi khối /24 có 256 địa chỉ nên địa chỉ mạng của cửa hàng thứ $n$ là
-\[
-    A_n = A_0 + (n - 1) \times 256, \qquad 1 \le n \le 1\,024.
-\]
-
-\subsection{VLAN và VLSM tại trụ sở}
-\label{subsec:vlsm-tru-so}
-
-Mạng LAN tại trụ sở được phân chia thành 6 VLAN chức năng. Kỹ thuật VLSM được áp dụng để phân bổ kích thước mạng con phù hợp với nhu cầu sử dụng địa chỉ IP của từng VLAN.
+Mạng trụ sở được chia thành sáu VLAN phục vụ người dùng, máy chủ và quản trị.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{1.7cm}|L{3.2cm}|L{3.1cm}|L{2.8cm}|L{2.8cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{VLAN} & \textbf{Chức năng} & \textbf{Địa chỉ mạng} & \textbf{Broadcast} & \textbf{Gateway} \\ \hline
-        110 & Nhân viên & 10.0.0.0/23 & 10.0.1.255 & 10.0.0.1 \\ \hline
-        120 & Wi-Fi nội bộ & 10.0.2.0/24 & 10.0.2.255 & 10.0.2.1 \\ \hline
-        40 & Wi-Fi khách & 10.0.3.0/24 & 10.0.3.255 & 10.0.3.1 \\ \hline
-        30 & Camera & 10.0.4.0/27 & 10.0.4.31 & 10.0.4.1 \\ \hline
-        150 & Máy chủ & 10.0.4.32/28 & 10.0.4.47 & 10.0.4.33 \\ \hline
-        99 & Quản trị & 10.0.4.64/26 & 10.0.4.127 & 10.0.4.65 \\ \hline
-    \end{tabular}
-    \caption{Quy hoạch VLAN và địa chỉ IP tại trụ sở}
-    \label{tab:vlan-tru-so}
+\centering\singlespacing\small
+\caption{Quy hoạch VLAN và địa chỉ IP tại trụ sở}\label{tab:3-8}
+\begin{tabular}{|L{1.40cm}|L{3.46cm}|L{4.64cm}|L{4.54cm}|}
+\hline
+\textbf{VLAN} & \textbf{Chức năng} & \textbf{Subnet} & \textbf{Gateway ảo} \\ \hline
+110 & Nhân viên & 10.0.0.0/23 & 10.0.0.1 \\ \hline
+120 & Wi-Fi nội bộ & 10.0.2.0/24 & 10.0.2.1 \\ \hline
+40 & Wi-Fi khách hàng & 10.0.3.0/24 & 10.0.3.1 \\ \hline
+30 & Camera & 10.0.4.0/27 & 10.0.4.1 \\ \hline
+150 & Máy chủ & 10.0.4.32/28 & 10.0.4.33 \\ \hline
+99 & Quản trị & 10.0.4.64/26 & 10.0.4.65 \\ \hline
+\end{tabular}
 \end{table}
 
-Mỗi VLAN sử dụng địa chỉ gateway ảo HSRP. Hai địa chỉ IP kế tiếp được dành cho hai switch lớp 3 tham gia nhóm HSRP và được loại trừ khỏi dải cấp phát cho thiết bị đầu cuối.
+Các VLAN 110, 120, 40, 30 và 99 sử dụng gateway dự phòng trên cặp DIST1/DIST2. Riêng VLAN 150 sử dụng gateway dự phòng trên CORE1/CORE2.
 
-% TODO: phụ lục địa chỉ (tab:pl-vlan150, app:dia-chi) chưa có trong báo cáo.
-Địa chỉ của từng máy chủ và bộ điều khiển trong VLAN 150 được liệt kê tại Bảng~\ref{tab:pl-vlan150}, Phụ lục~\ref{app:dia-chi}.
+Ngoài sáu VLAN chức năng, hệ thống sử dụng:
 
-\subsection{VLAN và VLSM tại cửa hàng}
-\label{subsec:vlsm-cua-hang}
+\begin{itemize}
+\item VLAN 998: VLAN trung chuyển giữa CORE1 và CORE2, sử dụng subnet 10.0.255.0/30.
+\item VLAN 999: native VLAN mặc định trên các trunk giữa thiết bị mạng và không cấp cho thiết bị người dùng.
+\end{itemize}
 
-Mỗi cửa hàng được cấp một khối địa chỉ /24, phân chia thành sáu mạng con theo phương pháp VLSM. Riêng VLAN Wi-Fi khách sử dụng dải địa chỉ 192.168.100.0/24 thống nhất tại các cửa hàng.
+VLAN 999 không áp dụng cho trunk tới Access Point thực tế. Các trunk này sử dụng VLAN 99 làm native VLAN để truyền lưu lượng quản trị AP không gắn thẻ.
+
+\subsection{Phân chia VLAN tại cửa hàng}
+
+Mỗi cửa hàng được chia thành bảy VLAN, trong đó sáu VLAN nội bộ được cấp phát từ khối /24 của cửa hàng và VLAN Wi-Fi khách sử dụng dải địa chỉ riêng.
+
+Với cửa hàng mẫu CH-HN001, phương án phân chia theo VLSM được trình bày như sau:
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{1.5cm}|L{3.0cm}|L{2.1cm}|L{3.8cm}|L{3.2cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{VLAN} & \textbf{Chức năng} & \textbf{Host cần} & \textbf{Địa chỉ mạng} & \textbf{Gateway} \\ \hline
-        10 & Bán hàng & 4 & 10.16.0.0/28 & 10.16.0.1 \\ \hline
-        20 & KDS & 2--9 & 10.16.0.16/28 & 10.16.0.17 \\ \hline
-        30 & Camera & 4 & 10.16.0.32/28 & 10.16.0.33 \\ \hline
-        50 & Quản lý & 1 & 10.16.0.48/28 & 10.16.0.49 \\ \hline
-        60 & Thanh toán & 1--2 & 10.16.0.64/29 & 10.16.0.65 \\ \hline
-        99 & Quản trị & 2--3 & 10.16.0.72/29 & 10.16.0.73 \\ \hline
-        40 & Wi-Fi khách & 18--30 & 192.168.100.0/24 & 192.168.100.1 \\ \hline
-    \end{tabular}
-    \caption{Quy hoạch VLAN và địa chỉ IP tại cửa hàng CH-HN001}
-    \label{tab:vlan-cua-hang}
+\centering\singlespacing\small
+\caption{Quy hoạch VLAN và địa chỉ IP tại cửa hàng CH-HN001}\label{tab:3-9}
+\begin{tabular}{|L{1.40cm}|L{3.46cm}|L{4.64cm}|L{4.54cm}|}
+\hline
+\textbf{VLAN} & \textbf{Chức năng} & \textbf{Subnet} & \textbf{Gateway} \\ \hline
+10 & Bán hàng & 10.16.0.0/28 & 10.16.0.1 \\ \hline
+20 & Pha chế KDS & 10.16.0.16/28 & 10.16.0.17 \\ \hline
+30 & Camera & 10.16.0.32/28 & 10.16.0.33 \\ \hline
+50 & Quản lý & 10.16.0.48/28 & 10.16.0.49 \\ \hline
+60 & Thanh toán & 10.16.0.64/29 & 10.16.0.65 \\ \hline
+99 & Quản trị & 10.16.0.72/29 & 10.16.0.73 \\ \hline
+40 & Wi-Fi khách & 192.168.100.0/24 & 192.168.100.1 \\ \hline
+\end{tabular}
 \end{table}
 
-Tại CH-HN001, sáu mạng con nội bộ chiếm 80 trong 256 địa chỉ của khối /24 (31,25\%). Dải từ 10.16.0.80 đến 10.16.0.255 gồm 176 địa chỉ dành cho mở rộng.
+Sáu VLAN nội bộ sử dụng tổng cộng 80 địa chỉ trong khối /24. Phần địa chỉ còn lại từ 10.16.0.80 đến 10.16.0.255 được dự trữ cho nhu cầu mở rộng.
 
-\subsection{Địa chỉ liên kết, loopback và đường hầm}
-\label{subsec:dia-chi-lien-ket}
+Các mạng tại cửa hàng khác được phân chia theo cùng quy tắc, chỉ thay đổi khối /24 tương ứng.
 
-Các liên kết điểm -- điểm giữa các thiết bị lớp 3 tại trụ sở được cấp phát từ khối 10.0.255.0/24. Mỗi liên kết sử dụng một subnet /30, cung cấp hai địa chỉ IP khả dụng cho hai đầu kết nối. Ví dụ, liên kết CORE1 -- DIST1 dùng subnet 10.0.255.4/30, trong đó CORE1 là .5 và DIST1 là .6.
+Việc bố trí toàn bộ KDS trong VLAN 20 đáp ứng ràng buộc trao đổi multicast nội bộ của hệ thống KDS tham chiếu \cite{r8}. POS thuộc VLAN 10 và giao tiếp với KDS thông qua router theo chính sách truy cập được cấp quyền.
 
-Các interface loopback sử dụng địa chỉ /32 thuộc khối 10.0.254.0/24 và được quảng bá trong OSPF Area 0. Loopback0 phục vụ quản trị thiết bị, NTP và Syslog. Loopback901--903 được sử dụng làm địa chỉ nguồn và đích của các đường hầm nội bộ giữa EDGE1 và EDGE2.
+\subsection{Quy hoạch địa chỉ liên kết và loopback}
 
-Các đường hầm kết nối cửa hàng với trụ sở sử dụng hai khối địa chỉ 10.250.0.0/17 và 10.251.0.0/17, tương ứng với EDGE1 và EDGE2. Mỗi đường hầm được cấp một subnet /30. Ví dụ, Tunnel0 giữa EDGE1 và CH-HN001 dùng 10.250.0.0/30, còn Tunnel1 giữa EDGE2 và CH-HN001 dùng 10.251.0.0/30.
-
-Toàn bộ địa chỉ liên kết, loopback, WAN và đường hầm được liệt kê tại Phụ lục~\ref{app:dia-chi}.
-
-\subsection{Phương án cấp phát địa chỉ IP và phân giải DNS}
-\label{subsec:dhcp-dns}
-
-Tại trụ sở, Server 1 (10.0.4.36) cung cấp dịch vụ DHCP tập trung thông qua DHCP Relay trên DIST1 và DIST2. Tại cửa hàng, router trực tiếp cấp phát địa chỉ IP nhằm duy trì hoạt động của mạng LAN khi kết nối VPN bị gián đoạn.
-
-Các thiết bị POS, KDS, máy in, camera và switch được cấp địa chỉ IP tĩnh nhằm bảo đảm tính ổn định trong quá trình vận hành. Thời gian thuê địa chỉ DHCP của Wi-Fi khách tại cửa hàng được thiết lập là 2 giờ để hạn chế tình trạng cạn kiệt địa chỉ IP.
+Các liên kết điểm--điểm tại trụ sở sử dụng khối 10.0.255.0/24, được chia thành các subnet /30.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{2.0cm}|L{1.5cm}|L{1.9cm}|L{4.2cm}|L{4.0cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Vị trí} & \textbf{VLAN} & \textbf{Nguồn DHCP} & \textbf{Dải cấp phát DHCP} & \textbf{DNS} \\ \hline
-        Trụ sở & 110 & Server 1 & 10.0.0.11 -- 10.0.1.254 & Server 1 \\ \hline
-        Trụ sở & 120 & Server 1 & 10.0.2.11 -- 10.0.2.254 & Server 1 \\ \hline
-        Trụ sở & 40 & Server 1 & 10.0.3.11 -- 10.0.3.254 & DNS công cộng \\ \hline
-        Trụ sở & 99 (AP) & Server 1 & 10.0.4.80 -- 10.0.4.99 & Server 1 \\ \hline
-        CH-HN001 & 10 & Router & 10.16.0.6 -- 10.16.0.14 & Không yêu cầu \\ \hline
-        CH-HN001 & 50 & Router & 10.16.0.50 -- 10.16.0.62 & Server 1 (10.0.4.36), DNS công cộng dự phòng \\ \hline
-        CH-HN001 & 40 & Router & 192.168.100.10 -- 192.168.100.254 & DNS công cộng \\ \hline
-    \end{tabular}
-    \caption{Phân bổ dải địa chỉ DHCP và cấu hình DNS theo VLAN}
-    \label{tab:dhcp-dns}
+\centering\singlespacing\small
+\caption{Quy hoạch subnet các liên kết điểm--điểm tại trụ sở}\label{tab:3-10}
+\begin{tabular}{|L{10.66cm}|L{4.32cm}|}
+\hline
+\textbf{Liên kết} & \textbf{Subnet} \\ \hline
+CORE1--CORE2 & 10.0.255.0/30 \\ \hline
+CORE1--DIST1 & 10.0.255.4/30 \\ \hline
+CORE1--DIST2 & 10.0.255.8/30 \\ \hline
+CORE2--DIST1 & 10.0.255.12/30 \\ \hline
+CORE2--DIST2 & 10.0.255.16/30 \\ \hline
+CORE1--EDGE1 & 10.0.255.20/30 \\ \hline
+CORE2--EDGE2 & 10.0.255.24/30 \\ \hline
+CORE1--EDGE2 & 10.0.255.28/30 \\ \hline
+CORE2--EDGE1 & 10.0.255.32/30 \\ \hline
+\end{tabular}
 \end{table}
+
+Khối 10.0.254.0/24 được sử dụng cho các interface loopback với mặt nạ /32.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Quy hoạch địa chỉ loopback tại trụ sở}\label{tab:3-11}
+\begin{tabular}{|L{4.93cm}|L{6.38cm}|L{3.19cm}|}
+\hline
+\textbf{Interface} & \textbf{Thiết bị} & \textbf{Địa chỉ} \\ \hline
+Loopback0 & CORE1 & 10.0.254.1 \\ \hline
+Loopback0 & CORE2 & 10.0.254.2 \\ \hline
+Loopback0 & DIST1 & 10.0.254.3 \\ \hline
+Loopback0 & DIST2 & 10.0.254.4 \\ \hline
+Loopback0 & EDGE1 & 10.0.254.5 \\ \hline
+Loopback0 & EDGE2 & 10.0.254.6 \\ \hline
+Loopback901 & EDGE1 / EDGE2 & 10.0.254.11 / 10.0.254.12 \\ \hline
+Loopback902 & EDGE1 / EDGE2 & 10.0.254.21 / 10.0.254.22 \\ \hline
+Loopback903 & EDGE1 / EDGE2 & 10.0.254.31 / 10.0.254.32 \\ \hline
+\end{tabular}
+\end{table}
+
+Loopback0 được sử dụng làm địa chỉ quản trị của thiết bị. Các Loopback901--903 được sử dụng làm nguồn và đích cho ba đường hầm GRE nội bộ nối hai router biên.
+
+\subsection{Quy hoạch địa chỉ đường hầm WAN}
+
+Hai khối địa chỉ đường hầm được tiếp tục chia theo từng miền.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phân bổ địa chỉ đường hầm theo miền}\label{tab:3-12}
+\begin{tabular}{|L{1.90cm}|L{6.31cm}|L{6.31cm}|}
+\hline
+\textbf{Miền} & \textbf{Khối đường hầm về EDGE1} & \textbf{Khối đường hầm về EDGE2} \\ \hline
+Bắc & 10.250.0.0/19 & 10.251.0.0/19 \\ \hline
+Trung & 10.250.32.0/19 & 10.251.32.0/19 \\ \hline
+Nam & 10.250.64.0/19 & 10.251.64.0/19 \\ \hline
+\end{tabular}
+\end{table}
+
+Mỗi đường hầm sử dụng một subnet /30. Với cửa hàng thứ n (1 $\le$ n $\le$ 1.024), subnet Tunnel0 và Tunnel1 được xác định bằng địa chỉ đầu khối /19 tương ứng cộng 4 $\times$ (n $-$ 1). Địa chỉ khả dụng đầu tiên thuộc router biên, địa chỉ khả dụng thứ hai thuộc router cửa hàng.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Quy hoạch địa chỉ đường hầm tại các cửa hàng mẫu}\label{tab:3-13}
+\begin{tabular}{|L{3.57cm}|L{5.47cm}|L{5.47cm}|}
+\hline
+\textbf{Cửa hàng} & \textbf{Tunnel0 về EDGE1} & \textbf{Tunnel1 về EDGE2} \\ \hline
+CH-HN001 & 10.250.0.0/30 & 10.251.0.0/30 \\ \hline
+CH-DN001 & 10.250.32.0/30 & 10.251.32.0/30 \\ \hline
+CH-HCM001 & 10.250.64.0/30 & 10.251.64.0/30 \\ \hline
+CH-HN300 & 10.250.4.172/30 & 10.251.4.172/30 \\ \hline
+\end{tabular}
+\end{table}
+
+Với cửa hàng trọng yếu, Tunnel2 và Tunnel3 qua LTE lấy subnet /30 từ nửa sau của khối /19 tương ứng: địa chỉ đầu khối cộng 4.096 + 4 $\times$ (n $-$ 1), với n trong phạm vi nêu dưới đây. Hai đầu đường hầm nhận địa chỉ theo cùng quy tắc như Tunnel0 và Tunnel1.
+
+Ví dụ, CH-HN001 sử dụng:
+
+\begin{itemize}
+\item Tunnel2: 10.250.16.0/30.
+\item Tunnel3: 10.251.16.0/30.
+\end{itemize}
+
+Ba đường hầm GRE nội bộ tại trụ sở được cấp địa chỉ như sau:
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Địa chỉ đường hầm GRE giữa hai router biên}\label{tab:3-14}
+\begin{tabular}{|L{2.33cm}|L{3.93cm}|L{3.89cm}|L{3.89cm}|}
+\hline
+\textbf{Đường hầm} & \textbf{Subnet} & \textbf{EDGE1} & \textbf{EDGE2} \\ \hline
+Tunnel901 & 10.250.31.252/30 & 10.250.31.253 & 10.250.31.254 \\ \hline
+Tunnel902 & 10.250.63.252/30 & 10.250.63.253 & 10.250.63.254 \\ \hline
+Tunnel903 & 10.250.95.252/30 & 10.250.95.253 & 10.250.95.254 \\ \hline
+\end{tabular}
+\end{table}
+
+Do subnet cuối của phần địa chỉ dự phòng được sử dụng cho đường hầm GRE nội bộ, quy tắc cấp phát địa chỉ LTE hiện tại áp dụng cho cửa hàng có số thứ tự từ 1 đến 1.023 trong mỗi miền.
+
+\subsection{Địa chỉ WAN trong môi trường mô phỏng}
+
+Các dải TEST-NET theo RFC 5737 được dùng để minh họa địa chỉ public trong Cisco Packet Tracer, không sử dụng làm địa chỉ Internet thực tế \cite{r7}.
+
+\subsection{Cấp phát địa chỉ DHCP và phân giải DNS}
+
+Tại trụ sở, Server 1 có địa chỉ 10.0.4.36 đảm nhiệm dịch vụ DHCP và DNS. Các switch Distribution chuyển tiếp yêu cầu DHCP từ những VLAN cần cấp phát địa chỉ về Server 1 bằng cơ chế DHCP Relay.
+
+Tại cửa hàng, router cung cấp DHCP trực tiếp để các thiết bị vẫn có thể nhận địa chỉ IP khi kết nối VPN bị gián đoạn.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phương án cấp phát DHCP và sử dụng DNS}\label{tab:3-15}
+\begin{tabular}{|L{3.35cm}|L{5.70cm}|L{5.47cm}|}
+\hline
+\textbf{Vùng mạng} & \textbf{Nguồn cấp DHCP} & \textbf{DNS} \\ \hline
+VLAN 110, 120 tại trụ sở & Server 1 qua DHCP Relay & Server 1 \\ \hline
+VLAN 40 tại trụ sở & Server 1 qua DHCP Relay & DNS công cộng \\ \hline
+VLAN 99 tại trụ sở, đối với AP & Server 1 qua DHCP Relay & Server 1 \\ \hline
+VLAN 10 tại cửa hàng & Router cửa hàng; thiết bị nghiệp vụ sử dụng IP cố định & POS sử dụng địa chỉ máy chủ trực tiếp theo giả định \\ \hline
+VLAN 50 tại cửa hàng & Router cửa hàng & Server 1 và DNS công cộng dự phòng \\ \hline
+VLAN 40 tại cửa hàng & Router cửa hàng & DNS công cộng \\ \hline
+VLAN 60 tại cửa hàng & Địa chỉ tĩnh nếu EDC kết nối LAN & Theo đơn vị thanh toán \\ \hline
+Các vùng còn lại & Địa chỉ tĩnh & Theo nhu cầu dịch vụ \\ \hline
+\end{tabular}
+\end{table}
+
+Thời gian thuê địa chỉ DHCP của Wi-Fi khách tại cửa hàng được đặt là 2 giờ để tái sử dụng địa chỉ khi khách hàng rời khỏi cửa hàng.
+
+Các thiết bị POS, KDS, máy in, camera và thiết bị mạng được cấp địa chỉ cố định hoặc DHCP reservation để duy trì khả năng truy cập ổn định.
 
 \subsection{Quy ước đặt tên thiết bị}
-\label{subsec:dat-ten}
 
-Tên thiết bị cần ngắn gọn, dễ nhận biết, có thành phần chỉ loại thiết bị và mã vị trí \cite{dat-ten-thiet-bi}. Tên chỉ dùng chữ in hoa không dấu, chữ số và dấu gạch nối.
+Các thiết bị được đặt tên thống nhất theo chức năng và mã cửa hàng.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{2.2cm}|L{4.3cm}|L{3.5cm}|L{4.1cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Vị trí} & \textbf{Thiết bị} & \textbf{Cấu trúc tên} & \textbf{Ví dụ} \\ \hline
-        Trụ sở & Switch, router biên & Vai trò + số thứ tự & CORE1, DIST2, ACC3, EDGE1 \\ \hline
-        Trụ sở & Switch máy chủ, máy chủ & SRV-SW, SRV + số thứ tự & SRV-SW, SRV1 \\ \hline
-        Cửa hàng & Router & CH-[mã cửa hàng] & CH-HN001 \\ \hline
-        Cửa hàng & Switch & SW-[mã cửa hàng] & SW-HN001 \\ \hline
-    \end{tabular}
-    \caption{Quy ước đặt tên thiết bị mạng}
-    \label{tab:dat-ten}
+\centering\singlespacing\small
+\caption{Quy ước đặt tên thiết bị}\label{tab:3-16}
+\begin{tabular}{|L{4.81cm}|L{6.69cm}|L{3.01cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Quy ước} & \textbf{Ví dụ} \\ \hline
+Router biên & EDGE + số thứ tự & EDGE1 \\ \hline
+Switch Core & CORE + số thứ tự & CORE1 \\ \hline
+Switch Distribution & DIST + số thứ tự & DIST1 \\ \hline
+Switch Access & ACC + số thứ tự & ACC1 \\ \hline
+Switch máy chủ & SRV-SW & SRV-SW \\ \hline
+Router cửa hàng & CH-[Mã khu vực][Số thứ tự] & CH-HN001 \\ \hline
+Switch cửa hàng & SW-[Mã khu vực][Số thứ tự] & SW-HN001 \\ \hline
+Máy chủ & Server + số thứ tự & Server 3 \\ \hline
+\end{tabular}
 \end{table}
 
-Mã cửa hàng gồm mã địa phương (HN, DN, HCM) và số thứ tự $n$ của cửa hàng trong miền, viết tối thiểu ba chữ số. Cùng giá trị $n$ này được dùng để tính địa chỉ mạng, Router ID và số hiệu đường hầm. Vì vậy, có thể suy ra các thông số của một cửa hàng khi biết miền và số thứ tự $n$.
+Tại cửa hàng, Tunnel0 và Tunnel1 lần lượt kết nối tới EDGE1 và EDGE2. Tunnel2 và Tunnel3 được dành cho kết nối LTE dự phòng.
 
-% =====================================================================
-\section{Nguyên tắc phân chia và triển khai VLAN}
-\label{sec:trien-khai-vlan}
+Tại router biên, số hiệu đường hầm kết nối cáp quang được xác định theo công thức:
 
-Trong phương án đề xuất, trụ sở và cửa hàng thống nhất sử dụng VLAN 30 cho camera, VLAN 40 cho Wi-Fi khách và VLAN 99 cho quản trị thiết bị. Các VLAN dành riêng cho nhân viên và máy chủ tại trụ sở sử dụng mã từ 100 trở lên.
+\begin{center}
+Số Tunnel = 10.000 $\times$ r + n.
+\end{center}
 
-\textbf{VLAN kỹ thuật tại trụ sở.}
+Trong đó, r là mã miền (1: Bắc, 2: Trung, 3: Nam) và n là số thứ tự cửa hàng.
+
+Đối với đường hầm LTE:
+
+\begin{center}
+Số Tunnel LTE = 10.000 $\times$ r + 5.000 + n.
+\end{center}
+
+Ví dụ, cửa hàng CH-HN001 tương ứng với Tunnel10001 cho kết nối cáp quang và Tunnel15001 cho kết nối LTE tại mỗi router biên.
+
+\section{Thiết kế WAN và định tuyến}
+
+\subsection{Lựa chọn phương thức kết nối WAN}
+
+Nhóm lựa chọn kết nối Internet kết hợp VPN thay vì thuê đường truyền riêng cho từng cửa hàng, nhằm tận dụng hạ tầng Internet sẵn có và hạn chế chi phí kết nối toàn chuỗi.
+
+GRE over IPsec được lựa chọn do GRE hỗ trợ truyền lưu lượng multicast phục vụ OSPF, trong khi IPsec cung cấp cơ chế mã hóa dữ liệu qua mạng công cộng.
+
+Mỗi cửa hàng sử dụng:
+
 \begin{itemize}
-    \item \textbf{VLAN 998} kết nối CORE1 và CORE2 qua Po1. Hai switch sử dụng các SVI thuộc mạng 10.0.255.0/30 để thiết lập quan hệ láng giềng OSPF.
-    \item \textbf{VLAN 999} là native VLAN trên các đường trunk giữa các switch và không được gán cho cổng truy cập. Hai đầu mỗi đường trunk được cấu hình thống nhất về native VLAN và danh sách VLAN được phép truyền qua.
+\item Tunnel0 tới EDGE1, đóng vai trò kết nối chính.
+\item Tunnel1 tới EDGE2, đóng vai trò kết nối dự phòng.
+\item Tunnel2 và Tunnel3 qua LTE đối với cửa hàng được trang bị đường truyền vật lý dự phòng.
 \end{itemize}
 
-\textbf{Wi-Fi tại trụ sở.} Catalyst 9800-CL quản lý tập trung các AP. Với chế độ FlexConnect Local Switching, AP chuyển lưu lượng Wi-Fi nội bộ và Wi-Fi khách vào VLAN 120 và VLAN 40 ngay tại switch Access. Cổng trunk nối AP cho phép VLAN 40, 99 và 120, trong đó VLAN 99 là native VLAN để nhận lưu lượng quản trị không gắn thẻ.
+\begin{figure}[H]
+    \centering
+    \caption{Cơ chế đóng gói dữ liệu GRE over IPsec}
+    \label{fig:3-5}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_7_gre_over_ipsec_v2.png}
+\end{figure}
 
-\textbf{Kết nối POS và KDS tại cửa hàng.} Các màn hình KDS trong cùng cửa hàng được bố trí trên VLAN 20 để trao đổi multicast trong phạm vi một chặng theo yêu cầu của Epson \cite{epson-kds}. POS thuộc VLAN 10 và gửi đơn hàng đến KDS qua định tuyến liên VLAN.
+\noindent{\small\itshape Ghi chú: Hình minh họa ESP tunnel mode sử dụng HMAC; các tham số bảo mật trong mô phỏng và triển khai thực tế được phân biệt tại Bảng~\ref{tab:3-28}.\par}
 
-% =====================================================================
-\section{Thiết kế định tuyến OSPF}
-\label{sec:dinh-tuyen-ospf}
+Phương án GRE over IPsec điểm--điểm sử dụng địa chỉ WAN tĩnh tại hai đầu đường hầm. Nếu nhà cung cấp dịch vụ chỉ cấp địa chỉ IP động hoặc khi triển khai quy mô lớn, có thể xem xét sử dụng DMVPN với mGRE và NHRP hoặc các phương án VPN định tuyến phù hợp.
+
+\subsection{Phân luồng WAN và Internet}
+
+Nhóm sử dụng phương án Local Internet Breakout tại cửa hàng. Router phân biệt lưu lượng tới mạng trụ sở và lưu lượng tới các dịch vụ Internet để lựa chọn đường đi phù hợp.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phân luồng tại router cửa hàng}\label{tab:3-17}
+\begin{tabular}{|L{8.29cm}|L{6.69cm}|}
+\hline
+\textbf{Nhóm lưu lượng} & \textbf{Hướng kết nối} \\ \hline
+Đồng bộ POS, kho, báo cáo và dữ liệu nghiệp vụ nội bộ & Qua VPN tới trụ sở \\ \hline
+Quản trị switch và AP & Qua VPN tới hệ thống quản trị tập trung \\ \hline
+Microsoft Dynamics 365 & Trực tiếp ra Internet tại cửa hàng \\ \hline
+Thiết bị thanh toán EDC & Trực tiếp ra Internet hoặc sử dụng SIM riêng \\ \hline
+Wi-Fi khách hàng & Trực tiếp ra Internet tại cửa hàng \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \caption{Phân luồng kết nối VPN và Internet tại cửa hàng}
+    \label{fig:3-6}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_4_phan_luong_du_lieu_v2.png}
+\end{figure}
+
+\noindent{\small\itshape Ghi chú: Hình minh họa các luồng chính; lưu lượng giám sát NVR từ xa đi qua VPN theo Bảng~\ref{tab:1-7}.\par}
+
+Router chỉ thực hiện NAT đối với lưu lượng đi ra Internet. Lưu lượng truyền qua VPN giữ nguyên địa chỉ IP nội bộ để bảo đảm định tuyến và kiểm soát truy cập.
 
 \subsection{Lựa chọn giao thức định tuyến}
-\label{subsec:chon-giao-thuc}
-
-Với 1.007 cửa hàng phân bố ở ba miền, hệ thống cần cập nhật tuyến khi mở thêm cửa hàng hoặc khi một đường truyền gặp sự cố. Định tuyến tĩnh không đáp ứng yêu cầu này ở quy mô toàn chuỗi. EIGRP hội tụ nhanh và có thể mở rộng tới hàng nghìn nút \cite{eigrp-mo-rong}, nên cũng là một phương án khả thi.
-
-Nhóm chọn OSPF vì đây là chuẩn mở của IETF được nhiều hãng hỗ trợ, giúp chuỗi không phụ thuộc vào một nhà cung cấp thiết bị. OSPF cũng cho phép chia vùng theo ba miền và tổng hợp tuyến tại các router biên vùng (ABR) \cite{ospf-tong-hop-tuyen}, phù hợp với cây địa chỉ ở Hình~\ref{fig:cay-dia-chi-ip}.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.4cm}|L{3.7cm}|L{3.4cm}|L{3.6cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Tiêu chí} & \textbf{Định tuyến tĩnh} & \textbf{EIGRP} & \textbf{OSPF} \\ \hline
-        Nguồn gốc & Không phụ thuộc giao thức & Do Cisco phát triển & Chuẩn mở của IETF \\ \hline
-        Khi mở thêm cửa hàng & Khai báo thủ công ở cả hai đầu & Tự trao đổi tuyến & Tự trao đổi tuyến \\ \hline
-        Khi đường chính gặp sự cố & Cần cấu hình sẵn tuyến dự phòng & Dùng ngay tuyến thay thế khả thi nếu có & Tính lại đường đi ngắn nhất \\ \hline
-        Phân cấp và tổng hợp tuyến & Khai báo tuyến tổng hợp thủ công & Tổng hợp trên interface, không chia vùng & Chia vùng, tổng hợp tại ABR \\ \hline
-    \end{tabular}
-    \caption{So sánh các phương án định tuyến}
-    \label{tab:so-sanh-dinh-tuyen}
+\centering\singlespacing\small
+\caption{So sánh các phương án định tuyến}\label{tab:3-18}
+\begin{tabular}{|L{3.14cm}|L{4.01cm}|L{4.71cm}|L{2.17cm}|}
+\hline
+\textbf{Tiêu chí} & \textbf{Định tuyến tĩnh} & \textbf{EIGRP} & \textbf{OSPF} \\ \hline
+Cập nhật khi mở rộng & Cấu hình thủ công & Tự động & Tự động \\ \hline
+Chuyển tuyến khi sự cố & Cần cơ chế bổ sung & Hỗ trợ & Hỗ trợ \\ \hline
+Phân vùng mạng lớn & Không hỗ trợ theo cơ chế area & Không sử dụng mô hình area như OSPF & Hỗ trợ đa vùng \\ \hline
+Tổng hợp tuyến & Thủ công & Hỗ trợ & Hỗ trợ tại ABR \\ \hline
+Tính tương thích & Không phụ thuộc giao thức động & Chủ yếu trong hệ sinh thái Cisco & Chuẩn mở \\ \hline
+\end{tabular}
 \end{table}
 
-\subsection{Phân chia vùng OSPF và quy hoạch Router ID}
-\label{subsec:vung-ospf}
+Nhóm lựa chọn OSPF do giao thức hỗ trợ định tuyến động, phân vùng, tổng hợp tuyến và có khả năng tương thích giữa các thiết bị của nhiều nhà sản xuất \cite{r6}.
 
-Hệ thống sử dụng OSPF đa vùng với Area 0 đặt tại trụ sở. EDGE1 và EDGE2 kết nối vùng backbone với ba vùng cửa hàng. Mỗi ABR quảng bá tuyến tổng hợp 10.0.0.0/16 tới các cửa hàng và tổng hợp các mạng LAN, mạng đường hầm của từng miền khi quảng bá vào Area 0.
+\subsection{Phân vùng OSPF}
+
+Hệ thống sử dụng OSPF đa vùng với Process ID 1. EDGE1 và EDGE2 cùng đóng vai trò Area Border Router (ABR), kết nối Area 0 tại trụ sở với ba vùng cửa hàng.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{1.4cm}|L{2.6cm}|L{6.0cm}|L{4.1cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Area} & \textbf{Loại vùng} & \textbf{Phạm vi} & \textbf{Tuyến tổng hợp} \\ \hline
-        0 & Backbone & Mạng nội bộ và các địa chỉ loopback tại trụ sở & 10.0.0.0/16 \\ \hline
-        1 & Stub & Cửa hàng miền Bắc, các đường hầm về trụ sở và Tunnel901 & 10.16.0.0/14 \newline 10.250.0.0/19 \newline 10.251.0.0/19 \\ \hline
-        2 & Stub & Cửa hàng miền Trung, các đường hầm về trụ sở và Tunnel902 & 10.20.0.0/14 \newline 10.250.32.0/19 \newline 10.251.32.0/19 \\ \hline
-        3 & Stub & Cửa hàng miền Nam, các đường hầm về trụ sở và Tunnel903 & 10.24.0.0/14 \newline 10.250.64.0/19 \newline 10.251.64.0/19 \\ \hline
-    \end{tabular}
-    \caption{Phân vùng OSPF và các tuyến tổng hợp}
-    \label{tab:vung-ospf}
+\centering\singlespacing\small
+\caption{Phân vùng và tổng hợp tuyến OSPF}\label{tab:3-19}
+\begin{tabular}{|L{1.40cm}|L{1.94cm}|L{2.48cm}|L{8.21cm}|}
+\hline
+\textbf{Area} & \textbf{Loại vùng} & \textbf{Phạm vi} & \textbf{Các khối được tổng hợp} \\ \hline
+0 & Backbone & Trụ sở chính & 10.0.0.0/16 \\ \hline
+1 & Stub Area & Miền Bắc & 10.16.0.0/14; 10.250.0.0/19; 10.251.0.0/19 \\ \hline
+2 & Stub Area & Miền Trung & 10.20.0.0/14; 10.250.32.0/19; 10.251.32.0/19 \\ \hline
+3 & Stub Area & Miền Nam & 10.24.0.0/14; 10.250.64.0/19; 10.251.64.0/19 \\ \hline
+\end{tabular}
 \end{table}
 
-Các vùng cửa hàng sử dụng Stub Area để loại bỏ thông tin về tuyến ngoài OSPF (LSA loại 5) nhưng vẫn nhận tuyến liên vùng 10.0.0.0/16. Nhờ đó, router cửa hàng có thể chuyển lưu lượng về trụ sở qua VPN và dùng tuyến mặc định để truy cập Internet tại chỗ.
+Các vùng cửa hàng được cấu hình dưới dạng Stub Area nhằm hạn chế việc quảng bá các tuyến ngoài OSPF. Không sử dụng Totally Stubby Area vì cửa hàng cần nhận tuyến cụ thể 10.0.0.0/16 về trụ sở, đồng thời duy trì tuyến mặc định riêng tới ISP tại cửa hàng.
 
-\textbf{Giới hạn về quy mô.} Một khuyến nghị kinh nghiệm được dẫn lại trên Cisco Community là mỗi vùng không quá 50 router, mỗi router không quá 60 láng giềng và không thuộc quá ba vùng \cite{cisco-community-ospf}. Khi triển khai đủ 1.007 cửa hàng, mỗi vùng có trung bình khoảng 336 cửa hàng, mỗi ABR duy trì 1.007 quan hệ láng giềng với cửa hàng và thuộc bốn vùng. Các ngưỡng này đã cũ và phụ thuộc vào năng lực thiết bị, nhưng mức chênh lệch lớn cho thấy thiết kế cần được kiểm thử tải trước khi triển khai toàn chuỗi. Tổng hợp tuyến và Stub Area làm giảm số tuyến trao đổi giữa các vùng, song không làm giảm số láng giềng trên mỗi ABR.
+Trên hai ABR, các mạng của từng vùng được tổng hợp bằng cơ chế area range. Nhờ đó, mạng lõi chỉ cần học các tuyến tổng hợp về LAN của ba miền thay vì từng mạng LAN cửa hàng. Các khối địa chỉ đường hầm cũng được tổng hợp riêng theo miền. Hai ABR cũng cấu hình area 0 range 10.0.0.0 255.255.0.0 để các cửa hàng học tuyến tổng hợp về trụ sở.
 
-Nếu kết quả kiểm thử không đạt, có thể áp dụng một trong ba hướng sau:
+\subsection{Quy hoạch Router ID}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Quy hoạch Router ID của các thiết bị}\label{tab:3-20}
+\begin{tabular}{|L{12.40cm}|L{2.58cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Router ID} \\ \hline
+CORE1 & 1.1.1.1 \\ \hline
+CORE2 & 1.1.1.2 \\ \hline
+DIST1 & 1.1.1.3 \\ \hline
+DIST2 & 1.1.1.4 \\ \hline
+EDGE1 & 1.1.1.5 \\ \hline
+EDGE2 & 1.1.1.6 \\ \hline
+CH-HN001 & 2.1.0.1 \\ \hline
+CH-DN001 & 2.2.0.1 \\ \hline
+CH-HCM001 & 2.3.0.1 \\ \hline
+CH-HN300 & 2.1.1.44 \\ \hline
+\end{tabular}
+\end{table}
+
+Router ID của cửa hàng được xác định theo dạng:
+
+\[ 2.r.\lfloor n/256 \rfloor.(n \bmod 256) \]
+
+Quy tắc này bảo đảm mỗi cửa hàng có Router ID riêng, không phụ thuộc vào địa chỉ IP của các interface.
+
+\subsection{Chính sách lựa chọn đường đi}
+
+Trong điều kiện hoạt động bình thường:
+
 \begin{itemize}
-    \item bổ sung cặp router biên riêng cho từng miền để chia đều số láng giềng;
-    \item chia mỗi miền thành nhiều vùng nhỏ hơn, kết hợp với việc bổ sung ABR;
-    \item chuyển sang DMVPN và dùng EIGRP hoặc BGP trên mạng overlay.
+\item Tunnel0 về EDGE1 sử dụng OSPF cost 10.
+\item Tunnel1 về EDGE2 sử dụng OSPF cost 100.
+\item Tunnel2 và Tunnel3 qua LTE sử dụng cost lần lượt là 200 và 300.
+\item Tuyến tổng hợp về các cửa hàng do EDGE1 quảng bá có cost 10, trong khi EDGE2 quảng bá với cost 100.
 \end{itemize}
 
-Mỗi thiết bị tham gia OSPF có một Router ID duy nhất. Router ID của cửa hàng có dạng $2.r.x.y$, trong đó $r$ lần lượt bằng 1, 2 và 3 đối với miền Bắc, miền Trung và miền Nam. Với $n$ là số thứ tự cửa hàng trong miền ($1 \le n \le 1\,024$), hai giá trị cuối được xác định theo công thức
-\[
-    x = \left\lfloor \frac{n}{256} \right\rfloor, \qquad y = n \bmod 256.
-\]
+Cách đặt cost trên cả đường hầm và tuyến tổng hợp giúp kiểm soát đường đi theo hai chiều giữa cửa hàng và trụ sở.
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.5cm}|L{3.5cm}|L{3.5cm}|L{3.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Thiết bị} & \textbf{Router ID} & \textbf{Thiết bị} & \textbf{Router ID} \\ \hline
-        CORE1 & 1.1.1.1 & EDGE1 & 1.1.1.5 \\ \hline
-        CORE2 & 1.1.1.2 & EDGE2 & 1.1.1.6 \\ \hline
-        DIST1 & 1.1.1.3 & CH-HN001 & 2.1.0.1 \\ \hline
-        DIST2 & 1.1.1.4 & CH-DN001 & 2.2.0.1 \\ \hline
-        CH-HN300 & 2.1.1.44 & CH-HCM001 & 2.3.0.1 \\ \hline
-    \end{tabular}
-    \caption{Router ID của các thiết bị tại trụ sở và cửa hàng mẫu}
-    \label{tab:router-id}
-\end{table}
+Đối với kết nối Internet của trụ sở, EDGE1 và EDGE2 quảng bá tuyến mặc định với metric lần lượt là 20 và 10. Nhờ đó, lưu lượng VPN được ưu tiên qua EDGE1, trong khi lưu lượng Internet văn phòng được ưu tiên qua EDGE2.
 
-\subsection{Cơ chế định tuyến và dự phòng WAN}
-\label{subsec:du-phong-wan}
+Các interface người dùng được cấu hình passive-interface để không gửi thông điệp OSPF ra mạng thiết bị đầu cuối. Dải địa chỉ Wi-Fi khách và các subnet WAN public không được quảng bá vào OSPF.
 
-Mỗi router cửa hàng thiết lập hai quan hệ láng giềng OSPF qua Tunnel0 và Tunnel1. Trong điều kiện bình thường, cả hai chiều lưu lượng giữa cửa hàng và trụ sở đều ưu tiên EDGE1.
+\subsection{Thiết kế đường hầm giữa hai ABR}
+
+Khi đường hầm chính của một cửa hàng gặp sự cố nhưng EDGE1 vẫn hoạt động, mạng Core có thể tiếp tục chuyển tiếp dữ liệu về EDGE1 theo tuyến tổng hợp.
+
+Để EDGE1 có thể chuyển tiếp lưu lượng tới EDGE2 mà không đi qua router của một cửa hàng khác, nhóm xây dựng ba đường hầm GRE nội bộ giữa hai router biên:
+
 \begin{itemize}
-    \item \textbf{Từ cửa hàng về trụ sở.} Tunnel0 tới EDGE1 có chi phí 10, Tunnel1 tới EDGE2 có chi phí 100. Khi Tunnel0 mất kết nối, router cửa hàng chuyển sang Tunnel1.
-    \item \textbf{Từ trụ sở tới cửa hàng.} EDGE1 và EDGE2 quảng bá các tuyến tổng hợp của từng miền với chi phí lần lượt là 10 và 100. Các switch Core chọn đường có tổng chi phí thấp nhất, gồm chi phí tới ABR và chi phí tuyến do ABR quảng bá.
-    \item \textbf{Giữa hai ABR.} Tunnel901, Tunnel902 và Tunnel903 nối EDGE1 với EDGE2 trong từng vùng, mỗi đường hầm có chi phí 1. Các đường hầm dùng ba cặp địa chỉ loopback riêng thuộc Area 0 \cite{ospf-lien-ket-abr}, cho phép hai ABR chuyển tiếp lưu lượng qua nhau khi một đường hầm tới cửa hàng gặp sự cố.
+\item Tunnel901 thuộc Area 1.
+\item Tunnel902 thuộc Area 2.
+\item Tunnel903 thuộc Area 3.
 \end{itemize}
 
-Các interface kết nối thiết bị đầu cuối được cấu hình ở chế độ \texttt{passive-interface} để ngừng gửi gói Hello tới mạng người dùng. Hệ thống không quảng bá mạng Wi-Fi khách tại cửa hàng (192.168.100.0/24) và các mạng WAN công cộng vào OSPF.
+Các đường hầm này sử dụng cost 1 và sử dụng những cặp loopback riêng làm nguồn, đích. Việc sử dụng cặp địa chỉ khác nhau giúp các đường hầm được định danh độc lập \cite{r12}.
 
-Khi EDGE1 ngừng hoạt động, cả hai chiều lưu lượng chuyển sang EDGE2. Nếu chỉ ISP 1 hoặc Tunnel0 của CH-HN001 gặp sự cố, EDGE1 vẫn có thể quảng bá tuyến tổng hợp của miền Bắc. Khi đó, lưu lượng từ cửa hàng đi qua EDGE2, còn lưu lượng trả về đi từ EDGE1 qua Tunnel901 tới EDGE2 rồi về cửa hàng (Hình~\ref{fig:du-phong-wan}).
+Do lưu lượng của ba đường hầm chỉ truyền trong nội bộ trụ sở, chúng không sử dụng IPsec như các đường hầm WAN qua Internet.
+
+\subsection{Định tuyến underlay và tránh định tuyến đệ quy}
+
+Để hạn chế tình trạng router tìm đường tới địa chỉ đích của tunnel thông qua chính tunnel đó, thiết kế tách biệt định tuyến underlay và overlay \cite{r11}.
+
+Tại cửa hàng:
+
+\begin{itemize}
+\item Sử dụng các tuyến tĩnh /32 tới địa chỉ public của EDGE1 và EDGE2 thông qua ISP.
+\item Tuyến mặc định tĩnh ra ISP được ưu tiên hơn tuyến mặc định học từ OSPF.
+\item Sử dụng tuyến mặc định tới Null0 với Administrative Distance 100 để ngăn lưu lượng Internet đi nhầm vào VPN khi đường ISP bị mất.
+\item Với cửa hàng có LTE, các tuyến /32 tới địa chỉ public của EDGE1 và EDGE2 qua cáp quang được gắn tracking theo IP SLA; tuyến /32 và tuyến mặc định dự phòng qua LTE dùng Administrative Distance 10, ưu tiên hơn Null0. Khi cáp quang lỗi, tuyến chính bị rút và Tunnel2, Tunnel3 được thiết lập qua LTE. Crypto map và NAT được cấu hình riêng trên cổng LTE.
+\end{itemize}
+
+Tại router biên, tuyến mặc định học qua OSPF bị lọc khỏi bảng định tuyến nhằm tránh gửi lưu lượng GRE qua mạng nội bộ. Không sử dụng tuyến mặc định Null0 tại EDGE1 và EDGE2, vì tuyến này có thể khiến default-information originate tiếp tục quảng bá default route ngay cả khi ISP đã mất kết nối.
+
+Các tuyến tĩnh /32 tới điểm kiểm tra IP SLA được giữ độc lập và không gắn tracking của chính phép kiểm tra đó, để có thể tiếp tục thăm dò khi đường truyền chính gặp sự cố.
+
+\subsection{Đánh giá khả năng chịu tải và mở rộng}
+
+Trong kịch bản 1.007 cửa hàng, mỗi router biên cần duy trì:
+
+\begin{itemize}
+\item 1.007 đường hầm GRE over IPsec kết nối tới các cửa hàng.
+\item Ba đường hầm GRE nội bộ kết nối với router biên còn lại.
+\item Khoảng 1.010 quan hệ liền kề OSPF qua đường hầm và hai quan hệ trong Area 0 với CORE1, CORE2.
+\end{itemize}
+
+Các cửa hàng trọng yếu sử dụng LTE sẽ phát sinh thêm đường hầm trên mỗi router biên.
+
+Theo tài liệu Cisco, C8235-E-G2 hỗ trợ tối đa 2.500 đường hầm IPsec từ IOS XE 26.2.1, trong khi các phiên bản trước chỉ hỗ trợ tối đa 700 đường hầm \cite{r9}.
+
+Tuy nhiên, giới hạn số đường hầm IPsec không trực tiếp chứng minh khả năng xử lý số lượng tương ứng các quan hệ liền kề OSPF.
+
+Ngoài ra, với trung bình khoảng 336 cửa hàng trên mỗi vùng, thiết kế vượt mức khuyến nghị tham khảo 50 router mỗi vùng trong tài liệu thiết kế OSPF truyền thống \cite{r13}. Mỗi router cửa hàng cũng có thể phải duy trì khoảng 2.700 tuyến nội vùng.
+
+Do đó, khả năng mở rộng cần được kiểm chứng thông qua:
+
+\begin{itemize}
+\item Duy trì 1.010 láng giềng OSPF qua đường hầm ở trạng thái FULL, cộng 2 láng giềng Area 0 với CORE1 và CORE2 trên mỗi router biên, trong cấu hình cơ sở không tính LTE.
+\item Mức sử dụng CPU và bộ nhớ. Theo dõi cả router biên khi các đường hầm hoạt động đồng thời và router cửa hàng khi giữ khoảng 2.700 tuyến nội vùng.
+\item Thời gian hội tụ khi có sự cố.
+\item Thông lượng mã hóa VPN.
+\item Khả năng duy trì toàn bộ kết nối khi một router biên gặp sự cố. Các phép thử đồng thời toàn bộ VPN và láng giềng phải thực hiện riêng trên thiết bị thực tế; thử 1.007 mạng trong môi trường container chỉ đánh giá khả năng mở rộng bảng định tuyến.
+\end{itemize}
+
+Nếu các chỉ tiêu không đáp ứng, phương án mở rộng là chia mỗi miền thành nhiều vùng OSPF nhỏ hơn và bổ sung các cặp router trung tâm theo từng nhóm cửa hàng.
+
+\section{Thiết kế cơ chế dự phòng}
+
+\subsection{Dự phòng gateway bằng HSRP}
+
+HSRP được triển khai tại lớp Distribution và Core để duy trì gateway cho các VLAN khi một thiết bị lớp 3 gặp sự cố.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Phân công gateway HSRP tại trụ sở}\label{tab:3-21}
+\begin{tabular}{|L{1.40cm}|L{4.21cm}|L{4.21cm}|L{4.21cm}|}
+\hline
+\textbf{VLAN} & \textbf{Gateway ảo} & \textbf{HSRP Active} & \textbf{HSRP Standby} \\ \hline
+110 & 10.0.0.1 & DIST1 & DIST2 \\ \hline
+120 & 10.0.2.1 & DIST1 & DIST2 \\ \hline
+40 & 10.0.3.1 & DIST1 & DIST2 \\ \hline
+30 & 10.0.4.1 & DIST1 & DIST2 \\ \hline
+99 & 10.0.4.65 & DIST1 & DIST2 \\ \hline
+150 & 10.0.4.33 & CORE1 & CORE2 \\ \hline
+\end{tabular}
+\end{table}
+
+Thiết bị chính sử dụng priority 110 và thiết bị dự phòng sử dụng priority 100.
+
+Khi thiết bị chính gặp sự cố, thiết bị dự phòng tiếp quản địa chỉ gateway ảo mà không yêu cầu thay đổi cấu hình IP của thiết bị đầu cuối.
+
+Khi thiết bị chính phục hồi, cơ chế preempt được cấu hình với thời gian chờ 60 giây để hệ thống định tuyến ổn định trước khi thiết bị nhận lại vai trò Active.
+
+Đối với DIST1, cơ chế theo dõi uplink được cấu hình để giảm priority đi 20 khi cả hai liên kết lên Core cùng gặp sự cố. Priority khi đó giảm còn 90, cho phép DIST2 tiếp quản gateway. Nếu DIST1 vẫn hoạt động nhưng mất cả hai uplink lên Core, HSRP chuyển sang DIST2 còn STP root vẫn có thể ở DIST1. Khi đó lưu lượng đi qua Po2 tới gateway trên DIST2. Nếu thiết bị mô phỏng không hỗ trợ track list hoặc preempt delay, phải ghi rõ giới hạn cấu hình và kiểm thử.
+
+\subsection{Dự phòng liên kết bằng Rapid PVST+ và EtherChannel}
+
+Rapid PVST+ được triển khai nhằm ngăn chặn vòng lặp lớp 2 tại các liên kết có cấu hình dự phòng.
+
+Nguyên tắc thiết kế là đặt STP root primary trùng với thiết bị HSRP Active:
+
+\begin{itemize}
+\item DIST1 là root primary đối với các VLAN 110, 120, 40, 30 và 99; DIST2 là root secondary.
+\item CORE1 là root primary đối với VLAN 150; CORE2 là root secondary.
+\end{itemize}
+
+Mỗi switch Access kết nối tới hai switch Distribution độc lập. Do không thể gộp hai uplink thuộc hai switch độc lập thành một EtherChannel thông thường, STP thực hiện chặn một trong hai đường để tránh vòng lặp.
+
+EtherChannel được triển khai tại các cặp thiết bị:
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Thiết kế EtherChannel tại trụ sở}\label{tab:3-22}
+\begin{tabular}{|L{5.85cm}|L{4.68cm}|L{3.98cm}|}
+\hline
+\textbf{Liên kết} & \textbf{Port-Channel} & \textbf{VLAN cho phép} \\ \hline
+CORE1--CORE2 & Po1 & 150, 998 \\ \hline
+DIST1--DIST2 & Po2 & 30, 40, 99, 110, 120 \\ \hline
+\end{tabular}
+\end{table}
+
+Mỗi Port-Channel được tạo từ hai liên kết vật lý sử dụng LACP. Khi một liên kết thành phần gặp sự cố, liên kết logic vẫn có khả năng hoạt động.
+
+Các cổng kết nối thiết bị đầu cuối được cấu hình PortFast và BPDU Guard. Các liên kết lớp 3 giữa Core, Distribution và Edge sử dụng OSPF để chuyển tuyến khi có sự cố, không phụ thuộc vào STP.
+
+\subsection{Dự phòng router biên và đường truyền WAN}
+
+Cơ chế dự phòng tại trụ sở kết hợp hai router biên, hai nhà cung cấp dịch vụ Internet và các đường hầm VPN dự phòng.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Cơ chế xử lý các tình huống sự cố WAN}\label{tab:3-23}
+\begin{tabular}{|L{4.49cm}|L{10.49cm}|}
+\hline
+\textbf{Tình huống} & \textbf{Phương án xử lý} \\ \hline
+Hoạt động bình thường & Lưu lượng nghiệp vụ đi qua EDGE1 và Tunnel0. \\ \hline
+EDGE1 gặp sự cố & Cả hai chiều lưu lượng chuyển sang EDGE2 và Tunnel1. \\ \hline
+ISP1 gặp sự cố nhưng EDGE1 vẫn hoạt động & Chiều từ cửa hàng về trụ sở chuyển qua EDGE2; chiều từ trụ sở có thể đi qua EDGE1, đường hầm GRE nội bộ và EDGE2. \\ \hline
+Tunnel0 của một cửa hàng gặp sự cố & Cửa hàng bị ảnh hưởng sử dụng Tunnel1; các cửa hàng khác tiếp tục sử dụng kết nối hiện có. \\ \hline
+EDGE2 hoặc ISP2 gặp sự cố & Lưu lượng Internet trụ sở được chuyển sang EDGE1 khi điều kiện định tuyến cho phép. \\ \hline
+Cửa hàng mất đường cáp quang & Cửa hàng thông thường mất cả hai tunnel; cửa hàng có LTE chuyển sang đường truyền và đường hầm LTE dự phòng. \\ \hline
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_6_du_phong_wan}
-    \caption{Đường đi của lưu lượng giữa CH-HN001 và trụ sở trong bốn tình huống}
-    \label{fig:du-phong-wan}
+    \caption{Cơ chế chuyển tuyến giữa EDGE1 và EDGE2}
+    \label{fig:3-7}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_6_du_phong_wan_v2.png}
 \end{figure}
 
-\subsection{Định tuyến mặc định và giám sát kết nối WAN}
-\label{subsec:tuyen-mac-dinh}
+IP SLA được sử dụng để giám sát khả năng kết nối tới một điểm phía sau nhà mạng. Khi phát hiện đường truyền không còn hoạt động, tuyến mặc định liên quan được rút khỏi bảng định tuyến.
 
-\textbf{Tại trụ sở.} EDGE1 và EDGE2 quảng bá tuyến mặc định vào OSPF với metric lần lượt là 20 và 10. Lưu lượng Internet của trụ sở ưu tiên EDGE2. Khi EDGE2 hoặc ISP 2 gặp sự cố, lưu lượng chuyển sang EDGE1 nếu đường truyền này còn hoạt động.
+Tại trụ sở, EDGE1 và EDGE2 chỉ quảng bá tuyến mặc định OSPF khi có tuyến mặc định hợp lệ tới ISP (default-information originate không kèm always). Cơ chế này giúp chuyển đổi đường truy cập Internet khi một nhà mạng gặp sự cố.
 
-\textbf{Tại cửa hàng.} Router ưu tiên tuyến mặc định tĩnh qua ISP (AD 1) so với tuyến mặc định học từ OSPF (AD 110). Router chỉ thực hiện NAT đối với lưu lượng ra Internet. Lưu lượng đi qua VPN giữ nguyên địa chỉ IP nội bộ.
-
-\textbf{Giám sát kết nối.} IP SLA định kỳ kiểm tra một địa chỉ ngoài mạng của ISP. Mỗi router dùng một tuyến tĩnh /32 riêng cho đích kiểm tra để tiếp tục giám sát ngay cả khi tuyến mặc định qua ISP bị rút. Khi mất kết nối Internet, router biên ngừng quảng bá tuyến mặc định tương ứng.
-
-\textbf{Ngăn định tuyến đệ quy.} Router cửa hàng sử dụng các tuyến tĩnh /32 qua ISP để đến địa chỉ IP công cộng của EDGE1 và EDGE2, tránh trường hợp đường đi tới đích của tunnel lại đi qua chính tunnel đó \cite{gre-dinh-tuyen-de-quy}. Khi mất tuyến mặc định qua ISP, tuyến dự phòng tới Null0 (AD 100) được ưu tiên hơn tuyến mặc định OSPF, ngăn lưu lượng Internet đi vào VPN. Tại trụ sở, mỗi router biên lọc tuyến mặc định học qua OSPF để tránh chuyển gói GRE ra ngoài qua router biên còn lại.
-
-\subsection{Tham số và thời gian hội tụ}
-\label{subsec:hoi-tu}
+\subsection{Tham số phát hiện sự cố}
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.8cm}|L{5.8cm}|L{5.0cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Cơ chế} & \textbf{Tham số đề xuất} & \textbf{Thời gian phát hiện ước tính} \\ \hline
-        OSPF trên đường hầm & Hello 10 giây, Dead 40 giây & Khoảng 40 giây khi mất gói Hello \\ \hline
-        OSPF trên liên kết lớp 3 tại trụ sở & Hello 10 giây, Dead 40 giây & Ngay khi cổng báo mất liên kết hoặc khoảng 40 giây nếu cổng vẫn hoạt động \\ \hline
-        IPsec DPD & Kiểm tra mỗi 10 giây, thử lại 5 lần cách nhau 3 giây & Khoảng 25 giây \\ \hline
-        HSRP & Hello 3 giây, Hold 10 giây & Khoảng 10 giây \\ \hline
-        IP SLA & Kiểm tra mỗi 5 giây, ngưỡng gián đoạn 15 giây & Khoảng 20 giây \\ \hline
-    \end{tabular}
-    \caption{Tham số giám sát và thời gian phát hiện sự cố dự kiến}
-    \label{tab:hoi-tu}
+\centering\singlespacing\small
+\caption{Các tham số phát hiện sự cố}\label{tab:3-24}
+\begin{tabular}{|L{3.08cm}|L{6.49cm}|L{4.94cm}|}
+\hline
+\textbf{Cơ chế} & \textbf{Tham số thiết kế} & \textbf{Thời gian phát hiện dự kiến} \\ \hline
+OSPF trên đường hầm & Hello 10 giây, Dead 40 giây & Khoảng 40 giây \\ \hline
+OSPF trên liên kết lớp 3 & Hello 10 giây, Dead 40 giây & Phụ thuộc trạng thái cổng và bộ định thời \\ \hline
+IPsec DPD & Kiểm tra mỗi 10 giây, thử lại 5 lần với khoảng cách 3 giây & Khoảng 25 giây theo tham số đề xuất \\ \hline
+HSRP & Hello 3 giây, Hold 10 giây & Khoảng 10 giây \\ \hline
+IP SLA & Kiểm tra mỗi 5 giây, rút tuyến sau 15 giây không phản hồi & Khoảng 20 giây \\ \hline
+\end{tabular}
 \end{table}
 
-Mục tiêu khôi phục kết nối nghiệp vụ là không quá 60 giây đối với các sự cố còn đường dự phòng. Thời gian này được đo từ lúc dịch vụ gián đoạn đến khi giao dịch đầu tiên thành công trở lại, bao gồm cả thời gian phát hiện sự cố và chuyển tuyến.
+Các giá trị trên là thời gian phát hiện dự kiến theo tham số cấu hình, không phải thời gian phục hồi thực tế của toàn bộ hệ thống.
 
-Khi DIST1 phục hồi, cơ chế HSRP trì hoãn việc giành lại vai trò Active trong 60 giây. Nếu DIST2 vẫn chuyển tiếp lưu lượng bình thường, khoảng chờ này không tính vào thời gian gián đoạn dịch vụ.
+Thời gian hội tụ, chuyển tuyến và khôi phục kết nối cần được đo trong giai đoạn kiểm thử để đối chiếu với yêu cầu YC17.
 
-% =====================================================================
-\section{Thiết kế kết nối VPN với GRE over IPsec}
-\label{sec:vpn}
+\subsection{Các điểm lỗi đơn còn tồn tại}
 
-\subsection{Cơ chế đóng gói GRE over IPsec}
-\label{subsec:gre-ipsec}
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các điểm lỗi đơn còn tồn tại trong thiết kế}\label{tab:3-25}
+\begin{tabular}{|L{4.22cm}|L{5.39cm}|L{4.91cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Ảnh hưởng khi xảy ra sự cố} & \textbf{Hướng cải thiện} \\ \hline
+Router cửa hàng & Mất khả năng định tuyến và kết nối WAN tại cửa hàng & Bổ sung router dự phòng tại cửa hàng trọng yếu \\ \hline
+Switch cửa hàng & Gián đoạn kết nối các thiết bị nội bộ & Dự phòng thiết bị hoặc thay thế nhanh \\ \hline
+Đường cáp quang của cửa hàng thường & Mất Internet và cả hai VPN & Bổ sung đường truyền LTE/5G độc lập \\ \hline
+Switch Access tại trụ sở & Ảnh hưởng các thiết bị kết nối trực tiếp & Bổ sung phương án kết nối dự phòng phù hợp \\ \hline
+Switch máy chủ & Các máy chủ mất kết nối mạng & Sử dụng hai switch máy chủ và kết nối kép \\ \hline
+Toàn bộ địa điểm trụ sở & Gián đoạn các dịch vụ trung tâm & Xây dựng trung tâm dữ liệu dự phòng \\ \hline
+\end{tabular}
+\end{table}
 
-GRE đóng gói lưu lượng nội bộ và các gói multicast của OSPF thành gói IP unicast giữa hai đầu đường hầm. Ở chế độ đường hầm, IPsec ESP mã hóa toàn bộ gói IP chứa GRE và bổ sung tiêu đề IP ngoài để chuyển tiếp qua Internet (Hình~\ref{fig:gre-ipsec}).
+Các phương án dự phòng cấp địa điểm và trung tâm dữ liệu thứ hai nằm ngoài phạm vi đề tài.
+
+\section{Thiết kế bảo mật}
+
+\subsection{Phân vùng bảo mật và tường lửa}
+
+Tại cửa hàng, nhóm sử dụng Zone-Based Firewall trên router. Mỗi VLAN được tổ chức thành một vùng bảo mật riêng; ngoài ra, router có thêm vùng INTERNET và VPN, tạo thành chín vùng cấu hình.
+
+Lưu lượng giữa các vùng chỉ được truyền khi tồn tại chính sách phù hợp. Cơ chế kiểm tra trạng thái kết nối cho phép lưu lượng phản hồi thuộc phiên hợp lệ được truyền ngược lại mà không cần mở toàn bộ kết nối theo chiều ngược \cite{r10}.
+
+Đối với lưu lượng tới chính router, hệ thống xây dựng chính sách riêng cho self zone, chỉ cho phép các giao thức và dịch vụ cần thiết phục vụ VPN, định tuyến, giám sát hoặc quản trị.
+
+\subsection{Chính sách kiểm soát truy cập tại cửa hàng}
+
+{\singlespacing\small
+\begin{longtable}{|L{2.31cm}|L{3.16cm}|L{9.04cm}|}
+\caption{Chính sách truy cập tại cửa hàng}\label{tab:3-26} \\
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Chính sách} \\ \hline
+\endfirsthead
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Chính sách} \\ \hline
+\endhead
+POS & KDS & Cho phép các giao thức phục vụ pha chế được nhà cung cấp xác nhận. \\ \hline
+POS & Server 3 (10.0.4.38/32) & Chỉ cho phép dịch vụ đồng bộ nghiệp vụ theo cổng đã được nhà cung cấp xác nhận. \\ \hline
+POS & EDC & Chỉ cho phép từ IP của POS tới IP EDC theo giao thức/cổng đã xác nhận nếu EDC nối LAN và tích hợp POS; không áp dụng khi EDC dùng SIM riêng. \\ \hline
+POS & Internet & Mặc định chặn; nếu xác nhận POS tự gửi hóa đơn điện tử, chỉ mở HTTPS tới đích của nhà cung cấp hóa đơn. \\ \hline
+KDS & KDS & Cho phép trao đổi multicast lớp 2 trong VLAN 20 (UDP 3291--3292 theo tài liệu tham chiếu Epson \cite{r8}), không đi qua router. \\ \hline
+KDS & Trụ sở và Internet & Mặc định chặn; chỉ mở khi có nhu cầu nghiệp vụ và giao thức đã được xác nhận. \\ \hline
+Camera IP & NVR & Cho phép ghi hình trong cùng vùng mạng. \\ \hline
+Camera IP & Trụ sở và Internet & Chặn kết nối trực tiếp không cần thiết. \\ \hline
+Laptop quản lý & Server 1, Server 3 và dịch vụ nội bộ cần thiết & Cho phép DNS (TCP/UDP 53) tới Server 1; các dịch vụ quản lý và báo cáo khác chỉ mở theo quyền được cấp. \\ \hline
+Laptop quản lý & Internet & Cho phép sử dụng ERP và dịch vụ đám mây. \\ \hline
+EDC & Đơn vị thanh toán & Chỉ cho phép kết nối đến các đích thanh toán cần thiết; chặn truy cập các VLAN khác. \\ \hline
+Wi-Fi khách & Internet & Cho phép truy cập thông qua NAT. \\ \hline
+Wi-Fi khách & Mạng nội bộ & Chặn truy cập toàn bộ mạng nội bộ 10.0.0.0/8 và các VLAN nội bộ; chỉ cho phép dịch vụ cấp IP, phân giải tên cần thiết theo cấu hình. \\ \hline
+IT tại trụ sở & NVR & Chỉ máy IT được cấp quyền và các cổng xem video của NVR đã xác nhận. \\ \hline
+IT tại trụ sở & Thiết bị mạng & Chỉ SSH từ các máy IT được cấp quyền. \\ \hline
+IT tại trụ sở & KDS (VLAN 20) & Từ máy IT được cấp quyền, chỉ mở TCP 22, 80, 3290 và UDP 3289--3290 nếu hệ thống KDS sử dụng các dịch vụ tham chiếu Epson \cite{r8}. \\ \hline
+IT tại trụ sở & POS (VLAN 10) & Mặc định chặn truy cập hỗ trợ từ xa; chỉ bổ sung cổng cụ thể khi nhà cung cấp POS xác nhận. \\ \hline
+Server 4 & Switch/thiết bị hỗ trợ SNMP & Cho phép truy vấn SNMP chỉ đọc (UDP 161) từ Server 4 (10.0.4.39); giới hạn nguồn và phạm vi giám sát. \\ \hline
+Cửa hàng & Cửa hàng khác & Chặn truy cập trực tiếp. \\ \hline
+Switch/AP cửa hàng & Server 1 / Server 4 & Cho phép NTP (UDP 123) tới Server 1, Syslog (UDP 514) tới Server 4 theo cấu hình. \\* \hline
+AP cửa hàng & Omada Controller (10.0.4.43) & Cho phép dịch vụ phát hiện và quản lý: UDP 29810, TCP 29811--29817; TCP 8043 hoặc 8044 khi cần, tùy phiên bản và tính năng được xác nhận \cite{r21}. \\* \hline
+\end{longtable}
+}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{hinh3_7_gre_over_ipsec}
-    \caption{Quá trình đóng gói GRE over IPsec ở chế độ đường hầm}
-    \label{fig:gre-ipsec}
+    \caption{Ma trận kiểm soát truy cập giữa các vùng mạng}
+    \label{fig:3-8}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{hinh3_8_ma_tran_chinh_sach_v2.png}
 \end{figure}
 
-\subsection{Tham số bảo mật VPN}
-\label{subsec:tham-so-vpn}
+\noindent{\small\itshape Ghi chú: 10.0.4.64/26 trên hình là dải VLAN 99 của trụ sở trong mô hình; phương án thực tế giới hạn quản trị cho PC-IT (10.0.4.100/32) và các máy IT được cấp quyền.\par}
 
-IKEv1, SHA-1 và nhóm Diffie--Hellman 5 chỉ được sử dụng trong mô phỏng. Khi triển khai thực tế, hai đầu đường hầm cần thống nhất các tham số IKE và IPsec trong Bảng~\ref{tab:tham-so-vpn}. Nếu chuyển sang mô hình VPN động, có thể xem xét DMVPN với mGRE và IPsec profile.
+Các giao thức nghiệp vụ chưa được xác nhận từ nhà cung cấp không được mở mặc định. Ví dụ, TCP 9100 xuất hiện trong tài liệu Epson nhưng chưa có căn cứ khẳng định hệ thống R-Keeper của Highlands Coffee sử dụng cổng này để giao tiếp với KDS.
+
+\subsection{Chính sách kiểm soát truy cập tại trụ sở}
+
+Tại trụ sở, ACL được triển khai trên các gateway lớp Distribution và kết hợp với Zone-Based Firewall tại router biên. ACL chiều vào trên các SVI tương ứng của DIST1 và DIST2 có nội dung giống nhau để giữ nguyên chính sách khi HSRP chuyển vai trò.
+
+{\singlespacing\small
+\begin{longtable}{|L{2.77cm}|L{4.14cm}|L{7.60cm}|}
+\caption{Chính sách truy cập tại trụ sở chính}\label{tab:3-27} \\
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Chính sách} \\ \hline
+\endfirsthead
+\hline
+\textbf{Nguồn} & \textbf{Đích} & \textbf{Chính sách} \\ \hline
+\endhead
+VLAN 110, 120 & VLAN 150 & Chỉ dịch vụ được cấp quyền: DNS, DHCP và xác thực tài khoản (Server 1), FTP (Server 2), HTTP/HTTPS (Server 3). \\ \hline
+VLAN 110, 120 & Internet & Cho phép truy cập qua NAT. \\ \hline
+VLAN 110, 120 & VLAN 30, 40, 99 và mạng cửa hàng & Chặn truy cập trực tiếp không thuộc quyền hạn. \\ \hline
+VLAN 40 & Internet & Cho phép truy cập Internet. \\ \hline
+VLAN 40 & Mạng nội bộ & Chặn truy cập mạng nội bộ 10.0.0.0/8; cho phép yêu cầu DHCP tới gateway để chuyển tiếp. \\ \hline
+VLAN 30 & Các vùng mạng khác & Chặn kết nối mới ngoài VLAN; chỉ cho phép phản hồi hợp lệ của phiên xem video từ máy IT được cấp quyền. \\ \hline
+Máy IT thuộc VLAN 99 & Thiết bị mạng, NVR, máy chủ và cửa hàng & Cho phép SSH tới thiết bị mạng, xem video và dịch vụ quản trị đã được cấp quyền theo Bảng~\ref{tab:3-26}. \\ \hline
+Internet & Router biên & Chỉ cho phép IKE UDP 500/4500, ESP và GRE sau giải mã từ các IP public cửa hàng hợp lệ, phản hồi IP SLA và phản hồi phiên do trụ sở khởi tạo; chặn phần còn lại. \\ \hline
+AP tại trụ sở & Catalyst 9800-CL & Cho phép CAPWAP (UDP 5246/5247) cho kết nối điều khiển AP. \\ \hline
+Switch/AP & Server 1 / Server 4 & Cho phép NTP (UDP 123), Syslog (UDP 514) theo cấu hình. \\* \hline
+Server 4 & Thiết bị mạng & Cho phép SNMP chỉ đọc (UDP 161) và phản hồi hợp lệ. \\* \hline
+\end{longtable}
+}
+
+Hai router biên sử dụng các vùng bảo mật chính gồm NOI-BO và INTERNET. Các interface tunnel, interface kết nối Core và những đường hầm GRE nội bộ giữa hai router biên thuộc vùng NOI-BO.
+
+Cách tổ chức này giúp hạn chế lỗi kiểm tra trạng thái khi lưu lượng có đường đi bất đối xứng trong tình huống chuyển tuyến dự phòng.
+
+\subsection{Ngăn chặn truy cập giữa các cửa hàng}
+
+Ngoài tường lửa tại cửa hàng, nhóm sử dụng ACL trên các đường hầm kết nối từ cửa hàng tới EDGE1 và EDGE2 để chặn lưu lượng có đích thuộc dải địa chỉ cửa hàng 10.16.0.0/12.
+
+ACL chỉ được áp dụng theo chiều lưu lượng đi vào router biên từ các đường hầm cửa hàng. Không áp dụng ACL này trên Tunnel901--903 vì có thể làm gián đoạn đường chuyển tiếp dự phòng giữa hai ABR. Sau quy tắc deny tới 10.16.0.0/12 phải có permit cho lưu lượng còn lại để không vô tình chặn cả OSPF và các phiên nghiệp vụ hợp lệ.
+
+Các lưu lượng khác được xử lý theo chính sách định tuyến và bảo mật tương ứng.
+
+\subsection{Bảo mật đường hầm VPN}
+
+Thông số VPN trong môi trường mô phỏng và phương án triển khai thực tế được phân biệt như sau:
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.9cm}|L{5.2cm}|L{5.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Tham số} & \textbf{Mô phỏng trên Packet Tracer} & \textbf{Đề xuất triển khai thực tế} \\ \hline
-        Trao đổi khóa & IKEv1 & IKEv2 \\ \hline
-        Bảo vệ phiên IKE & AES-256, SHA-1 & AES-256, SHA-256 \\ \hline
-        Xác thực & Khóa chia sẻ trước (PSK) riêng cho từng cửa hàng & Chứng chỉ số do hệ thống PKI cấp \\ \hline
-        Nhóm Diffie--Hellman & Nhóm 5 & Nhóm 19 hoặc 20 \\ \hline
-        Thời hạn IKE SA & 86.400 giây & 86.400 giây \\ \hline
-        Bảo vệ dữ liệu (ESP) & AES-256 và HMAC-SHA-1 & AES-256-GCM hoặc AES-256 kết hợp HMAC-SHA-256 \\ \hline
-        Triển khai đường hầm & GRE kết hợp crypto map & GRE kết hợp IPsec profile \\ \hline
-    \end{tabular}
-    \caption{Tham số VPN trong mô phỏng và phương án triển khai thực tế}
-    \label{tab:tham-so-vpn}
+\centering\singlespacing\small
+\caption{Tham số bảo mật VPN}\label{tab:3-28}
+\begin{tabular}{|L{3.18cm}|L{4.60cm}|L{6.73cm}|}
+\hline
+\textbf{Tham số} & \textbf{Cisco Packet Tracer} & \textbf{Phương án triển khai thực tế} \\ \hline
+Phiên bản IKE & IKEv1 & IKEv2 \\ \hline
+Mã hóa và toàn vẹn IKE & AES-256, SHA-1 & AES-256, SHA-256 trở lên \\ \hline
+Xác thực & Pre-shared key riêng cho từng cửa hàng & Chứng chỉ số PKI \\ \hline
+Diffie-Hellman & Group 5 & Group 19 hoặc 20, tối thiểu Group 14 theo phương án đề xuất \\ \hline
+Thời gian sống IKE Phase 1 & 86.400 giây & 86.400 giây \\ \hline
+Transform set IPsec & ESP-AES-256, HMAC-SHA-1 & AES-256-GCM hoặc AES-256 kết hợp HMAC-SHA-256 \\ \hline
+Phương thức kết nối & GRE over IPsec, crypto map & Cân nhắc DMVPN hoặc VTI với IPsec profile \\ \hline
+\end{tabular}
 \end{table}
 
-\subsection{Quy ước đánh số đường hầm}
-\label{subsec:so-hieu-duong-ham}
+Các tham số IKEv1, SHA-1 và Diffie-Hellman Group 5 chỉ được sử dụng để phù hợp với môi trường mô phỏng hiện có, không phải phương án bảo mật khuyến nghị cho triển khai thực tế mới.
 
-EDGE1 và EDGE2 dùng cùng số hiệu cho các đường hầm đến cùng một cửa hàng. Gọi $r$ là mã miền (1 cho miền Bắc, 2 cho miền Trung, 3 cho miền Nam) và $n$ là số thứ tự cửa hàng trong miền. Số hiệu đường hầm được xác định theo công thức
-\[
-    T = 10\,000r + n, \qquad 1 \le n \le 1\,024.
-\]
-Các số hiệu 901, 902 và 903 được dành riêng cho ba đường hầm giữa EDGE1 và EDGE2.
+\subsection{Bảo mật mạng không dây}
 
-% =====================================================================
-\section{Dự phòng gateway và liên kết lớp 2 tại trụ sở}
-\label{sec:du-phong-gateway}
+Mạng không dây được tổ chức thành các SSID độc lập, gắn với những VLAN có chức năng khác nhau.
 
-HSRP duy trì địa chỉ gateway ảo cho từng VLAN. Rapid PVST+ ngăn vòng lặp lớp 2 và kích hoạt đường dự phòng khi liên kết chính gặp sự cố. Trong điều kiện bình thường, switch giữ vai trò HSRP Active đồng thời là cầu gốc STP của VLAN để lưu lượng đến gateway không phải đi qua switch còn lại.
-
-Cặp DIST1 và DIST2 đảm nhiệm năm VLAN tại lớp Distribution. Riêng VLAN 150 sử dụng gateway trên CORE1 và CORE2 do switch máy chủ nối trực tiếp với lớp Core. Trong Bảng~\ref{tab:hsrp-stp}, thiết bị chính có độ ưu tiên HSRP là 110, thiết bị dự phòng là 100.
-
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{2.1cm}|L{3.6cm}|L{4.2cm}|L{4.2cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{VLAN} & \textbf{Gateway ảo} & \textbf{HSRP Active và STP Root Primary} & \textbf{HSRP Standby và STP Root Secondary} \\ \hline
-        110 & 10.0.0.1 & DIST1 & DIST2 \\ \hline
-        120 & 10.0.2.1 & DIST1 & DIST2 \\ \hline
-        40 & 10.0.3.1 & DIST1 & DIST2 \\ \hline
-        30 & 10.0.4.1 & DIST1 & DIST2 \\ \hline
-        99 & 10.0.4.65 & DIST1 & DIST2 \\ \hline
-        150 & 10.0.4.33 & CORE1 (10.0.4.34) & CORE2 (10.0.4.35) \\ \hline
-    \end{tabular}
-    \caption{Phân công vai trò HSRP và STP tại trụ sở}
-    \label{tab:hsrp-stp}
-\end{table}
+Tại trụ sở:
 
 \begin{itemize}
-    \item \textbf{DIST1 ngừng hoạt động.} DIST2 tiếp quản gateway ảo và trở thành cầu gốc STP. Các switch Access chuyển lưu lượng qua liên kết đến DIST2. Cặp CORE1 và CORE2 hoạt động tương tự đối với VLAN 150 khi CORE1 gặp sự cố.
-    \item \textbf{DIST1 mất cả hai liên kết lên Core.} Độ ưu tiên HSRP của DIST1 giảm từ 110 xuống 90. DIST2 giành quyền Active nhờ cơ chế \texttt{preempt}. DIST1 vẫn là cầu gốc STP nên lưu lượng từ lớp Access đi qua DIST1 và Po2 để đến DIST2.
-    \item \textbf{Thiết bị chính phục hồi.} DIST1 và CORE1 được cấu hình \texttt{preempt} với độ trễ tối thiểu 60 giây để các tuyến OSPF có thời gian ổn định trước khi thiết bị nhận lại vai trò Active.
+\item SSID nội bộ thuộc VLAN 120.
+\item SSID khách hàng thuộc VLAN 40.
+\item Lưu lượng quản trị AP thuộc VLAN 99.
 \end{itemize}
 
-Các VLAN người dùng trải trên nhiều switch Access để nhân viên có thể đổi vị trí mà không phải đổi địa chỉ. Teare coi đây là phương án chưa tối ưu do phụ thuộc vào STP, đồng thời khuyến nghị dùng Rapid PVST+, liên kết lớp 2 giữa hai switch Distribution và đặt HSRP Active trùng với cầu gốc \cite{teare}. Thiết kế đáp ứng cả ba khuyến nghị này.
+Tại cửa hàng:
 
-Mỗi switch Access và SRV-SW có hai đường lên hai switch độc lập. Rapid PVST+ chọn đường chuyển tiếp cho từng VLAN. Các cổng nối thiết bị đầu cuối bật PortFast và BPDU Guard. Po1 và Po2 đều gồm hai liên kết vật lý, cho phép duy trì kết nối khi một liên kết thành viên bị lỗi. SRV-SW vẫn là điểm lỗi đơn của vùng máy chủ. OSPF đảm nhiệm dự phòng trên các liên kết lớp 3 giữa Core, Distribution và Edge.
+\begin{itemize}
+\item SSID khách hàng thuộc VLAN 40.
+\item SSID nhân viên, nếu được triển khai, thuộc VLAN 50.
+\item Lưu lượng quản trị AP thuộc VLAN 99.
+\end{itemize}
 
-% =====================================================================
-\section{Thiết kế chính sách bảo mật và QoS}
-\label{sec:bao-mat-qos}
+Lưu lượng khách được chuyển tiếp trực tiếp ra Internet tại địa điểm kết nối, không đi qua VPN về trụ sở. Tại trụ sở, AP dùng FlexConnect local switching; cổng AP là trunk VLAN 40, 99, 120 (native VLAN 99), chuyển tiếp lưu lượng người dùng tại LAN và duy trì kênh điều khiển tới Catalyst 9800-CL.
 
-\subsection{Chính sách truy cập tại cửa hàng}
-\label{subsec:chinh-sach-cua-hang}
+Khi triển khai thực tế, nhóm đề xuất sử dụng phương thức xác thực phù hợp cho mạng nội bộ, WPA3 trên các thiết bị hỗ trợ và cơ chế cách ly các thiết bị khách hàng. Đây là các biện pháp bảo mật bổ sung cần được kiểm chứng trên hệ thống không dây thực tế.
 
-Router cửa hàng sử dụng tường lửa phân vùng (Zone-Based Firewall) \cite{cisco-zbf}. Bảy VLAN thuộc bảy vùng riêng biệt. Cổng WAN thuộc vùng INTERNET, còn Tunnel0 và Tunnel1 cùng thuộc vùng VPN. Router chỉ cho phép các luồng liên vùng phục vụ nghiệp vụ. Với các phiên được kiểm tra trạng thái, tường lửa tự cho phép lưu lượng phản hồi.
+\section{Thiết kế QoS}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{hinh3_8_ma_tran_chinh_sach}
-    \caption{Ma trận chính sách truy cập tại cửa hàng (nguồn ở hàng, đích ở cột)}
-    \label{fig:ma-tran-chinh-sach}
-\end{figure}
+Căn cứ vào thứ tự ưu tiên lưu lượng đã xác định, nhóm xây dựng chính sách QoS dựa trên phân loại lưu lượng, đánh dấu DSCP và phân bổ băng thông.
 
-% TODO: phụ lục luồng dịch vụ (tab:pl-luong-cua-hang, app:luong-dich-vu) chưa có trong báo cáo.
-Hình~\ref{fig:ma-tran-chinh-sach} thể hiện chiều truy cập từ nguồn ở từng hàng đến đích ở từng cột. Địa chỉ, giao thức và cổng dịch vụ của từng luồng được quy định tại Bảng~\ref{tab:pl-luong-cua-hang}, Phụ lục~\ref{app:luong-dich-vu}. Các luồng chưa được nhà cung cấp xác nhận về địa chỉ, giao thức hoặc cổng dịch vụ đều bị chặn mặc định.
-
-\textbf{Truy cập đến router.} Vùng \texttt{self} đại diện cho chính router. Từ Internet, router chỉ tiếp nhận IKE và IPsec (UDP 500, UDP 4500, ESP) từ địa chỉ WAN của EDGE1 và EDGE2, cùng phản hồi của các phép đo IP SLA. Gói GRE chỉ được xử lý sau khi IPsec giải mã. Truy vấn SNMP qua VPN chỉ được phép từ Server 4.
-
-\textbf{Cô lập các cửa hàng.} EDGE1 và EDGE2 áp dụng ACL theo chiều vào trên các đường hầm nối cửa hàng để chặn lưu lượng đến dải 10.16.0.0/12. Tunnel901--903 được loại khỏi phạm vi áp dụng vì các đường hầm này chuyển tiếp lưu lượng từ trụ sở về cửa hàng khi đường chính gặp sự cố.
-
-\subsection{Chính sách truy cập tại trụ sở}
-\label{subsec:chinh-sach-tru-so}
-
-DIST1 và DIST2 áp dụng cùng một ACL theo chiều vào trên các SVI tương ứng để duy trì chính sách khi HSRP chuyển vai trò. EDGE1 và EDGE2 kiểm soát lưu lượng Internet bằng tường lửa phân vùng.
+Lưu lượng được phân loại theo VLAN, địa chỉ và dịch vụ, sau đó đánh dấu DSCP trước quá trình đóng gói và mã hóa VPN.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.4cm}|L{3.7cm}|L{7.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Nguồn} & \textbf{Đích} & \textbf{Chính sách truy cập} \\ \hline
-        VLAN 40 (khách) & Mạng nội bộ & Chặn truy cập 10.0.0.0/8, ngoại trừ lưu lượng DHCP cần thiết để cấp và gia hạn địa chỉ. \\ \hline
-        VLAN 40 (khách) & Internet & Cho phép qua NAT tại router biên. \\ \hline
-        VLAN 110, 120 & VLAN 150 & Cho phép DNS, DHCP và xác thực trên Server 1, FTP trên Server 2 và HTTP/HTTPS trên Server 3. \\ \hline
-        VLAN 110, 120 & VLAN 30, 40, 99 và mạng cửa hàng & Chặn truy cập. \\ \hline
-        VLAN 110, 120 & Internet & Cho phép qua NAT tại router biên. \\ \hline
-        VLAN 30 (camera) & Ngoài VLAN 30 & Chặn kết nối đi, chỉ cho phép đầu ghi phản hồi yêu cầu xem video từ máy IT. \\ \hline
-        VLAN 99 (máy IT) & Thiết bị mạng, VLAN 30, VLAN 150 và cửa hàng & Cho phép SSH đến thiết bị mạng, xem video từ đầu ghi và quản trị cửa hàng theo Bảng~\ref{tab:pl-luong-cua-hang}. \\ \hline
-        VLAN 99 (AP) & Catalyst 9800-CL (10.0.4.41) & Cho phép CAPWAP qua UDP 5246 và 5247. \\ \hline
-        VLAN 99 (switch, AP) & Server 1 và Server 4 & Cho phép NTP đến Server 1, syslog và phản hồi SNMP về Server 4. \\ \hline
-        Internet & EDGE1, EDGE2 & Áp dụng chính sách tại Bảng~\ref{tab:chinh-sach-edge}. \\ \hline
-    \end{tabular}
-    \caption{Chính sách truy cập tại trụ sở}
-    \label{tab:chinh-sach-tru-so}
+\centering\singlespacing\small
+\caption{Chính sách phân bổ băng thông QoS}\label{tab:3-29}
+\begin{tabular}{|L{2.72cm}|L{1.47cm}|L{4.29cm}|L{5.56cm}|}
+\hline
+\textbf{Nhóm lưu lượng} & \textbf{DSCP} & \textbf{Băng thông bảo đảm khi nghẽn} & \textbf{Giới hạn} \\ \hline
+Điều khiển mạng & CS6 & 5\% & --- \\ \hline
+POS và thanh toán & AF31 & 30\% & --- \\ \hline
+Dữ liệu nghiệp vụ & AF21 & 30\% & --- \\ \hline
+Quản trị mạng & CS2 & 5\% & --- \\ \hline
+Lưu lượng còn lại & Default & 30\% & Wi-Fi khách 10 Mbps; camera từ xa 5 Mbps \\ \hline
+\end{tabular}
 \end{table}
 
-Trên EDGE1 và EDGE2, cổng WAN Gi0/0 thuộc vùng INTERNET. Các cổng nối Core, đường hầm đến cửa hàng và Tunnel901--903 thuộc vùng NOI-BO. Vùng \texttt{self} đại diện cho lưu lượng do chính router gửi hoặc nhận.
+Các tỷ lệ QoS là mức bảo đảm khi xảy ra cạnh tranh lưu lượng, không phải mức cố định ở mọi trạng thái. Tổng tỷ lệ phân bổ trong bảng là 100\%; các lớp có thể dùng băng thông chưa sử dụng của lớp khác theo cơ chế hàng đợi.
+
+Chính sách hàng đợi và shaping được áp dụng ở chiều ra interface WAN theo tốc độ đường truyền. Việc ưu tiên DSCP ngoài mạng doanh nghiệp phụ thuộc nhà cung cấp; cần đánh giá thực nghiệm. Giới hạn Wi-Fi khách là giới hạn tổng, không mặc nhiên bảo đảm băng thông từng thiết bị.
+
+Khi mất một ISP tại trụ sở, áp dụng giới hạn Internet văn phòng 70 Mbps mỗi chiều. EDGE1 áp dụng giới hạn cố định cho lưu lượng Internet văn phòng vì chỉ gánh nhóm lưu lượng này khi EDGE2 hoặc ISP2 gặp sự cố; trên EDGE2, giới hạn được kích hoạt khi EDGE1 hoặc ISP1 gặp sự cố, bằng tự động hóa hoặc thao tác quản trị. Shaping chiều ra không tự bảo đảm giới hạn chiều vào; cần kiểm soát tại nguồn hoặc phối hợp ISP và đo riêng hai chiều trong kiểm thử.
+
+Mức giới hạn Wi-Fi khách 10 Mbps được áp dụng cho kịch bản cửa hàng cơ sở. Các cửa hàng có nhu cầu sử dụng cao sẽ được đánh giá và hiệu chỉnh sau quá trình kiểm thử.
+
+Ngoài ra, nhằm hạn chế phân mảnh gói tin khi truyền qua GRE over IPsec, nhóm lựa chọn tham số ban đầu:
+
+\begin{itemize}
+\item Tunnel MTU: 1.400 byte.
+\item TCP MSS: 1.360 byte.
+\end{itemize}
+
+Các tham số này cần được kiểm tra lại theo đặc điểm đường truyền và cơ chế đóng gói thực tế.
+
+\section{Thiết kế hệ thống quản trị và giám sát}
+
+\subsection{Kiến trúc quản trị tập trung}
+
+Hệ thống được quản trị tập trung từ vùng mạng quản trị tại trụ sở, sử dụng VLAN 99.
+
+Các thiết bị mạng tại cửa hàng được quản lý thông qua đường hầm VPN. Những thiết bị lớp 3 tại trụ sở sử dụng địa chỉ Loopback0 để cung cấp địa chỉ truy cập quản trị ổn định.
 
 \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{4.7cm}|L{10.3cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Chiều lưu lượng} & \textbf{Chính sách} \\ \hline
-        NOI-BO $\rightarrow$ INTERNET & Kiểm tra trạng thái phiên và thực hiện NAT cho lưu lượng Internet của trụ sở. \\ \hline
-        INTERNET $\rightarrow$ NOI-BO & Chỉ cho phép phản hồi thuộc các phiên đã được tường lửa kiểm tra trạng thái. \\ \hline
-        INTERNET $\rightarrow$ self & Cho phép UDP 500, UDP 4500 và ESP từ địa chỉ WAN của cửa hàng cùng phản hồi IP SLA. Chỉ xử lý GRE sau giải mã. \\ \hline
-        self $\rightarrow$ INTERNET & Cho phép router gửi lưu lượng IKE, IPsec và IP SLA. \\ \hline
-        NOI-BO $\leftrightarrow$ self & Cho phép OSPF và các dịch vụ quản trị. ACL trên đường VTY giới hạn nguồn SSH. \\ \hline
-        Trong vùng NOI-BO & Cho phép chuyển tiếp nội vùng. ACL trên các đường hầm cửa hàng ngăn truy cập liên cửa hàng. \\ \hline
-    \end{tabular}
-    \caption{Chính sách giữa các vùng trên EDGE1 và EDGE2}
-    \label{tab:chinh-sach-edge}
+\centering\singlespacing\small
+\caption{Các thành phần của hệ thống quản trị tập trung}\label{tab:3-30}
+\begin{tabular}{|L{4.33cm}|L{4.68cm}|L{5.51cm}|}
+\hline
+\textbf{Chức năng} & \textbf{Công nghệ sử dụng} & \textbf{Thành phần thực hiện} \\ \hline
+Quản trị thiết bị từ xa & SSH & Máy IT thuộc vùng quản trị \\ \hline
+Đồng bộ thời gian & NTP & Server 1 -- 10.0.4.36 \\ \hline
+Thu thập nhật ký & Syslog & Server 4 -- 10.0.4.39 \\ \hline
+Giám sát thiết bị & SNMP & Server 4 -- 10.0.4.39 \\ \hline
+Quản lý Wi-Fi trụ sở & Catalyst 9800-CL & Cặp máy ảo trên Server 4 và Server 5 \\ \hline
+Quản lý Wi-Fi cửa hàng & Omada Software Controller & Máy ảo tại Server 4 \\ \hline
+Giám sát đường truyền WAN & IP SLA và trạng thái OSPF/VPN & Router biên và router cửa hàng \\ \hline
+\end{tabular}
 \end{table}
 
-Việc đặt các giao diện nối Core và các đường hầm trong cùng một vùng nhằm hỗ trợ định tuyến bất đối xứng. Khi Tunnel0 của một cửa hàng bị gián đoạn, lưu lượng đi qua EDGE2 đến Core, còn lưu lượng về có thể qua EDGE1 rồi qua một trong các đường hầm Tunnel901--903 để đến EDGE2. Cách phân vùng này tránh việc tường lửa kiểm tra hai chiều của cùng một phiên trên các cặp vùng khác nhau.
+Theo phương án thiết kế cập nhật, Wi-Fi tại trụ sở được quản lý bằng cặp Catalyst 9800-CL, còn AP tại các cửa hàng được quản lý bằng Omada Software Controller.
 
-\subsection{Bảo mật mạng Wi-Fi}
-\label{subsec:bao-mat-wifi}
+Địa chỉ quản trị dùng chung của cặp Catalyst 9800-CL là 10.0.4.41; địa chỉ Omada Software Controller là 10.0.4.43.
 
-Mỗi SSID được gắn với một VLAN riêng và dùng phương thức xác thực phù hợp với đối tượng sử dụng. Bảng~\ref{tab:bao-mat-wifi} trình bày phương án đề xuất khi triển khai thực tế.
+\subsection{Chính sách quản trị thiết bị}
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.5cm}|L{4.9cm}|L{6.2cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Mạng Wi-Fi} & \textbf{Xác thực và mã hóa} & \textbf{Cơ sở lựa chọn} \\ \hline
-        Nội bộ trụ sở (VLAN 120) & WPA3-Enterprise, 802.1X với RADIUS trên Server 1 & Xác thực theo tài khoản từng nhân viên, thu hồi quyền khi nhân viên nghỉ việc. \\ \hline
-        Nhân viên cửa hàng (VLAN 50) & WPA3-Personal, khóa riêng cho từng cửa hàng & Vẫn xác thực được khi mất VPN. Lộ khóa ở một cửa hàng không ảnh hưởng đến cửa hàng khác. \\ \hline
-        Khách (VLAN 40) & WPA2/WPA3-Personal, đổi mật khẩu định kỳ, cách ly các máy khách & Tương thích với nhiều loại thiết bị. Khách chỉ được truy cập Internet. \\ \hline
-    \end{tabular}
-    \caption{Phương án bảo mật Wi-Fi đề xuất}
-    \label{tab:bao-mat-wifi}
-\end{table}
+Các router và switch chỉ cho phép quản trị từ xa bằng SSH, kết hợp ACL trên các đường truy cập VTY để giới hạn nguồn kết nối.
 
-\subsection{Phân bổ băng thông và lựa chọn MTU, MSS}
-\label{subsec:qos-mtu}
+Yêu cầu triển khai thực tế là giới hạn SSH từ PC-IT (10.0.4.100/32) và các máy IT được cấp quyền bổ sung. ACL VTY hiện tại trong Packet Tracer giới hạn theo toàn dải VLAN 99 của trụ sở (10.0.4.64/26), còn chứa thiết bị mạng và AP; phải thu hẹp phạm vi và kiểm thử lại trước khi kết luận đáp ứng YC16.
 
-Router phân loại lưu lượng theo VLAN, địa chỉ IP và cổng dịch vụ trước khi mã hóa. Chính sách hàng đợi trên cổng WAN sử dụng giá trị DSCP ở tiêu đề IP ngoài. Tỷ lệ trong Bảng~\ref{tab:qos} là mức phân bổ đề xuất khi xảy ra nghẽn tại cổng ra.
+Các dịch vụ Telnet, HTTP và HTTPS phục vụ quản trị trực tiếp trên router, switch được vô hiệu hóa nếu không sử dụng. Các cổng switch không được sử dụng được đặt ở trạng thái shutdown.
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{5.6cm}|L{2.2cm}|L{1.8cm}|L{4.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Lớp lưu lượng} & \textbf{DSCP} & \textbf{Tỷ lệ} & \textbf{Giới hạn riêng} \\ \hline
-        Điều khiển mạng (OSPF, IKE) & CS6 & 5\% & --- \\ \hline
-        POS và thanh toán & AF31 & 30\% & --- \\ \hline
-        Dữ liệu nghiệp vụ (kho, đơn trực tuyến, ERP) & AF21 & 30\% & --- \\ \hline
-        Quản trị (SSH, NTP, syslog, SNMP, quản lý AP) & CS2 & 5\% & --- \\ \hline
-        Lưu lượng khác, gồm Wi-Fi khách và xem camera từ xa & Mặc định & 30\% & Wi-Fi khách 10 Mbps và camera từ xa 5 Mbps \\ \hline
-    \end{tabular}
-    \caption{Phân bổ băng thông khi nghẽn trên cổng WAN}
-    \label{tab:qos}
-\end{table}
+\subsection{Giám sát và thu thập nhật ký}
 
-\textbf{Tại cửa hàng.} Theo ước tính ở Chương~\ref{ch:co-so-ly-luan}, tải chiều lên là 14,5 Mbps và tăng lên 19,5 Mbps khi trụ sở xem camera từ xa. Với ngưỡng sử dụng 80\%, tốc độ chiều lên tối thiểu là $19{,}5/0{,}8 = 24{,}375$ Mbps. Nhóm đề xuất đường truyền có tốc độ chiều lên từ 30 Mbps, ưu tiên 50 Mbps để dự phòng tăng trưởng.
+Server 4 thực hiện thu thập thông tin trạng thái, băng thông interface, CPU và bộ nhớ thông qua SNMP.
 
-\textbf{Tại trụ sở.} Khi lưu lượng VPN và Internet văn phòng dùng chung một đường truyền do sự cố, băng thông Internet văn phòng được giới hạn ở 70 Mbps. EDGE1 áp dụng sẵn giới hạn này cho lưu lượng văn phòng. EDGE2 chỉ kích hoạt giới hạn khi EDGE1 hoặc ISP 1 gặp sự cố.
+Môi trường mô phỏng sử dụng SNMPv2c ở chế độ chỉ đọc, giới hạn nguồn truy vấn từ Server 4. Phương án triển khai thực tế sử dụng SNMPv3 có xác thực và mã hóa.
 
-\textbf{Phạm vi áp dụng QoS.} Router định hình lưu lượng theo tốc độ chiều lên đo được để kiểm soát hàng đợi tại cổng WAN. Các tỷ lệ phân bổ cần được hiệu chỉnh theo tải thực tế. Khả năng duy trì mức ưu tiên trên mạng của ISP phụ thuộc vào chính sách của nhà mạng.
+IP SLA được sử dụng để theo dõi khả năng kết nối, đo độ trễ và hỗ trợ xác định tình trạng đường truyền. Thông tin sự cố và thay đổi trạng thái được gửi về hệ thống Syslog tập trung.
 
-\textbf{MTU và MSS.} Hai đầu đường hầm GRE over IPsec sử dụng MTU đề xuất là 1.400 byte. Với tiêu đề IPv4 và TCP tiêu chuẩn, MSS tương ứng là $1\,400 - 20 - 20 = 1\,360$ byte. Cần kiểm tra MTU trên đường truyền thực tế để hạn chế phân mảnh.
+Server 1 cung cấp dịch vụ NTP nhằm đồng bộ thời gian giữa các thiết bị, giúp bộ phận IT đối chiếu chính xác thời điểm phát sinh và khôi phục sự cố.
 
-% =====================================================================
-\section{Quản trị và giám sát mạng}
-\label{sec:quan-tri-giam-sat}
+\subsection{Quy trình xử lý sự cố}
 
-Đội ngũ IT quản trị hệ thống từ VLAN 99 tại trụ sở. Tên thiết bị theo quy ước tại Bảng~\ref{tab:dat-ten} giúp xác định vị trí khi có cảnh báo.
+Quy trình quản trị và xử lý sự cố được tổ chức theo các bước:
 
-\begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{|L{3.4cm}|L{5.7cm}|L{5.5cm}|}
-        \hline
-        \rowcolor{tableheader}
-        \textbf{Chức năng} & \textbf{Phương thức} & \textbf{Thiết bị hoặc địa chỉ} \\ \hline
-        Truy cập thiết bị & SSH từ mạng quản trị trụ sở & Loopback0 của Core, Distribution và Edge, VLAN 99 tại lớp Access và cửa hàng, 10.0.4.44 của SRV-SW \\ \hline
-        Đồng bộ thời gian & NTP & Server 1 (10.0.4.36) \\ \hline
-        Thu thập nhật ký & Syslog & Server 4 (10.0.4.39) \\ \hline
-        Giám sát thiết bị & SNMP theo dõi trạng thái cổng, lưu lượng, CPU và bộ nhớ & Server 4 (10.0.4.39) \\ \hline
-        Wi-Fi trụ sở & Cặp Catalyst 9800-CL dự phòng HA SSO & Địa chỉ dùng chung 10.0.4.41 \\ \hline
-        Wi-Fi cửa hàng & Omada Software Controller & 10.0.4.43 \\ \hline
-        Giám sát WAN & Theo dõi quan hệ láng giềng OSPF, đo độ trễ và tỷ lệ mất gói bằng IP SLA & EDGE1, EDGE2 và router cửa hàng \\ \hline
-    \end{tabular}
-    \caption{Các dịch vụ quản trị và giám sát mạng}
-    \label{tab:quan-tri-giam-sat}
-\end{table}
+\begin{enumerate}
+\item Phát hiện trạng thái bất thường của thiết bị hoặc kết nối thông qua hệ thống giám sát.
+\item Xác định vị trí sự cố dựa trên tên thiết bị, mã cửa hàng và trạng thái interface.
+\item Đối chiếu nhật ký Syslog, thông tin OSPF, VPN và kết quả IP SLA để khoanh vùng nguyên nhân.
+\item Truy cập thiết bị qua SSH để kiểm tra hoặc điều chỉnh cấu hình khi kết nối quản trị còn khả dụng.
+\item Kiểm tra trạng thái phục hồi và cập nhật nhật ký xử lý sự cố.
+\end{enumerate}
 
-\textbf{Kiểm soát truy cập.} Trong mô phỏng, ACL trên đường VTY chỉ cho phép SSH từ mạng 10.0.4.64/26. Do dải này bao gồm cả AP và switch, khi triển khai thực tế cần giới hạn nguồn SSH ở các máy IT từ 10.0.4.100 đến 10.0.4.126. Telnet và các dịch vụ quản trị web không sử dụng được tắt trên router và switch. Các cổng switch bỏ trống được vô hiệu hóa.
+Khi cửa hàng mất kết nối VPN, các thiết bị tại cửa hàng vẫn tiếp tục hoạt động theo cấu hình hiện có. Tuy nhiên, khả năng quản trị từ xa và truyền thông tin giám sát về trụ sở sẽ bị gián đoạn cho đến khi kết nối được khôi phục.
 
-\textbf{Giám sát thiết bị.} Chỉ Server 4 được phép truy vấn SNMP với quyền đọc. Mô phỏng sử dụng SNMPv2c. Phương án triển khai thực tế sử dụng SNMPv3 có xác thực và mã hóa.
-
-\textbf{Khi mất kết nối VPN.} Các thiết bị tại cửa hàng tiếp tục hoạt động theo cấu hình hiện có. Việc quản trị từ xa và chuyển nhật ký về trụ sở qua VPN bị gián đoạn cho đến khi kết nối được khôi phục.
-
-% TODO: dàn ý gốc còn mục "Biện hộ cho thiết kế logic" (đối chiếu thiết kế logic
-% với các yêu cầu và tiêu chí thiết kế ở Chương 1), chưa có nội dung.

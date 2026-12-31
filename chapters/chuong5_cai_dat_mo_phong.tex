@@ -14,7 +14,6 @@ Nhóm sử dụng hai môi trường bổ sung cho nhau. Cisco Packet Tracer đ�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Hai môi trường mô phỏng và vai trò}\label{tab:5-1}
 \begin{tabular}{|L{2.60cm}|L{5.70cm}|L{6.20cm}|}
 \hline
 \textbf{Nội dung} & \textbf{Cisco Packet Tracer} & \textbf{Container Linux} \\ \hline
@@ -25,6 +24,7 @@ Kiểm soát truy cập & ACL theo VLAN, CBAC tại router biên & nftables 1.0.
 QoS, tạo tải & Cấu hình được QoS, không tạo được tải thật & tc (HTB, fq\_codel), iperf3 3.16 \\ \hline
 Kịch bản đã chạy & KB1--KB12; KB13 với 18 thiết bị & KB1--KB14 \\ \hline
 \end{tabular}
+\caption{Hai môi trường mô phỏng và vai trò}\label{tab:5-1}
 \end{table}
 
 Phần mềm Linux chỉ tái hiện hoạt động của giao thức, không phản ánh hiệu năng của router Cisco. Vì vậy, độ trễ và thông lượng đo trong môi trường container chỉ dùng để so sánh các tình huống với nhau.
@@ -35,7 +35,6 @@ Mô hình gồm trụ sở chính và ba cửa hàng CH-HN001, CH-DN001, CH-HCM0
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Thiết bị trong mô hình Packet Tracer}\label{tab:5-2}
 \begin{tabular}{|L{5.20cm}|L{4.10cm}|L{5.20cm}|}
 \hline
 \textbf{Thiết bị trong thiết kế} & \textbf{Thiết bị mô phỏng} & \textbf{Vai trò} \\ \hline
@@ -47,15 +46,16 @@ Router cửa hàng & Cisco 1941 & Gateway 7 VLAN, VPN, NAT \\ \hline
 INTERNET, SAAS & Router-PT, Server-PT & Hạ tầng ISP và dịch vụ đám mây \\ \hline
 Access Point & AccessPoint-PT & Phát Wi-Fi nội bộ và Wi-Fi khách \\ \hline
 \end{tabular}
+\caption{Thiết bị trong mô hình Packet Tracer}\label{tab:5-2}
 \end{table}
 
 Hai switch ACC1 và ACC2 đại diện cho tám switch Access trong thiết kế: ACC1 phục vụ người dùng và Access Point, ACC2 phục vụ camera và thiết bị quản trị.
 
 \begin{figure}[H]
     \centering
-    \caption{Mô hình mạng trong Cisco Packet Tracer}
-    \label{fig:5-0}
     \includegraphics[width=\textwidth,trim=0 20px 0 0,clip]{hinh5_0_mo_hinh_pt.png}
+\caption{Mô hình mạng trong Cisco Packet Tracer}
+    \label{fig:5-0}
 \end{figure}
 
 \subsection{Mô hình trên môi trường container}
@@ -64,8 +64,6 @@ Mô hình container gồm 40 nút: trụ sở, hai ISP, máy chủ SAAS và bố
 
 \begin{figure}[H]
     \centering
-    \caption{Mô hình mạng trong môi trường container}
-    \label{fig:5-1}
     \setstretch{1}%
     \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}[
@@ -107,6 +105,8 @@ Mô hình container gồm 40 nút: trụ sở, hai ISP, máy chủ SAAS và bố
         \foreach \c in {hn1,dn1,hcm,h300}
             \draw[noi] (net.east) -- (\c.west);
     \end{tikzpicture}}
+\caption{Mô hình mạng trong môi trường container}
+    \label{fig:5-1}
 \end{figure}
 
 \noindent{\small\itshape Ghi chú: Mỗi cửa hàng có hai đường hầm GRE over IPsec tới EDGE1 và EDGE2, đi qua INTERNET (không vẽ trên hình).\par}
@@ -119,7 +119,6 @@ Hai môi trường không tái hiện được toàn bộ thiết kế ở Chư�
 
 {\singlespacing\small
 \begin{longtable}{|L{2.60cm}|L{3.50cm}|L{4.20cm}|L{3.80cm}|}
-\caption{Khác biệt giữa thiết kế và hai mô hình}\label{tab:5-3} \\
 \hline
 \textbf{Nội dung} & \textbf{Thiết kế} & \textbf{Packet Tracer} & \textbf{Container} \\ \hline
 \endfirsthead
@@ -140,6 +139,7 @@ Tuyến mặc định trụ sở & Hai EDGE cùng quảng bá, ưu tiên EDGE2 &
 Uplink DIST--ACC và Po2 & Gigabit Ethernet & FastEthernet 100 Mbps do giới hạn model & Cặp cổng ảo, không theo model thiết bị \\ \hline
 Nguồn SSH được phép & PC-IT (10.0.4.100/32) và các máy IT được cấp quyền & Toàn dải VLAN 99 của trụ sở (10.0.4.64/26) & Toàn dải VLAN 99 (10.0.4.64/26) \\* \hline
 SNMP & SNMPv3 có xác thực và mã hóa & SNMPv2c chỉ đọc, giới hạn nguồn truy vấn từ Server 4 & SNMPv2c \\* \hline
+\caption{Khác biệt giữa thiết kế và hai mô hình}\label{tab:5-3}
 \end{longtable}
 }
 
@@ -152,7 +152,6 @@ Các thiết bị trong Packet Tracer được cấu hình theo bảy bước. S
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Trình tự cấu hình mô hình Packet Tracer}\label{tab:5-4}
 \begin{tabular}{|C{1.10cm}|L{7.60cm}|L{5.80cm}|}
 \hline
 \textbf{Bước} & \textbf{Nội dung} & \textbf{Thiết bị} \\ \hline
@@ -164,6 +163,7 @@ Các thiết bị trong Packet Tracer được cấu hình theo bảy bước. S
 6 & Mã hóa IPsec cho đường hầm GRE & EDGE, router cửa hàng \\ \hline
 7 & ACL theo VLAN, tường lửa CBAC, ACL chiều vào & DIST, EDGE, router cửa hàng \\ \hline
 \end{tabular}
+\caption{Trình tự cấu hình mô hình Packet Tracer}\label{tab:5-4}
 \end{table}
 
 Trước bước 6, giấy phép \texttt{securityk9} phải được kích hoạt trên router 2911 và 1941 để sử dụng IPsec. Các đoạn dưới đây là phần cấu hình chính; cấu hình đầy đủ đặt ở Phụ lục~\ref{app:cau-hinh}.
@@ -312,7 +312,6 @@ Mười bốn kịch bản được xây dựng từ sáu bài toán ở Bảng~
 
 {\singlespacing\small
 \begin{longtable}{|L{1.15cm}|L{5.55cm}|L{1.75cm}|L{5.65cm}|}
-\caption{Các kịch bản kiểm thử}\label{tab:5-5} \\
 \hline
 \textbf{Mã} & \textbf{Nội dung thực hiện} & \textbf{Yêu cầu} & \textbf{Tiêu chí đạt} \\ \hline
 \endfirsthead
@@ -333,6 +332,7 @@ KB11 & Thêm cửa hàng CH-HN300 & YC05 & 4/4 cửa hàng kết nối Server 3;
 KB12 & Tạo tải Wi-Fi khách, camera, ERP cùng lúc với giao dịch POS trên WAN 30 Mbps & YC08, YC09, YC10 & WAN không quá 80\%; RTT ERP dưới 150 ms; giao dịch không lỗi; P95 tăng không quá 20\% \\ \hline
 KB13 & 18, 24 và 30 thiết bị khách cùng tải & YC11, YC10 & Mỗi thiết bị đạt ít nhất 0,5 Mbps \\* \hline
 KB14 & Đưa 850 rồi 1.007 mạng cửa hàng vào OSPF & YC07 & Số tuyến tại CORE không tăng \\* \hline
+\caption{Các kịch bản kiểm thử}\label{tab:5-5}
 \end{longtable}
 }
 
@@ -352,7 +352,6 @@ KB14 & Đưa 850 rồi 1.007 mạng cửa hàng vào OSPF & YC07 & Số tuyến 
 
 {\singlespacing\small
 \begin{longtable}{|L{1.15cm}|L{6.50cm}|L{6.50cm}|}
-\caption{Kết quả kết nối và định tuyến}\label{tab:5-6} \\
 \hline
 \textbf{Mã} & \textbf{Packet Tracer} & \textbf{Container} \\ \hline
 \endfirsthead
@@ -363,6 +362,7 @@ KB1 & 7/7 VLAN đúng. Khi mất WAN, POS tới KDS, POS tới máy in và camer
 KB2 & CH-HN001: 100/100 gói, mở được web, ESP AES-256, bộ đếm mã hóa tăng 148. Chưa đo CH-DN001 và CH-HCM001. & 3/3 cửa hàng đạt 100/100 gói và mở được web. Mỗi cửa hàng có 2 phiên IKEv2, ESP AES-256; bộ đếm tăng 240--243 gói. \\ \hline
 KB3 & CORE1 có 5 láng giềng FULL và chỉ 3 tuyến /14 về cửa hàng. Cửa hàng nhận 10.0.0.0/16. Mạng Wi-Fi khách không xuất hiện trong OSPF. & Cùng kết quả về tuyến. Mỗi EDGE có 9 quan hệ FULL, gồm 3 quan hệ qua Tunnel901--903. \\ \hline
 KB4 & SAAS đi qua ISP cửa hàng, NAT thành 192.0.2.1. Server 3 đi qua EDGE1, không NAT. & Nhật ký web tại SAAS ghi nguồn 192.0.2.1; tại Server 3 ghi nguồn 10.16.0.62. \\* \hline
+\caption{Kết quả kết nối và định tuyến}\label{tab:5-6}
 \end{longtable}
 }
 
@@ -370,9 +370,9 @@ Hai môi trường cho kết quả thống nhất (Hình~\ref{fig:5-2}): LAN c�
 
 \begin{figure}[H]
     \centering
-    \caption{Láng giềng OSPF và tuyến tổng hợp /14 (lần chạy GNS3)}
-    \label{fig:5-2}
     \includegraphics[width=0.82\textwidth, trim=0 0 0 38bp, clip]{hinh5_2_ospf_gns3.png}
+\caption{Láng giềng OSPF và tuyến tổng hợp /14 (lần chạy GNS3)}
+    \label{fig:5-2}
 \end{figure}
 
 \noindent{\small\itshape Ghi chú: Mô hình GNS3 dùng 9 router đại diện cho các nhóm cửa hàng và có thêm quan hệ OSPF trên liên kết trực tiếp EDGE1--EDGE2, nên EDGE1 có 15 quan hệ FULL thay vì 9 như trong Bảng~\ref{tab:5-6}.\par}
@@ -381,7 +381,6 @@ Hai môi trường cho kết quả thống nhất (Hình~\ref{fig:5-2}): LAN c�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Thời gian phục hồi khi xảy ra sự cố}\label{tab:5-7}
 \begin{tabular}{|L{5.10cm}|L{3.70cm}|L{2.60cm}|L{2.60cm}|}
 \hline
 \textbf{Sự cố} & \textbf{Packet Tracer} & \textbf{Container} & \textbf{GNS3} \\ \hline
@@ -394,6 +393,7 @@ KB7b: hỏng DIST1 & Khoảng 7 giây & 9,18 giây & --- \\ \hline
 KB7c: DIST1 mất hai uplink & Không chuyển vai trò & Không quá 5,6 giây & --- \\ \hline
 KB7d: hỏng CORE1 & Có chuyển, chưa đo thời gian & 4,72 giây & --- \\ \hline
 \end{tabular}
+\caption{Thời gian phục hồi khi xảy ra sự cố}\label{tab:5-7}
 \end{table}
 
 \textbf{Router biên và ISP.} Trong container, mọi tình huống đều phục hồi dưới 60 giây. Hình~\ref{fig:5-3} là kết quả ghi lại trong lần chạy GNS3. Khi mất ISP1, chiều về đi đúng đường dự phòng đã thiết kế: EDGE1, Tunnel901, rồi EDGE2.
@@ -404,9 +404,9 @@ Kết quả KB5d khác nhau giữa hai lần chạy do cách phát hiện sự c
 
 \begin{figure}[H]
     \centering
-    \caption{Chuyển tuyến khi hỏng EDGE1, ISP1 và EDGE2 (lần chạy GNS3)}
-    \label{fig:5-3}
     \includegraphics[width=\textwidth, trim=0 205bp 0 38bp, clip]{hinh5_3_du_phong_gns3.png}
+\caption{Chuyển tuyến khi hỏng EDGE1, ISP1 và EDGE2 (lần chạy GNS3)}
+    \label{fig:5-3}
 \end{figure}
 
 \textbf{Đường hầm của một cửa hàng.} Khi Tunnel0 của CH-HN001 hỏng, lưu lượng chuyển sang Tunnel1; CH-DN001 và CH-HCM001 đạt 10/10 gói trong lúc xảy ra sự cố ở cả hai môi trường.
@@ -417,7 +417,6 @@ Kết quả KB5d khác nhau giữa hai lần chạy do cách phát hiện sự c
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Kết quả kiểm soát truy cập}\label{tab:5-8}
 \begin{tabular}{|L{8.10cm}|L{3.10cm}|L{3.10cm}|}
 \hline
 \textbf{Nhóm phép thử} & \textbf{Packet Tracer} & \textbf{Container} \\ \hline
@@ -427,6 +426,7 @@ Router CH-HN001 tới gateway CH-DN001 & Không chặn được & Đã chặn \\
 SAAS tới địa chỉ public của EDGE và CH-HN001 & Chưa thực hiện & Đã chặn \\ \hline
 KB9: SSH, Telnet, HTTP và cổng bỏ trống & 7/7 & 7/7 \\ \hline
 \end{tabular}
+\caption{Kết quả kiểm soát truy cập}\label{tab:5-8}
 \end{table}
 
 Wi-Fi khách không truy cập được POS, KDS, NVR, switch và Server 3. POS của CH-HN001 cũng không truy cập được POS của CH-DN001. Hai luồng chưa đạt trong Packet Tracer đều do công cụ: không gắn được ACL lên tunnel, và ACL chiều vào trên cổng WAN cửa hàng làm POS mất kết nối về trụ sở nên không áp dụng.
@@ -437,7 +437,6 @@ Với KB9, Packet Tracer ghi nhận đăng nhập SSH thành công từ PC-IT v�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Kết quả giám sát tập trung}\label{tab:5-9}
 \begin{tabular}{|L{1.60cm}|L{6.40cm}|L{6.40cm}|}
 \hline
 \textbf{Dịch vụ} & \textbf{Packet Tracer} & \textbf{Container} \\ \hline
@@ -445,6 +444,7 @@ NTP & 3/3 thiết bị đồng bộ với Server 1 & 3/3 thiết bị đồng b�
 Syslog & Server 4 nhận 19 sự kiện từ đúng thiết bị, trong đó có 4 sự kiện khớp 4 lần thao tác & Server 4 nhận 4/4 bản tin; bản tin do script gửi sau mỗi thao tác \\ \hline
 SNMP & Đọc được tên 5/5 router; chưa ghi trạng thái và lưu lượng cổng & Đọc được tên, trạng thái và lưu lượng cổng 5/5 router; PC-NV1 bị chặn \\ \hline
 \end{tabular}
+\caption{Kết quả giám sát tập trung}\label{tab:5-9}
 \end{table}
 
 Kết quả Packet Tracer xác nhận thiết bị tự ghi nhận sự cố, còn container xác nhận đường truyền nhật ký và giới hạn nguồn truy vấn SNMP. Độ trễ, mất gói, CPU và bộ nhớ chưa được thu thập qua hệ thống giám sát, nên YC20 mới đạt một phần.
@@ -455,9 +455,9 @@ Kết quả Packet Tracer xác nhận thiết bị tự ghi nhận sự cố, c�
 
 \begin{figure}[H]
     \centering
-    \caption{VPN của bốn cửa hàng và bảng định tuyến CORE1 (lần chạy GNS3)}
-    \label{fig:5-4}
     \includegraphics[width=\textwidth, trim=0 0 0 38bp, clip]{hinh5_4_mo_rong_gns3.png}
+\caption{VPN của bốn cửa hàng và bảng định tuyến CORE1 (lần chạy GNS3)}
+    \label{fig:5-4}
 \end{figure}
 
 \noindent{\small\itshape Ghi chú: BAC-MR-57CH trên hình là router đại diện cho CH-HN300 trong mô hình GNS3; lệnh ping được gửi từ router này.\par}
@@ -466,7 +466,6 @@ Kết quả Packet Tracer xác nhận thiết bị tự ghi nhận sự cố, c�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Kết quả mở rộng bảng định tuyến}\label{tab:5-10}
 \begin{tabular}{|L{7.40cm}|R{3.20cm}|R{3.20cm}|}
 \hline
 \textbf{Chỉ tiêu} & \textbf{850 mạng} & \textbf{1.007 mạng} \\ \hline
@@ -475,6 +474,7 @@ Số tuyến OSPF tại CORE1 & 37 & 37 \\ \hline
 Số tuyến tổng hợp /14 về cửa hàng tại CORE1 & 3 & 3 \\ \hline
 Bộ nhớ tiến trình OSPF tại EDGE1 & 7.792 KB & 8.496 KB \\ \hline
 \end{tabular}
+\caption{Kết quả mở rộng bảng định tuyến}\label{tab:5-10}
 \end{table}
 
 EDGE1 tăng đúng 157 tuyến, còn CORE1 không tăng, cho thấy cơ chế tổng hợp tuyến hoạt động đúng. Phép thử này chỉ kiểm tra số lượng tuyến, không chứng minh khả năng duy trì đồng thời 1.007 đường hầm IPsec và khoảng 1.010 láng giềng OSPF trên một router biên.
@@ -485,7 +485,6 @@ EDGE1 tăng đúng 157 tuyến, còn CORE1 không tăng, cho thấy cơ chế t�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Bộ đếm phân loại QoS trong Packet Tracer}\label{tab:5-14}
 \begin{tabular}{|L{4.40cm}|C{1.80cm}|R{3.60cm}|R{3.90cm}|}
 \hline
 \textbf{Lớp lưu lượng} & \textbf{DSCP} & \textbf{Số gói đánh dấu ở cổng LAN} & \textbf{Số gói đúng lớp ở cổng WAN} \\ \hline
@@ -495,6 +494,7 @@ Quản trị & CS2 & 16 & 0 \\ \hline
 Camera & AF11 & 3 & 0 \\ \hline
 Wi-Fi khách & CS1 & 4 & 4 \\ \hline
 \end{tabular}
+\caption{Bộ đếm phân loại QoS trong Packet Tracer}\label{tab:5-14}
 \end{table}
 
 \noindent{\small\itshape Ghi chú: Hai cột được đọc ở hai lượt ping khác nhau. AF11 và CS1 được dùng thêm trong mô phỏng để tách camera và Wi-Fi khách.\par}
@@ -505,7 +505,6 @@ Cả năm lớp được đánh dấu đúng ở cổng LAN. Ở cổng WAN, ERP
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Kết quả kiểm thử tải trên WAN 30 Mbps}\label{tab:5-11}
 \begin{tabular}{|L{3.50cm}|R{1.45cm}|R{1.45cm}|R{1.45cm}|R{1.80cm}|R{1.40cm}|R{1.75cm}|}
 \hline
 \textbf{Tình huống} & \textbf{Khách (Mbps)} & \textbf{Camera (Mbps)} & \textbf{ERP (Mbps)} & \textbf{ERP trung bình (ms)} & \textbf{P95 POS (ms)} & \textbf{P95 POS so với nền} \\ \hline
@@ -515,6 +514,7 @@ TH-C: xem camera & --- & 4,09 & --- & 26,83 & 5,90 & $+$77,2\% \\ \hline
 TH-D: khách, camera, ERP & 9,77 & 4,02 & 5,03 & 27,05 & 3,75 & $+$12,6\% \\ \hline
 TH-E: khách, ERP tải cao & 9,77 & --- & 8,03 & 27,23 & 2,65 & $-$20,4\% \\ \hline
 \end{tabular}
+\caption{Kết quả kiểm thử tải trên WAN 30 Mbps}\label{tab:5-11}
 \end{table}
 
 \begin{itemize}
@@ -533,7 +533,6 @@ TH-E: khách, ERP tải cao & 9,77 & --- & 8,03 & 27,23 & 2,65 & $-$20,4\% \\ \h
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Băng thông mỗi thiết bị Wi-Fi khách}\label{tab:5-12}
 \begin{tabular}{|C{1.50cm}|R{2.10cm}|R{2.10cm}|R{2.10cm}|R{2.10cm}|L{3.10cm}|}
 \hline
 \textbf{Số thiết bị} & \textbf{Tổng (Mbps)} & \textbf{Trung bình (Mbps)} & \textbf{Thấp nhất (Mbps)} & \textbf{P95 POS so với nền} & \textbf{Đánh giá} \\ \hline
@@ -546,6 +545,7 @@ TH-E: khách, ERP tải cao & 9,77 & --- & 8,03 & 27,23 & 2,65 & $-$20,4\% \\ \h
 24 & 16,15 & 0,673 & 0,629 & $-$15,5\% & Đạt \\ \hline
 30 & 15,72 & 0,524 & 0,524 & $-$23,3\% & Đạt \\ \hline
 \end{tabular}
+\caption{Băng thông mỗi thiết bị Wi-Fi khách}\label{tab:5-12}
 \end{table}
 
 Kết quả với giới hạn 10 Mbps phù hợp với tính toán ở Bảng~\ref{tab:2-5}: mức này chỉ đủ cho 18 thiết bị. Ngay cả với 18 thiết bị, có thiết bị chỉ đạt 0,419 Mbps. Khi nâng WAN lên 50 Mbps và giới hạn khách lên 18 Mbps, mọi thiết bị đều đạt trên 0,5 Mbps. Trong cả sáu lần chạy trong container, tất cả thiết bị nhận được IP, truy cập được Internet và 30/30 giao dịch POS thành công.
@@ -554,16 +554,15 @@ Mức 18 Mbps cần đi kèm đường truyền 50 Mbps. Theo tải thiết kế
 
 \begin{figure}[H]
     \centering
-    \caption{Băng thông của 30 thiết bị khách trước và sau điều chỉnh (lần chạy GNS3)}
-    \label{fig:5-5}
     \includegraphics[width=\textwidth, trim=0 160bp 0 38bp, clip]{hinh5_5_wifi_khach_gns3.png}
+\caption{Băng thông của 30 thiết bị khách trước và sau điều chỉnh (lần chạy GNS3)}
+    \label{fig:5-5}
 \end{figure}
 
 \subsection{Tổng hợp kết quả}
 
 {\singlespacing\small
 \begin{longtable}{|L{1.15cm}|L{2.75cm}|L{2.75cm}|L{7.30cm}|}
-\caption{Tổng hợp kết quả các kịch bản}\label{tab:5-13} \\
 \hline
 \textbf{Mã} & \textbf{Packet Tracer} & \textbf{Container} & \textbf{Kết luận và phần còn thiếu} \\ \hline
 \endfirsthead
@@ -584,6 +583,7 @@ KB11 & Đạt phần đã đo & Đạt & Chưa đo liên tục trong lúc thêm 
 KB12 & Đạt phần cấu hình & Đạt một phần & P95 vượt ngưỡng ở TH-C; chưa thử khi nghẽn \\ \hline
 KB13 & Đạt cấp IP với 18 thiết bị & Đạt sau điều chỉnh & Giới hạn 10 Mbps không đủ cho 24 và 30 thiết bị \\* \hline
 KB14 & Không thực hiện & Đạt về số tuyến & Chưa thử đồng thời 1.007 đường hầm và láng giềng \\* \hline
+\caption{Tổng hợp kết quả các kịch bản}\label{tab:5-13}
 \end{longtable}
 }
 

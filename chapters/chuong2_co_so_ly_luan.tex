@@ -7,7 +7,6 @@ Dựa trên đặc điểm nghiệp vụ, luồng dữ liệu và sáu bài toá
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Yêu cầu nghiệp vụ và người dùng}\label{tab:2-1}
 \begin{tabular}{|L{3.69cm}|L{11.29cm}|}
 \hline
 \textbf{Nhóm nghiệp vụ} & \textbf{Yêu cầu đối với hệ thống mạng} \\ \hline
@@ -19,6 +18,7 @@ Giám sát an ninh & Duy trì khả năng ghi hình tại cửa hàng và hỗ t
 Truy cập Internet & Cung cấp kết nối Internet cho khách hàng nhưng không cho phép truy cập trái phép vào mạng nội bộ. \\ \hline
 Quản trị hệ thống & Hỗ trợ giám sát, quản trị từ xa và phát hiện sự cố trên toàn chuỗi. \\ \hline
 \end{tabular}
+\caption{Yêu cầu nghiệp vụ và người dùng}\label{tab:2-1}
 \end{table}
 
 Trong đó, hoạt động bán hàng và thanh toán cần được ưu tiên về chất lượng kết nối nhằm hạn chế ảnh hưởng đến hoạt động kinh doanh khi hệ thống có tải cao.
@@ -31,7 +31,6 @@ Lưu lượng mạng của chuỗi cửa hàng có sự khác biệt về dung l
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Đặc điểm các nhóm lưu lượng mạng}\label{tab:2-2}
 \begin{tabular}{|L{3.33cm}|L{11.65cm}|}
 \hline
 \textbf{Nhóm lưu lượng} & \textbf{Đặc điểm} \\ \hline
@@ -44,6 +43,7 @@ Camera IP & Lưu lượng lớn khi truyền hình ảnh; thường chỉ sử d
 Wi-Fi khách hàng & Biến động theo số lượng thiết bị và nội dung truy cập \\ \hline
 Quản trị mạng & Dung lượng nhỏ, phát sinh định kỳ hoặc khi xử lý sự cố \\ \hline
 \end{tabular}
+\caption{Đặc điểm các nhóm lưu lượng mạng}\label{tab:2-2}
 \end{table}
 
 Căn cứ vào phạm vi truyền tải, lưu lượng được phân loại theo ba hướng:
@@ -65,7 +65,6 @@ Các giá trị dưới đây là giả định của nhóm, được sử dụn
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Dữ liệu lưu lượng giả định}\label{tab:1-12}
 \begin{tabular}{|L{1.80cm}|L{9.90cm}|L{2.48cm}|}
 \hline
 \textbf{Ký hiệu} & \textbf{Thông số} & \textbf{Giá trị} \\ \hline
@@ -85,6 +84,7 @@ $k$ & Hệ số sử dụng Internet đồng thời tại trụ sở & 50\% và 
 $\alpha$ & Hệ số dự trù overhead GRE/IPsec (tương ứng 25\%) & 1,25 \\ \hline
 $\rho_{max}$ & Ngưỡng sử dụng đường truyền tối đa & 80\% \\ \hline
 \end{tabular}
+\caption{Dữ liệu lưu lượng giả định}\label{tab:1-12}
 \end{table}
 
 \subsubsection*{b) Công thức tính}
@@ -129,7 +129,6 @@ Từ các giá trị giả định tại Bảng~\ref{tab:1-12}, băng thông t�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Ước tính băng thông các nhóm lưu lượng tại cửa hàng}\label{tab:2-3}
 \begin{tabular}{|L{4.76cm}|L{3.21cm}|L{2.79cm}|L{3.29cm}|}
 \hline
 \textbf{Nhóm lưu lượng} & \textbf{Băng thông dữ liệu} & \textbf{Hệ số overhead} & \textbf{Băng thông dự kiến} \\ \hline
@@ -139,6 +138,7 @@ Thanh toán và hóa đơn điện tử & 0,5 Mbps & 1 & 0,5 Mbps \\ \hline
 Wi-Fi khách hàng & 10 Mbps & 1 & 10 Mbps \\ \hline
 Một luồng camera xem từ xa & 4 Mbps & 1,25 & 5 Mbps \\ \hline
 \end{tabular}
+\caption{Ước tính băng thông các nhóm lưu lượng tại cửa hàng}\label{tab:2-3}
 \end{table}
 
 Áp dụng công thức~(\ref{eq:tai-cua-hang}) với $m = 0$, trong kịch bản không xem camera từ xa:
@@ -159,7 +159,6 @@ Với mục tiêu mức sử dụng đường truyền không vượt quá 80\% 
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{So sánh các mức băng thông tại cửa hàng}\label{tab:2-4}
 \begin{tabular}{|L{4.51cm}|L{5.97cm}|L{4.02cm}|}
 \hline
 \textbf{Băng thông đường truyền} & \textbf{Mức sử dụng khi tải đạt 19,5 Mbps} & \textbf{Đánh giá} \\ \hline
@@ -167,6 +166,7 @@ Với mục tiêu mức sử dụng đường truyền không vượt quá 80\% 
 30 Mbps & 65\% & Đáp ứng kịch bản cơ sở \\ \hline
 50 Mbps & 39\% & Có dư địa mở rộng \\ \hline
 \end{tabular}
+\caption{So sánh các mức băng thông tại cửa hàng}\label{tab:2-4}
 \end{table}
 
 Từ kết quả tính toán, nhóm xác định nhu cầu đường truyền tối thiểu là 30 Mbps đối xứng và khuyến nghị 50 Mbps đối với cửa hàng có mật độ sử dụng cao hoặc nhu cầu mở rộng.
@@ -177,7 +177,6 @@ Với giả định có từ 18 đến 30 thiết bị kết nối đồng thờ
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Nhu cầu băng thông Wi-Fi khách hàng}\label{tab:2-5}
 \begin{tabular}{|L{4.31cm}|L{4.13cm}|L{6.06cm}|}
 \hline
 \textbf{Số thiết bị hoạt động đồng thời} & \textbf{Nhu cầu băng thông tối thiểu} & \textbf{Băng thông trung bình khi giới hạn ở 10 Mbps} \\ \hline
@@ -185,6 +184,7 @@ Với giả định có từ 18 đến 30 thiết bị kết nối đồng thờ
 24 & 12 Mbps & 0,417 Mbps \\ \hline
 30 & 15 Mbps & 0,333 Mbps \\ \hline
 \end{tabular}
+\caption{Nhu cầu băng thông Wi-Fi khách hàng}\label{tab:2-5}
 \end{table}
 
 Kết quả cho thấy mức giới hạn 10 Mbps phù hợp với kịch bản cơ sở có 18 thiết bị hoạt động đồng thời, nhưng không đáp ứng mục tiêu đối với 24 hoặc 30 thiết bị cùng tải.
@@ -222,7 +222,6 @@ Lưu lượng Wi-Fi tại trụ sở chưa được tính riêng; nhóm giả đ
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Ước tính tổng lưu lượng tại trụ sở chính}\label{tab:2-6}
 \begin{tabular}{|L{5.13cm}|L{5.43cm}|L{3.95cm}|}
 \hline
 \textbf{Nhóm lưu lượng} & \textbf{Kịch bản thông thường} & \textbf{Kịch bản tải cao} \\ \hline
@@ -232,6 +231,7 @@ Overhead VPN & 145,875 Mbps & 145,875 Mbps \\ \hline
 Internet văn phòng & 150 Mbps & 300 Mbps \\ \hline
 \textbf{Tổng lưu lượng} & \textbf{879,375 Mbps} & \textbf{1.029,375 Mbps} \\ \hline
 \end{tabular}
+\caption{Ước tính tổng lưu lượng tại trụ sở chính}\label{tab:2-6}
 \end{table}
 
 \subsubsection*{c) Nhu cầu băng thông khi xảy ra sự cố}
@@ -240,13 +240,13 @@ Với phương án đường truyền dự phòng 1 Gbps, nếu toàn bộ lưu 
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Mức sử dụng đường truyền tại trụ sở khi xảy ra sự cố}\label{tab:2-7}
 \begin{tabular}{|L{3.65cm}|L{3.86cm}|L{7.00cm}|}
 \hline
 \textbf{Kịch bản} & \textbf{Tổng tải xấp xỉ} & \textbf{Mức sử dụng đường truyền} \\ \hline
 Thông thường & 880 Mbps & 88\% \\ \hline
 Tải cao & 1.030 Mbps & 103\% \\ \hline
 \end{tabular}
+\caption{Mức sử dụng đường truyền tại trụ sở khi xảy ra sự cố}\label{tab:2-7}
 \end{table}
 
 Để bảo đảm đường truyền còn lại chỉ sử dụng tối đa 80\% dung lượng trong kịch bản dự phòng, lưu lượng Internet văn phòng cần được giới hạn theo công thức~(\ref{eq:gioi-han-internet}):
@@ -263,7 +263,6 @@ Dựa trên mức độ ảnh hưởng của các nhóm ứng dụng đến ho�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Các nhóm lưu lượng và yêu cầu ưu tiên}\label{tab:2-8}
 \begin{tabular}{|L{3.41cm}|L{11.57cm}|}
 \hline
 \textbf{Nhóm lưu lượng} & \textbf{Yêu cầu ưu tiên} \\ \hline
@@ -273,6 +272,7 @@ Dữ liệu nghiệp vụ & Ưu tiên cao đối với đơn trực tuyến, qu�
 Quản trị mạng & Bảo đảm khả năng giám sát và truy cập quản trị. \\ \hline
 Lưu lượng thông thường & Phân bổ băng thông còn lại cho Wi-Fi khách, camera xem từ xa và các lưu lượng không thiết yếu. \\ \hline
 \end{tabular}
+\caption{Các nhóm lưu lượng và yêu cầu ưu tiên}\label{tab:2-8}
 \end{table}
 
 Các thông số phân loại, đánh dấu và phân bổ băng thông cụ thể được xác định trong giai đoạn thiết kế logic.
@@ -389,7 +389,6 @@ Các yêu cầu được gắn mã để hỗ trợ đối chiếu giữa bài t
 
 {\singlespacing\small
 \begin{longtable}{|L{1.45cm}|L{1.45cm}|L{5.64cm}|L{5.51cm}|}
-\caption{Tổng hợp yêu cầu và phương pháp kiểm tra hệ thống}\label{tab:2-9} \\
 \hline
 \textbf{Mã} & \textbf{Bài toán} & \textbf{Chỉ tiêu cần đáp ứng} & \textbf{Cách kiểm tra} \\ \hline
 \endfirsthead
@@ -418,6 +417,7 @@ YC19 & BT05 & Sự cố tại một cửa hàng không làm gián đoạn kết 
 YC20 & BT06 & Theo dõi được VPN, lưu lượng hai chiều, độ trễ, mất gói, CPU và bộ nhớ thiết bị. & Đối chiếu dữ liệu giám sát tập trung với dữ liệu tại thiết bị. \\ \hline
 YC21 & BT06 & Ghi nhận được sự kiện mất và phục hồi kết nối, xác định đúng thiết bị và thời điểm. & Gây sự cố thử nghiệm và đối chiếu nhật ký. \\* \hline
 YC22 & BT06 & Xác định danh mục đầu tư, chi phí vận hành và các thành phần của tổng chi phí sở hữu trong ba năm. & Đối chiếu danh mục thiết bị, đơn giá và các khoản chi phí. \\* \hline
+\caption{Tổng hợp yêu cầu và phương pháp kiểm tra hệ thống}\label{tab:2-9}
 \end{longtable}
 }
 

@@ -22,7 +22,6 @@ Khi hai môi trường cho kết quả khác nhau, nhóm dùng kết quả của
 
 {\singlespacing\small
 \begin{longtable}{|L{1.25cm}|L{2.30cm}|L{8.55cm}|L{1.95cm}|}
-\caption{Mức độ đáp ứng các yêu cầu}\label{tab:6-1} \\
 \hline
 \textbf{Mã} & \textbf{Căn cứ} & \textbf{Kết quả và phần còn thiếu} & \textbf{Mức độ} \\ \hline
 \endfirsthead
@@ -51,6 +50,7 @@ YC19 & KB6 & Khi Tunnel0 của CH-HN001 hỏng, hai cửa hàng khác đạt 10/
 YC20 & KB10 & Đọc được trạng thái và lưu lượng cổng 5/5 router. Chưa thu thập độ trễ, mất gói, CPU và bộ nhớ. & Đạt một phần \\ \hline
 YC21 & KB10 & Server 4 ghi nhận đủ 4 sự kiện, đúng thiết bị; thời gian đồng bộ qua NTP. & Đạt \\* \hline
 YC22 & Bảng~\ref{tab:4-24}, Bảng~\ref{tab:4-26} & Đã có danh mục và chi phí phần cứng. Chưa có báo giá giấy phép, đường truyền và vận hành nên chưa tính được TCO. & Đạt một phần \\* \hline
+\caption{Mức độ đáp ứng các yêu cầu}\label{tab:6-1}
 \end{longtable}
 }
 
@@ -58,7 +58,6 @@ YC22 & Bảng~\ref{tab:4-24}, Bảng~\ref{tab:4-26} & Đã có danh mục và ch
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Mức độ giải quyết sáu bài toán}\label{tab:6-2}
 \begin{tabular}{|L{1.45cm}|C{1.35cm}|C{1.60cm}|C{1.60cm}|L{7.60cm}|}
 \hline
 \textbf{Bài toán} & \textbf{Đạt} & \textbf{Đạt một phần} & \textbf{Chưa đánh giá} & \textbf{Nhận xét} \\ \hline
@@ -70,6 +69,7 @@ BT05 & 1 & 1 & 1 & Có chuyển đổi dự phòng; tính sẵn sàng theo năm 
 BT06 & 1 & 2 & 0 & Có nhật ký tập trung; giám sát và chi phí vận hành chưa đầy đủ. \\ \hline
 \textbf{Tổng} & \textbf{11} & \textbf{9} & \textbf{2} & 22 yêu cầu \\ \hline
 \end{tabular}
+\caption{Mức độ giải quyết sáu bài toán}\label{tab:6-2}
 \end{table}
 
 Trong 22 yêu cầu, 11 yêu cầu đạt, 9 yêu cầu đạt một phần và 2 yêu cầu chưa đánh giá được. Phần lớn yêu cầu đạt một phần là do thiếu phép đo, không phải do thiết kế cho kết quả sai. Hai trường hợp số đo vượt ngưỡng là P95 của POS ở TH-C (YC10) và băng thông Wi-Fi khách với giới hạn 10 Mbps (YC11).
@@ -81,7 +81,6 @@ Trong 22 yêu cầu, 11 yêu cầu đạt, 9 yêu cầu đạt một phần và 
 
 {\singlespacing\small
 \begin{longtable}{|L{3.75cm}|L{3.70cm}|L{4.20cm}|L{2.40cm}|}
-\caption{Vấn đề phát sinh và phương án xử lý}\label{tab:6-3} \\
 \hline
 \textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Phương án xử lý} & \textbf{Trạng thái} \\ \hline
 \endfirsthead
@@ -96,6 +95,7 @@ POS không chuyển sang EDGE2 khi hỏng EDGE1 (Packet Tracer) & Packet Tracer 
 EDGE1 mất crypto map sau khi khởi động lại (Packet Tracer) & Lỗi của công cụ & Lưu bản sao cấu hình và kiểm tra VPN sau mỗi lần khởi động & Đã nạp lại, VPN hoạt động \\ \hline
 Giám sát chưa đủ chỉ số & Chỉ đọc tên, trạng thái và lưu lượng cổng & Bổ sung CPU, bộ nhớ qua SNMP; độ trễ, mất gói qua IP SLA & Đề xuất \\* \hline
 Chưa rõ khả năng chịu 1.007 đường hầm & Môi trường ảo không phản ánh phần cứng & Thử tải trên router thật; chuẩn bị phương án chia nhỏ vùng OSPF & Đề xuất \\* \hline
+\caption{Vấn đề phát sinh và phương án xử lý}\label{tab:6-3}
 \end{longtable}
 }
 
@@ -107,7 +107,6 @@ Ngoài Wi-Fi khách, tải thiết kế của một cửa hàng là $19{,}5 - 10
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{So sánh các mức giới hạn Wi-Fi khách}\label{tab:6-4}
 \begin{tabular}{|C{1.60cm}|C{1.80cm}|C{1.90cm}|C{1.90cm}|L{6.40cm}|}
 \hline
 \textbf{WAN (Mbps)} & \textbf{Giới hạn khách (Mbps)} & \textbf{Tổng tải (Mbps)} & \textbf{Mức sử dụng} & \textbf{Đánh giá} \\ \hline
@@ -116,6 +115,7 @@ Ngoài Wi-Fi khách, tải thiết kế của một cửa hàng là $19{,}5 - 10
 30 & 18 & 27,5 & 91,7\% & Không chọn, vượt ngưỡng 80\% \\ \hline
 50 & 18 & 27,5 & 55,0\% & Đã đo: đạt với 18, 24 và 30 thiết bị \\ \hline
 \end{tabular}
+\caption{So sánh các mức giới hạn Wi-Fi khách}\label{tab:6-4}
 \end{table}
 
 Từ kết quả trên, nhóm chia cửa hàng thành hai nhóm:
@@ -157,7 +157,6 @@ Thiết kế hiện tại có khoảng 336 cửa hàng trong mỗi vùng, và m�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{So sánh hai cách chia vùng OSPF}\label{tab:6-5}
 \begin{tabular}{|L{6.00cm}|R{4.00cm}|R{4.00cm}|}
 \hline
 \textbf{Chỉ tiêu} & \textbf{Ba vùng theo miền} & \textbf{Chia theo khối /19} \\ \hline
@@ -166,6 +165,7 @@ Số vùng cửa hàng & 3 & Khoảng 33 \\ \hline
 Số tuyến nội vùng tại router cửa hàng & Khoảng 2.700 & Khoảng 256 \\ \hline
 Số tuyến mạng cửa hàng tại Core & 3 & Khoảng 33 \\ \hline
 \end{tabular}
+\caption{So sánh hai cách chia vùng OSPF}\label{tab:6-5}
 \end{table}
 
 Các số liệu trong bảng là kết quả tính toán, với giả định mỗi cửa hàng có 8 tuyến gồm 6 VLAN nội bộ và 2 đường hầm, và các cửa hàng được phân bố đều giữa ba miền. Cách chia này nằm trong mức tham khảo 50 router mỗi vùng \cite{r13} và không đổi địa chỉ cửa hàng. Đổi lại, router biên phải quản lý nhiều vùng hơn và mỗi vùng cần thêm một đường hầm giữa EDGE1 và EDGE2. Số láng giềng trên mỗi router biên không giảm; nếu đây là điểm giới hạn, cần bổ sung cặp router biên.
@@ -177,7 +177,6 @@ Giải pháp cuối cùng giữ nguyên kiến trúc ở Chương~\ref{ch:thiet-
 
 {\singlespacing\small
 \begin{longtable}{|L{2.60cm}|L{8.15cm}|L{3.50cm}|}
-\caption{Phương án đề xuất sau tối ưu}\label{tab:6-6} \\
 \hline
 \textbf{Thành phần} & \textbf{Phương án cuối cùng} & \textbf{So với thiết kế ban đầu} \\ \hline
 \endfirsthead
@@ -195,6 +194,7 @@ Phân quyền & VLAN, ACL, Zone-Based Firewall; ACL trên đường hầm chặn
 Quản trị & SSH chỉ từ địa chỉ máy IT được cấp quyền; SNMPv3 & Thu hẹp nguồn SSH \\ \hline
 Giám sát & SNMP, Syslog, NTP; bổ sung CPU, bộ nhớ, độ trễ và mất gói & Bổ sung chỉ số \\* \hline
 Internet trụ sở & Hai đường 1 Gbps; giới hạn Internet văn phòng 70 Mbps khi mất một đường & Giữ nguyên; cần kiểm thử \\* \hline
+\caption{Phương án đề xuất sau tối ưu}\label{tab:6-6}
 \end{longtable}
 }
 
@@ -228,7 +228,6 @@ Switch máy chủ SRV-SW vẫn là điểm lỗi đơn: khi thiết bị này h�
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Lộ trình triển khai theo giai đoạn}\label{tab:6-7}
 \begin{tabular}{|L{2.70cm}|L{5.80cm}|L{5.75cm}|}
 \hline
 \textbf{Giai đoạn} & \textbf{Nội dung} & \textbf{Điều kiện chuyển giai đoạn} \\ \hline
@@ -237,6 +236,7 @@ Switch máy chủ SRV-SW vẫn là điểm lỗi đơn: khi thiết bị này h�
 3. Triển khai chính & Chuyển đổi 850 cửa hàng theo từng miền, từng đợt nhỏ, có phương án quay lại & Các cửa hàng đã chuyển hoạt động ổn định; giám sát đủ chỉ số \\ \hline
 4. Mở rộng & Bổ sung 157 cửa hàng theo mẫu chuẩn & Tải router biên còn trong ngưỡng cho phép \\ \hline
 \end{tabular}
+\caption{Lộ trình triển khai theo giai đoạn}\label{tab:6-7}
 \end{table}
 
 \subsection{Giới hạn của kết quả}

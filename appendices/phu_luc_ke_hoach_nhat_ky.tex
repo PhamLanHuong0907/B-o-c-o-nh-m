@@ -15,7 +15,6 @@ Phần này áp dụng cho mọi router và switch của doanh nghiệp, không 
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Khác biệt trong cấu hình quản trị chung}\label{tab:a-1}
 \begin{tabular}{|L{5.20cm}|L{9.30cm}|}
 \hline
 \textbf{Thiết bị} & \textbf{Lệnh khác hoặc bổ sung} \\ \hline
@@ -25,6 +24,7 @@ ACC1, ACC2 & \texttt{ip default-gateway 10.0.4.65} \\ \hline
 SRV-SW & \texttt{ip default-gateway 10.0.4.33} \\ \hline
 Switch cửa hàng & \texttt{ip default-gateway} là gateway VLAN 99 của cửa hàng (Bảng~\ref{tab:a-2}) \\ \hline
 \end{tabular}
+\caption{Khác biệt trong cấu hình quản trị chung}\label{tab:a-1}
 \end{table}
 
 \Needspace{9cm}\section{Lớp Core}
@@ -87,7 +87,6 @@ Cấu hình router và switch của các cửa hàng khác giống CH-HN001 và 
 
 \begin{table}[H]
 \centering\singlespacing\footnotesize
-\caption{Tham số cấu hình của các cửa hàng}\label{tab:a-2}
 \begin{tabular}{|L{3.05cm}|L{2.55cm}|L{2.55cm}|L{2.55cm}|L{2.55cm}|}
 \hline
 \textbf{Tham số} & \textbf{CH-HN001} & \textbf{CH-DN001} & \textbf{CH-HCM001} & \textbf{CH-HN300} \\ \hline
@@ -101,6 +100,7 @@ Tunnel1 (/30) & 10.251.0.2 & 10.251.32.2 & 10.251.64.2 & 10.251.4.174 \\ \hline
 Gateway VLAN 99 & 10.16.0.73 & 10.20.0.73 & 10.24.0.73 & 10.17.43.73 \\ \hline
 IP switch & 10.16.0.74 & 10.20.0.74 & 10.24.0.74 & 10.17.43.74 \\ \hline
 \end{tabular}
+\caption{Tham số cấu hình của các cửa hàng}\label{tab:a-2}
 \end{table}
 
 Để khắc phục lỗi định tuyến của Packet Tracer trong KB5, mỗi cửa hàng có thêm một tuyến tĩnh dự phòng qua đầu EDGE2 của Tunnel1. Ví dụ tại CH-HN300:
@@ -125,7 +125,6 @@ Cấu hình của môi trường container được sinh tự động từ mã n
 
 \begin{table}[H]
 \centering\singlespacing\small
-\caption{Các tệp cấu hình của môi trường container}\label{tab:a-3}
 \begin{tabular}{|L{7.60cm}|L{6.90cm}|}
 \hline
 \textbf{Tệp} & \textbf{Nội dung} \\ \hline
@@ -136,6 +135,7 @@ Cấu hình của môi trường container được sinh tự động từ mã n
 \texttt{scripts/05\_run\_kb12\_kb13\_and\_scale.py} & Chạy KB12, KB13 và KB14 \\ \hline
 \texttt{logs/} & Số liệu gốc của các kịch bản \\ \hline
 \end{tabular}
+\caption{Các tệp cấu hình của môi trường container}\label{tab:a-3}
 \end{table}
 
 \chapter{Nhật ký họp nhóm}

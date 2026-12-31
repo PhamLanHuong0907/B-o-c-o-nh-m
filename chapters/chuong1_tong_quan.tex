@@ -307,8 +307,8 @@ Hệ thống thiết kế bao gồm:
 Quá trình triển khai và kiểm thử hệ thống được thực hiện trên hai môi trường:
 
 \begin{itemize}
-\item \textbf{Cisco Packet Tracer:} Mô phỏng hệ thống mạng gồm một trụ sở chính và ba cửa hàng tại Hà Nội, Đà Nẵng và Thành phố Hồ Chí Minh, đại diện cho ba miền Bắc, Trung và Nam.
-\item Docker, Containerlab và GNS3: Môi trường kiểm thử container trên Linux có quy mô dự kiến 38 nút theo giả định của nhóm, cần đối chiếu với mô hình triển khai thực tế. Môi trường sử dụng Containerlab và sơ đồ trực quan GNS3 để kiểm thử chức năng giao thức, khả năng phục hồi, bảo mật và hiệu năng. Khả năng mở rộng định tuyến được kiểm thử bằng cách đưa 1.007 mạng cửa hàng vào OSPF; không triển khai đồng thời 1.007 router và toàn bộ đường hầm VPN tương ứng.
+\item \textbf{Cisco Packet Tracer:} Mô phỏng hệ thống mạng gồm một trụ sở chính và ba cửa hàng tại Hà Nội, Đà Nẵng và Thành phố Hồ Chí Minh, đại diện cho ba miền Bắc, Trung và Nam. Cửa hàng thứ tư được bổ sung trong kịch bản mở rộng.
+\item \textbf{Docker, Containerlab và GNS3:} Môi trường kiểm thử container trên Linux gồm 40 nút: trụ sở, hai ISP, máy chủ SAAS và bốn cửa hàng. Mô hình được dựng bằng Containerlab và dựng lại trên GNS3 với 35 nút để quan sát trực quan. Môi trường này dùng để kiểm thử chức năng giao thức, khả năng phục hồi, bảo mật và hiệu năng. Khả năng mở rộng định tuyến được kiểm thử bằng cách đưa 1.007 mạng cửa hàng vào OSPF; không triển khai đồng thời 1.007 router và toàn bộ đường hầm VPN tương ứng.
 \end{itemize}
 
 Đề tài không triển khai trên hạ tầng thực tế của Highlands Coffee, không phát triển các phần mềm nghiệp vụ và không sử dụng dữ liệu giao dịch thực tế của khách hàng.

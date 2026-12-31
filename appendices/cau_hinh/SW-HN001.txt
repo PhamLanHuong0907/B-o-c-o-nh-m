@@ -1,0 +1,74 @@
+! CHUYEN MACH
+vlan 10
+ name BAN-HANG
+vlan 20
+ name KDS
+vlan 30
+ name CAMERA
+vlan 40
+ name WIFI-KHACH
+vlan 50
+ name QUAN-LY
+vlan 60
+ name THANH-TOAN
+vlan 99
+ name QUAN-TRI
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+interface GigabitEthernet0/1
+ description Trunk len router
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,99
+ no shutdown
+interface range FastEthernet0/1 - 4
+ description POS, may in, LED menu, Order Queue
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface range FastEthernet0/5 - 6
+ description KDS master, KDS 2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/7
+ description EDC
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/8
+ description Laptop quan ly
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface range FastEthernet0/9 - 11
+ description Camera 1-3
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/12
+ description NVR
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/13
+ description AP khach (PT: access VLAN 40)
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+interface range FastEthernet0/14 - 24
+ shutdown
+interface GigabitEthernet0/2
+ shutdown
+interface Vlan99
+ ip address 10.16.0.74 255.255.255.248
+ no shutdown
+interface Vlan1
+ shutdown

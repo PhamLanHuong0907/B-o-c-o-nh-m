@@ -2,4 +2,48 @@
 \phantomsection
 \addcontentsline{toc}{chapter}{Kết luận và hướng phát triển}
 \label{sec:ket-luan}
-% Tóm tắt kết quả đạt được, bài học kinh nghiệm và hướng mở rộng.
+
+\section*{Kết quả đạt được}
+
+Đề tài đã xây dựng phương án thiết kế mạng WAN cho chuỗi Highlands Coffee gồm một trụ sở chính và 1.007 cửa hàng, theo phương pháp Top-Down. Các kết quả chính gồm:
+
+\begin{itemize}
+\item Phân tích nghiệp vụ, xác định 6 bài toán và 22 yêu cầu có tiêu chí kiểm tra.
+\item Thiết kế logic và chi tiết: kiến trúc Hub-and-Spoke, quy hoạch địa chỉ, OSPF đa vùng, GRE over IPsec, dự phòng, phân quyền, QoS và quản trị tập trung.
+\item Lập danh mục thiết bị và dự toán phần cứng mạng khoảng 45,138 tỷ đồng cho toàn chuỗi.
+\item Xây dựng mô hình trên Cisco Packet Tracer và môi trường container, thực hiện 14 kịch bản kiểm thử.
+\end{itemize}
+
+Kết quả kiểm thử cho thấy cửa hàng kết nối được với trụ sở qua VPN mã hóa AES-256, Wi-Fi khách được tách khỏi mạng nội bộ, và số tuyến cửa hàng tại mạng lõi vẫn là 3 khi có 1.007 mạng cửa hàng. Trong container, các sự cố đã thử đều phục hồi dưới 60 giây. Kiểm thử cũng cho thấy giới hạn Wi-Fi khách 10 Mbps không đủ cho 24 và 30 thiết bị; nhóm đã điều chỉnh lên 18 Mbps trên đường truyền 50 Mbps và đo lại đạt yêu cầu.
+
+Trong 22 yêu cầu, 11 yêu cầu đạt, 9 yêu cầu đạt một phần và 2 yêu cầu chưa đánh giá được.
+
+\section*{Hạn chế}
+
+\begin{itemize}
+\item Số liệu đầu vào về thiết bị và lưu lượng là giả định, chưa được đối chiếu với hệ thống thật của doanh nghiệp.
+\item Chưa thử đồng thời 1.007 đường hầm VPN và láng giềng OSPF trên router Cisco.
+\item Chưa tạo được tình huống nghẽn, nên hiệu quả ưu tiên của QoS chưa được chứng minh. Độ trễ P95 của POS vượt ngưỡng ở một tình huống và chưa rõ nguyên nhân.
+\item Mỗi tình huống đo tải chỉ chạy một lần; phần lớn thời gian phục hồi được đo với bộ định thời ngắn hơn thiết kế.
+\item Chưa có báo giá giấy phép, đường truyền và vận hành, nên chưa tính được tổng chi phí sở hữu trong ba năm.
+\end{itemize}
+
+\section*{Bài học kinh nghiệm}
+
+\begin{itemize}
+\item \textbf{Gắn mã yêu cầu ngay từ đầu:} Cách này giúp đối chiếu trực tiếp giữa bài toán, thiết kế và kết quả kiểm thử.
+\item \textbf{Kiểm tra giới hạn của công cụ trước khi cấu hình:} Packet Tracer thiếu một số lệnh của thiết kế, vì vậy cần môi trường thứ hai để kiểm chứng.
+\item \textbf{Đối chiếu số đo với từng tiêu chí:} Script kết luận KB12 đạt, nhưng khi xem lại số liệu, nhóm phát hiện P95 ở một tình huống vượt ngưỡng.
+\item \textbf{Lưu và kiểm tra lại cấu hình:} Một số lỗi trong Packet Tracer đến từ cấu hình bị mất hoặc bị thiếu, không phải từ thiết kế.
+\end{itemize}
+
+\section*{Hướng phát triển}
+
+\begin{itemize}
+\item Thử tải VPN và OSPF trên router Cisco thật; áp dụng phương án chia nhỏ vùng OSPF nếu cần.
+\item Chạy lại KB12 nhiều lần, có tình huống nghẽn ở cả hai chiều; đo lại KB5 với bộ định thời thiết kế.
+\item Đánh giá DMVPN hoặc VTI để giảm số cấu hình đường hầm phải khai báo thủ công tại router biên.
+\item Tự động hóa việc tạo và sao lưu cấu hình cửa hàng từ một mẫu chung.
+\item Hoàn thiện giám sát tập trung với cảnh báo về CPU, bộ nhớ, độ trễ và mất gói.
+\item Thu thập báo giá và khảo sát thực tế để hoàn thiện TCO; xem xét trung tâm dữ liệu dự phòng cho trụ sở.
+\end{itemize}

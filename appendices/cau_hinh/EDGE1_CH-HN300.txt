@@ -1,0 +1,18 @@
+interface Tunnel10300
+ ip address 10.250.4.173 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.13
+router ospf 1
+ network 10.250.4.172 0.0.0.3 area 1
+crypto isakmp key <khoa-rieng> address 192.0.2.13
+ip access-list extended VPN-HN300
+ permit gre host 203.0.113.1 host 192.0.2.13
+crypto map VPN-MAP 40 ipsec-isakmp
+ set peer 192.0.2.13
+ set transform-set TS-AES256
+ match address VPN-HN300
+ip access-list extended INTERNET-VAO
+ permit udp host 192.0.2.13 host 203.0.113.1 eq 500
+ permit udp host 192.0.2.13 host 203.0.113.1 eq 4500
+ permit esp host 192.0.2.13 host 203.0.113.1
+ permit gre host 192.0.2.13 host 203.0.113.1

@@ -1,0 +1,27 @@
+! DIA CHI CAC CONG
+hostname INTERNET
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description ISP 1 - EDGE1
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet1/0
+ description ISP 2 - EDGE2
+ ip address 198.51.100.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet2/0
+ description CH-HN001
+ ip address 192.0.2.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet3/0
+ description CH-DN001
+ ip address 192.0.2.6 255.255.255.252
+ no shutdown
+interface GigabitEthernet4/0
+ description CH-HCM001
+ ip address 192.0.2.10 255.255.255.252
+ no shutdown
+interface GigabitEthernet5/0
+ description SAAS
+ ip address 192.0.2.129 255.255.255.192
+ no shutdown

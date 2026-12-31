@@ -1,0 +1,17 @@
+hostname <ten-thiet-bi>
+no ip domain-lookup
+ip domain-name chuoicaphe.lab
+enable secret <mat-khau>
+username admin privilege 15 secret <mat-khau>
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.0.4.64 0.0.0.63
+access-list 20 permit host 10.0.4.39
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+ login local
+service timestamps log datetime msec
+ntp server 10.0.4.36
+logging host 10.0.4.39
+snmp-server community <chuoi-SNMP> RO

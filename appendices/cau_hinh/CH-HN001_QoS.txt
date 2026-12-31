@@ -1,0 +1,66 @@
+access-list 111 permit ip 10.16.0.0 0.0.0.15 any
+access-list 111 permit ip 10.16.0.64 0.0.0.7 any
+access-list 112 permit ip 10.16.0.48 0.0.0.15 any
+access-list 113 permit ip 10.16.0.72 0.0.0.7 any
+access-list 114 permit ip host 10.16.0.37 any
+access-list 115 permit ip 192.168.100.0 0.0.0.255 any
+access-list 116 permit ip any 192.168.100.0 0.0.0.255
+class-map match-any VAO-POS
+ match access-group 111
+class-map match-any VAO-NGHIEPVU
+ match access-group 112
+class-map match-any VAO-QUANTRI
+ match access-group 113
+class-map match-any VAO-CAMERA
+ match access-group 114
+class-map match-any VAO-KHACH
+ match access-group 115
+class-map match-any KHACH-TAIXUONG
+ match access-group 116
+policy-map DANHDAU-LAN
+ class VAO-POS
+  set ip dscp af31
+ class VAO-NGHIEPVU
+  set ip dscp af21
+ class VAO-QUANTRI
+  set ip dscp cs2
+ class VAO-CAMERA
+  set ip dscp af11
+ class VAO-KHACH
+  set ip dscp cs1
+class-map match-any WAN-DIEUKHIEN
+ match ip dscp cs6
+class-map match-any WAN-POS
+ match ip dscp af31
+class-map match-any WAN-NGHIEPVU
+ match ip dscp af21
+class-map match-any WAN-QUANTRI
+ match ip dscp cs2
+class-map match-any WAN-CAMERA
+ match ip dscp af11
+class-map match-any WAN-KHACH
+ match ip dscp cs1
+policy-map WAN-CON
+ class WAN-DIEUKHIEN
+  bandwidth percent 5
+ class WAN-POS
+  bandwidth percent 30
+ class WAN-NGHIEPVU
+  bandwidth percent 30
+ class WAN-QUANTRI
+  bandwidth percent 5
+ class WAN-CAMERA
+  shape average 5000000
+ class WAN-KHACH
+  shape average 10000000
+ class class-default
+  fair-queue
+policy-map LAN-RA
+ class KHACH-TAIXUONG
+  shape average 10000000
+interface GigabitEthernet0/1
+ service-policy input DANHDAU-LAN
+ service-policy output LAN-RA
+interface GigabitEthernet0/0
+ bandwidth 30000
+ service-policy output WAN-CON

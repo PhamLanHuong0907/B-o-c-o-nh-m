@@ -1,0 +1,144 @@
+! DINH TUYEN TRU SO
+interface GigabitEthernet0/1
+ description L3 toi CORE1 Gi1/0/5
+ ip address 10.0.255.22 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description L3 toi CORE2 Gi1/0/6
+ ip address 10.0.255.34 255.255.255.252
+ no shutdown
+interface Loopback0
+ ip address 10.0.254.5 255.255.255.255
+interface Loopback901
+ ip address 10.0.254.11 255.255.255.255
+interface Loopback902
+ ip address 10.0.254.21 255.255.255.255
+interface Loopback903
+ ip address 10.0.254.31 255.255.255.255
+router ospf 1
+ router-id 1.1.1.5
+ network 10.0.255.20 0.0.0.3 area 0
+ network 10.0.255.32 0.0.0.3 area 0
+ network 10.0.254.5 0.0.0.0 area 0
+ network 10.0.254.11 0.0.0.0 area 0
+ network 10.0.254.21 0.0.0.0 area 0
+ network 10.0.254.31 0.0.0.0 area 0
+!
+! WAN, TUYEN MAC DINH VA NAT CHO TRU SO
+interface GigabitEthernet0/0
+ description WAN toi ISP 1
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+ip access-list extended NAT-TRUSO
+ permit ip 10.0.0.0 0.0.255.255 any
+ip nat inside source list NAT-TRUSO interface GigabitEthernet0/0 overload
+interface GigabitEthernet0/0
+ ip nat outside
+interface GigabitEthernet0/1
+ ip nat inside
+interface GigabitEthernet0/2
+ ip nat inside
+!
+! DUONG HAM GRE, AREA 1-3, TONG HOP TUYEN
+interface Tunnel10001
+ ip address 10.250.0.1 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.1
+interface Tunnel20001
+ ip address 10.250.32.1 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.5
+interface Tunnel30001
+ ip address 10.250.64.1 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.9
+interface Tunnel901
+ ip address 10.250.31.253 255.255.255.252
+ tunnel source Loopback901
+ tunnel destination 10.0.254.12
+interface Tunnel902
+ ip address 10.250.63.253 255.255.255.252
+ tunnel source Loopback902
+ tunnel destination 10.0.254.22
+interface Tunnel903
+ ip address 10.250.95.253 255.255.255.252
+ tunnel source Loopback903
+ tunnel destination 10.0.254.32
+router ospf 1
+ area 1 stub
+ area 2 stub
+ area 3 stub
+ network 10.250.0.0 0.0.0.3 area 1
+ network 10.250.32.0 0.0.0.3 area 2
+ network 10.250.64.0 0.0.0.3 area 3
+ network 10.250.31.252 0.0.0.3 area 1
+ network 10.250.63.252 0.0.0.3 area 2
+ network 10.250.95.252 0.0.0.3 area 3
+ area 0 range 10.0.0.0 255.255.0.0
+ area 1 range 10.16.0.0 255.252.0.0
+ area 1 range 10.250.0.0 255.255.224.0
+ area 1 range 10.251.0.0 255.255.224.0
+ area 2 range 10.20.0.0 255.252.0.0
+ area 2 range 10.250.32.0 255.255.224.0
+ area 2 range 10.251.32.0 255.255.224.0
+ area 3 range 10.24.0.0 255.252.0.0
+ area 3 range 10.250.64.0 255.255.224.0
+ area 3 range 10.251.64.0 255.255.224.0
+!
+! MA HOA IPSEC CHO GOI GRE
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+crypto ipsec transform-set TS-AES256 esp-aes 256 esp-sha-hmac
+crypto isakmp key <khoa-rieng> address 192.0.2.1
+crypto isakmp key <khoa-rieng> address 192.0.2.5
+crypto isakmp key <khoa-rieng> address 192.0.2.9
+ip access-list extended VPN-HN001
+ permit gre host 203.0.113.1 host 192.0.2.1
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 192.0.2.1
+ set transform-set TS-AES256
+ match address VPN-HN001
+ip access-list extended VPN-DN001
+ permit gre host 203.0.113.1 host 192.0.2.5
+crypto map VPN-MAP 20 ipsec-isakmp
+ set peer 192.0.2.5
+ set transform-set TS-AES256
+ match address VPN-DN001
+ip access-list extended VPN-HCM001
+ permit gre host 203.0.113.1 host 192.0.2.9
+crypto map VPN-MAP 30 ipsec-isakmp
+ set peer 192.0.2.9
+ set transform-set TS-AES256
+ match address VPN-HCM001
+interface GigabitEthernet0/0
+ crypto map VPN-MAP
+!
+! BAO MAT: FIREWALL CBAC
+ip inspect name NOIBO-RA tcp
+ip inspect name NOIBO-RA udp
+ip inspect name NOIBO-RA icmp
+ip access-list extended INTERNET-VAO
+ permit udp host 192.0.2.1 host 203.0.113.1 eq 500
+ permit udp host 192.0.2.1 host 203.0.113.1 eq 4500
+ permit esp host 192.0.2.1 host 203.0.113.1
+ permit gre host 192.0.2.1 host 203.0.113.1
+ permit udp host 192.0.2.5 host 203.0.113.1 eq 500
+ permit udp host 192.0.2.5 host 203.0.113.1 eq 4500
+ permit esp host 192.0.2.5 host 203.0.113.1
+ permit gre host 192.0.2.5 host 203.0.113.1
+ permit udp host 192.0.2.9 host 203.0.113.1 eq 500
+ permit udp host 192.0.2.9 host 203.0.113.1 eq 4500
+ permit esp host 192.0.2.9 host 203.0.113.1
+ permit gre host 192.0.2.9 host 203.0.113.1
+ permit icmp any host 203.0.113.1 echo-reply
+ permit icmp any host 203.0.113.1 unreachable
+ permit icmp any host 203.0.113.1 ttl-exceeded
+ deny ip any any
+interface GigabitEthernet0/0
+ ip inspect NOIBO-RA out
+ ip access-group INTERNET-VAO in

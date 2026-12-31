@@ -1,0 +1,41 @@
+! CHUYEN MACH
+vlan 30
+ name CAMERA
+vlan 99
+ name QUAN-TRI
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+interface range GigabitEthernet0/1 - 2
+ description Uplink toi DIST1 (Gi0/1), DIST2 (Gi0/2)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99
+ no shutdown
+interface range FastEthernet0/1 - 10
+ description Camera 1-10
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/11
+ description Dau ghi hinh NVR-TS
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/12
+ description PC-IT
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface range FastEthernet0/2 - 10
+ shutdown
+interface range FastEthernet0/13 - 24
+ shutdown
+interface Vlan99
+ ip address 10.0.4.69 255.255.255.192
+ no shutdown
+interface Vlan1
+ shutdown

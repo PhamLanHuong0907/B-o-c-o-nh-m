@@ -1,0 +1,43 @@
+! CHUYEN MACH
+vlan 40
+ name WIFI-KHACH
+vlan 99
+ name QUAN-TRI
+vlan 110
+ name NHAN-VIEN
+vlan 120
+ name WIFI-NOIBO
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+interface range GigabitEthernet0/1 - 2
+ description Uplink toi DIST1 (Gi0/1), DIST2 (Gi0/2)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,99,110,120
+ no shutdown
+interface range FastEthernet0/1 - 20
+ description PC, laptop nhan vien
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+interface FastEthernet0/21
+ description AP-NOIBO (PT: access VLAN 120)
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+interface FastEthernet0/22
+ description AP-KHACH (PT: access VLAN 40)
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+interface range FastEthernet0/3 - 20
+ shutdown
+interface range FastEthernet0/23 - 24
+ shutdown
+interface Vlan99
+ ip address 10.0.4.68 255.255.255.192
+ no shutdown
+interface Vlan1
+ shutdown

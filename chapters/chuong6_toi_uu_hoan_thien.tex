@@ -1,25 +1,244 @@
 \chapter{Tối ưu và đánh giá}
 \label{ch:toi-uu-hoan-thien}
 
-% Nội dung Chương 6 (Giai đoạn 2 - Bước 6: Tối ưu thiết kế và hoàn thiện tài liệu đề xuất giải pháp)
+Chương này đối chiếu 22 yêu cầu ở Bảng~\ref{tab:2-9} với kết quả kiểm thử ở Chương~\ref{ch:cai-dat-mo-phong}, đề xuất các điều chỉnh cần thiết và trình bày phương án cuối cùng của nhóm.
 
 \section{Đánh giá mức độ đáp ứng yêu cầu}
 \label{sec:muc-do-dap-ung}
 
-% Đối chiếu từng mã yêu cầu YC-... với kết quả kiểm thử.
+\subsection{Cách đánh giá}
+
+Mỗi yêu cầu được xếp vào một trong ba mức:
+
+\begin{itemize}
+\item \textbf{Đạt:} kết quả kiểm thử hoặc đối chiếu thiết kế đáp ứng chỉ tiêu trong phạm vi đã thử.
+\item \textbf{Đạt một phần:} một phần chỉ tiêu đã được xác nhận, phần còn lại chưa thử hoặc chưa đạt.
+\item \textbf{Chưa đánh giá:} chưa có số liệu để kết luận.
+\end{itemize}
+
+Khi hai môi trường cho kết quả khác nhau, nhóm dùng kết quả của môi trường hỗ trợ đúng tính năng thiết kế và ghi rõ nguồn.
+
+\subsection{Đối chiếu từng yêu cầu}
+
+{\singlespacing\small
+\begin{longtable}{|L{1.25cm}|L{2.30cm}|L{8.55cm}|L{1.95cm}|}
+\caption{Mức độ đáp ứng các yêu cầu}\label{tab:6-1} \\
+\hline
+\textbf{Mã} & \textbf{Căn cứ} & \textbf{Kết quả và phần còn thiếu} & \textbf{Mức độ} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Căn cứ} & \textbf{Kết quả và phần còn thiếu} & \textbf{Mức độ} \\ \hline
+\endhead
+YC01 & KB1 & POS, KDS và máy in vẫn kết nối khi mất WAN; các KDS nằm chung VLAN 20. Trao đổi multicast của phần mềm KDS nằm ngoài phạm vi mô phỏng. & Đạt \\ \hline
+YC02 & KB2 & 3/3 cửa hàng kết nối Server 3, mỗi cửa hàng 100/100 gói (container). & Đạt \\ \hline
+YC03 & KB3, KB4 & Lưu lượng nghiệp vụ đi qua VPN, lưu lượng Internet đi thẳng qua ISP của cửa hàng. & Đạt \\ \hline
+YC04 & Bảng~\ref{tab:3-6} & Mỗi miền có 1.024 mạng /24, không trùng trong phạm vi định tuyến. & Đạt \\ \hline
+YC05 & KB11 & Thêm CH-HN300 không đổi IP cũ, cửa hàng cũ vẫn kết nối. Chưa đo liên tục trong lúc thêm. & Đạt một phần \\ \hline
+YC06 & Bảng~\ref{tab:3-9}, Bảng~\ref{tab:4-3} & VLAN 20 có 13 địa chỉ cho KDS; switch 24 cổng đủ cho 22 cổng cần dùng. Chưa thử kết nối 9 KDS và 2 AP. & Đạt một phần \\ \hline
+YC07 & KB14 & CORE1 giữ 3 tuyến /14 khi có 1.007 mạng cửa hàng. Chưa thử đồng thời 1.007 đường hầm và láng giềng OSPF. & Đạt một phần \\ \hline
+YC08 & KB12 & Tổng tải 18,82 Mbps, bằng 62,7\% WAN 30 Mbps. Mới tạo tải ở chiều tải lên. & Đạt một phần \\ \hline
+YC09 & KB12 & ERP đạt 5,03 Mbps; giao dịch trung bình dưới 28 ms với độ trễ giả lập 12 ms. & Đạt \\ \hline
+YC10 & KB12, KB13 & Không có giao dịch POS lỗi. P95 tăng 77,2\% khi xem camera (TH-C), vượt ngưỡng 20\%; chưa thử khi nghẽn. & Đạt một phần \\ \hline
+YC11 & KB13 & Sau khi tăng giới hạn khách lên 18 Mbps trên WAN 50 Mbps, cả 18, 24 và 30 thiết bị đều đạt ít nhất 0,524 Mbps. & Đạt sau điều chỉnh \\ \hline
+YC12 & --- & Đã tính mức giới hạn 70 Mbps, chưa kiểm thử. & Chưa đánh giá \\ \hline
+YC13 & KB8 & Wi-Fi khách ra được Internet, không truy cập được mạng nội bộ. & Đạt \\ \hline
+YC14 & KB8 & 23/23 luồng đúng chính sách trong container; 21/23 trong Packet Tracer do giới hạn công cụ. & Đạt \\ \hline
+YC15 & KB2 & Lưu lượng nghiệp vụ được mã hóa bằng ESP AES-256, bộ đếm gói tăng ở cả hai môi trường. & Đạt \\ \hline
+YC16 & KB9 & SSH từ PC-IT thành công, Telnet và HTTP bị chặn. ACL còn cho phép cả VLAN 99; chưa thử nguồn khác trong VLAN này. & Đạt một phần \\ \hline
+YC17 & KB5--KB7 & Mọi tình huống trong container phục hồi dưới 60 giây; lâu nhất là 39,44 giây trên GNS3. Chưa đo đường hầm cửa hàng với Dead 40 giây. & Đạt một phần \\ \hline
+YC18 & --- & Cần cam kết dịch vụ của nhà mạng và dữ liệu vận hành dài hạn. & Chưa đánh giá \\ \hline
+YC19 & KB6 & Khi Tunnel0 của CH-HN001 hỏng, hai cửa hàng khác đạt 10/10 gói. & Đạt \\ \hline
+YC20 & KB10 & Đọc được trạng thái và lưu lượng cổng 5/5 router. Chưa thu thập độ trễ, mất gói, CPU và bộ nhớ. & Đạt một phần \\ \hline
+YC21 & KB10 & Server 4 ghi nhận đủ 4 sự kiện, đúng thiết bị; thời gian đồng bộ qua NTP. & Đạt \\* \hline
+YC22 & Bảng~\ref{tab:4-24}, Bảng~\ref{tab:4-26} & Đã có danh mục và chi phí phần cứng. Chưa có báo giá giấy phép, đường truyền và vận hành nên chưa tính được TCO. & Đạt một phần \\* \hline
+\end{longtable}
+}
+
+\subsection{Tổng hợp theo bài toán}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Mức độ giải quyết sáu bài toán}\label{tab:6-2}
+\begin{tabular}{|L{1.45cm}|C{1.35cm}|C{1.60cm}|C{1.60cm}|L{7.60cm}|}
+\hline
+\textbf{Bài toán} & \textbf{Đạt} & \textbf{Đạt một phần} & \textbf{Chưa đánh giá} & \textbf{Nhận xét} \\ \hline
+BT01 & 3 & 0 & 0 & Các luồng dữ liệu đi đúng đích. \\ \hline
+BT02 & 1 & 3 & 0 & Địa chỉ và bảng định tuyến đáp ứng; tải trên thiết bị thật chưa được chứng minh. \\ \hline
+BT03 & 2 & 2 & 1 & Đủ băng thông trong kịch bản cơ sở; hiệu quả ưu tiên khi nghẽn chưa được chứng minh. \\ \hline
+BT04 & 3 & 1 & 0 & Phân vùng và mã hóa đúng thiết kế; cần thu hẹp nguồn SSH. \\ \hline
+BT05 & 1 & 1 & 1 & Có chuyển đổi dự phòng; tính sẵn sàng theo năm chưa đánh giá được. \\ \hline
+BT06 & 1 & 2 & 0 & Có nhật ký tập trung; giám sát và chi phí vận hành chưa đầy đủ. \\ \hline
+\textbf{Tổng} & \textbf{11} & \textbf{9} & \textbf{2} & 22 yêu cầu \\ \hline
+\end{tabular}
+\end{table}
+
+Trong 22 yêu cầu, 11 yêu cầu đạt, 9 yêu cầu đạt một phần và 2 yêu cầu chưa đánh giá được. Phần lớn yêu cầu đạt một phần là do thiếu phép đo, không phải do thiết kế cho kết quả sai. Hai trường hợp số đo vượt ngưỡng là P95 của POS ở TH-C (YC10) và băng thông Wi-Fi khách với giới hạn 10 Mbps (YC11).
 
 \section{Vấn đề phát sinh và phương án tối ưu}
 \label{sec:toi-uu-thiet-ke}
 
-% Hạn chế phát hiện qua mô phỏng và cách khắc phục.
+\subsection{Các vấn đề phát hiện qua mô phỏng}
+
+{\singlespacing\small
+\begin{longtable}{|L{3.75cm}|L{3.70cm}|L{4.20cm}|L{2.40cm}|}
+\caption{Vấn đề phát sinh và phương án xử lý}\label{tab:6-3} \\
+\hline
+\textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Phương án xử lý} & \textbf{Trạng thái} \\ \hline
+\endfirsthead
+\hline
+\textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Phương án xử lý} & \textbf{Trạng thái} \\ \hline
+\endhead
+Wi-Fi khách dưới 0,5 Mbps khi có 24 hoặc 30 thiết bị & Giới hạn tổng 10 Mbps không đủ & WAN 50 Mbps, giới hạn khách 18 Mbps & Đã đo, đạt \\ \hline
+P95 của POS tăng 77,2\% ở TH-C & Chưa xác định; mỗi tình huống chỉ chạy một lần & Chạy lặp nhiều lần, thêm tình huống nghẽn & Chưa thực hiện \\ \hline
+SSH cho phép cả VLAN 99 & ACL dùng dải 10.0.4.64/26 & Chỉ cho phép địa chỉ các máy IT & Đề xuất \\ \hline
+DIST1 không nhường vai trò khi mất hai uplink (Packet Tracer) & Tệp mô phỏng thiếu priority 110 và theo dõi uplink & Dùng cấu hình đầy đủ của DIST1 ở Phụ lục~\ref{app:cau-hinh} & Đã đo trong container, đạt \\ \hline
+POS không chuyển sang EDGE2 khi hỏng EDGE1 (Packet Tracer) & Packet Tracer không phân biệt hai tuyến 10.0.0.0/16 và 10.0.0.0/23 & Thêm tuyến tĩnh dự phòng tại cửa hàng & Container không gặp lỗi; Packet Tracer chưa đo lại \\ \hline
+EDGE1 mất crypto map sau khi khởi động lại (Packet Tracer) & Lỗi của công cụ & Lưu bản sao cấu hình và kiểm tra VPN sau mỗi lần khởi động & Đã nạp lại, VPN hoạt động \\ \hline
+Giám sát chưa đủ chỉ số & Chỉ đọc tên, trạng thái và lưu lượng cổng & Bổ sung CPU, bộ nhớ qua SNMP; độ trễ, mất gói qua IP SLA & Đề xuất \\* \hline
+Chưa rõ khả năng chịu 1.007 đường hầm & Môi trường ảo không phản ánh phần cứng & Thử tải trên router thật; chuẩn bị phương án chia nhỏ vùng OSPF & Đề xuất \\* \hline
+\end{longtable}
+}
+
+\subsection{Điều chỉnh băng thông Wi-Fi khách}
+
+Ngoài Wi-Fi khách, tải thiết kế của một cửa hàng là $19{,}5 - 10 = 9{,}5$ Mbps. Với ngưỡng sử dụng 80\%, giới hạn khách tối đa trên đường truyền 30 Mbps là:
+
+\[ B_{\mathrm{khach}} = 30 \times 80\% - 9{,}5 = 14{,}5\text{ Mbps}. \]
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{So sánh các mức giới hạn Wi-Fi khách}\label{tab:6-4}
+\begin{tabular}{|C{1.60cm}|C{1.80cm}|C{1.90cm}|C{1.90cm}|L{6.40cm}|}
+\hline
+\textbf{WAN (Mbps)} & \textbf{Giới hạn khách (Mbps)} & \textbf{Tổng tải (Mbps)} & \textbf{Mức sử dụng} & \textbf{Đánh giá} \\ \hline
+30 & 10 & 19,5 & 65,0\% & Đã đo: 18 thiết bị đạt trung bình 0,512 Mbps, thấp nhất 0,419 Mbps \\ \hline
+30 & 14 & 23,5 & 78,3\% & Giá trị tính toán, chưa đo; dự kiến cho cửa hàng có tối đa 18 thiết bị \\ \hline
+30 & 18 & 27,5 & 91,7\% & Không chọn, vượt ngưỡng 80\% \\ \hline
+50 & 18 & 27,5 & 55,0\% & Đã đo: đạt với 18, 24 và 30 thiết bị \\ \hline
+\end{tabular}
+\end{table}
+
+Từ kết quả trên, nhóm chia cửa hàng thành hai nhóm:
+
+\begin{itemize}
+\item \textbf{Cửa hàng thường} (tối đa 18 thiết bị khách cùng lúc): đường truyền 30 Mbps. Mức 10 Mbps đạt theo trung bình nhưng có thiết bị dưới 0,5 Mbps, vì vậy cần thử mức 14 Mbps trong giai đoạn thí điểm.
+\item \textbf{Cửa hàng đông khách} (19--30 thiết bị): đường truyền 50 Mbps, giới hạn khách 18 Mbps.
+\end{itemize}
+
+Điều chỉnh này chỉ thay đổi gói cước và tham số QoS, không cần thay router hoặc switch. Chi phí cước tăng thêm chưa có báo giá.
+
+\subsection{Thu hẹp nguồn quản trị SSH}
+
+ACL số 10 trên router và switch hiện cho phép toàn bộ VLAN 99. Cấu hình đề xuất chỉ cho phép PC-IT; mỗi máy IT được cấp quyền thêm sẽ có một dòng riêng.
+
+{\singlespacing\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+no access-list 10
+access-list 10 permit host 10.0.4.100
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+\end{lstlisting}
+\end{minipage}\par}
+
+Sau khi áp dụng, cần thử SSH từ PC-IT và từ một thiết bị khác trong VLAN 99. YC16 chỉ được kết luận đạt khi nguồn thứ hai bị từ chối. Khi thay đổi, nên giữ một phiên console đang mở để không mất quyền truy cập thiết bị.
+
+\subsection{Thời gian phát hiện sự cố}
+
+Với Dead 40 giây, kết quả 39,44 giây trên GNS3 vẫn thấp hơn ngưỡng 60 giây. Rút ngắn bộ định thời giúp phục hồi nhanh hơn, nhưng làm tăng số gói Hello mà router biên phải xử lý. Với khoảng 1.010 láng giềng, số gói Hello gửi ra mỗi giây là:
+
+\[ 1.010 / 10 = 101\text{ gói (Hello 10 giây)}; \qquad 1.010 / 3 \approx 337\text{ gói (Hello 3 giây)}. \]
+
+Vì vậy, nhóm giữ Hello 10 giây và Dead 40 giây làm cấu hình ban đầu. Bộ định thời chỉ nên được rút ngắn sau khi đo CPU của router biên ở quy mô thật.
+
+\subsection{Phương án mở rộng vùng OSPF}
+
+Thiết kế hiện tại có khoảng 336 cửa hàng trong mỗi vùng, và mỗi router cửa hàng giữ khoảng 2.700 tuyến nội vùng. Nếu thử nghiệm trên thiết bị thật cho thấy CPU, bộ nhớ hoặc thời gian hội tụ không đạt, nhóm đề xuất chia mỗi miền theo khối /19, tức 32 cửa hàng một vùng.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{So sánh hai cách chia vùng OSPF}\label{tab:6-5}
+\begin{tabular}{|L{6.00cm}|R{4.00cm}|R{4.00cm}|}
+\hline
+\textbf{Chỉ tiêu} & \textbf{Ba vùng theo miền} & \textbf{Chia theo khối /19} \\ \hline
+Số cửa hàng mỗi vùng & Khoảng 336 & Tối đa 32 \\ \hline
+Số vùng cửa hàng & 3 & Khoảng 33 \\ \hline
+Số tuyến nội vùng tại router cửa hàng & Khoảng 2.700 & Khoảng 256 \\ \hline
+Số tuyến mạng cửa hàng tại Core & 3 & Khoảng 33 \\ \hline
+\end{tabular}
+\end{table}
+
+Các số liệu trong bảng là kết quả tính toán, với giả định mỗi cửa hàng có 8 tuyến gồm 6 VLAN nội bộ và 2 đường hầm, và các cửa hàng được phân bố đều giữa ba miền. Cách chia này nằm trong mức tham khảo 50 router mỗi vùng \cite{r13} và không đổi địa chỉ cửa hàng. Đổi lại, router biên phải quản lý nhiều vùng hơn và mỗi vùng cần thêm một đường hầm giữa EDGE1 và EDGE2. Số láng giềng trên mỗi router biên không giảm; nếu đây là điểm giới hạn, cần bổ sung cặp router biên.
 
 \section{Mô tả giải pháp đề xuất cuối cùng}
 \label{sec:giai-phap-cuoi}
 
-% Tóm tắt phương án sau tối ưu.
+Giải pháp cuối cùng giữ nguyên kiến trúc ở Chương~\ref{ch:thiet-ke-logic}: Hub-and-Spoke với hai router biên, hai ISP tại trụ sở và hai đường hầm GRE over IPsec cho mỗi cửa hàng. Các tham số được điều chỉnh theo kết quả kiểm thử.
+
+{\singlespacing\small
+\begin{longtable}{|L{2.60cm}|L{8.15cm}|L{3.50cm}|}
+\caption{Phương án đề xuất sau tối ưu}\label{tab:6-6} \\
+\hline
+\textbf{Thành phần} & \textbf{Phương án cuối cùng} & \textbf{So với thiết kế ban đầu} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thành phần} & \textbf{Phương án cuối cùng} & \textbf{So với thiết kế ban đầu} \\ \hline
+\endhead
+WAN & Hub-and-Spoke, EDGE1 chính cho VPN, EDGE2 dự phòng; ra Internet trực tiếp tại cửa hàng & Giữ nguyên \\ \hline
+Đường truyền cửa hàng & 30 Mbps cho cửa hàng thường, 50 Mbps cho cửa hàng đông khách & Quy định rõ theo số thiết bị khách \\ \hline
+Wi-Fi khách & Giới hạn 18 Mbps trên WAN 50 Mbps; 10 Mbps trên WAN 30 Mbps, thử mức 14 Mbps khi thí điểm & Điều chỉnh \\ \hline
+Địa chỉ & 10.0.0.0/8, một khối /14 cho mỗi miền, một mạng /24 cho mỗi cửa hàng & Giữ nguyên \\ \hline
+Định tuyến & OSPF ba vùng theo miền, tổng hợp tuyến /14 tại router biên & Giữ nguyên; bổ sung phương án chia khối /19 \\ \hline
+Dự phòng & HSRP có theo dõi uplink; OSPF Hello 10 giây, Dead 40 giây & Giữ nguyên \\ \hline
+VPN & IKEv2, AES-256, SHA-256 trở lên, chứng chỉ số & Giữ nguyên phương án triển khai thực tế \\ \hline
+Phân quyền & VLAN, ACL, Zone-Based Firewall; ACL trên đường hầm chặn truy cập giữa các cửa hàng & Giữ nguyên \\ \hline
+Quản trị & SSH chỉ từ địa chỉ máy IT được cấp quyền; SNMPv3 & Thu hẹp nguồn SSH \\ \hline
+Giám sát & SNMP, Syslog, NTP; bổ sung CPU, bộ nhớ, độ trễ và mất gói & Bổ sung chỉ số \\* \hline
+Internet trụ sở & Hai đường 1 Gbps; giới hạn Internet văn phòng 70 Mbps khi mất một đường & Giữ nguyên; cần kiểm thử \\* \hline
+\end{longtable}
+}
+
+Các điều chỉnh không làm thay đổi danh mục phần cứng. Chi phí phần cứng mạng vẫn là 45.138,48 triệu đồng cho trụ sở và 1.007 cửa hàng, trong đó mỗi cửa hàng tiêu chuẩn khoảng 42,87 triệu đồng.
+
+Switch máy chủ SRV-SW vẫn là điểm lỗi đơn: khi thiết bị này hỏng, toàn bộ cửa hàng mất kết nối tới các máy chủ trung tâm. Nhóm khuyến nghị bổ sung một switch C9200L-24T-4G-E và đấu nối kép cho máy chủ. Giá thiết bị khoảng 33,09 triệu đồng, chưa gồm module và phụ kiện, và chưa được tính vào dự toán.
 
 \section{Tính thực tế và khả năng ứng dụng}
 \label{sec:tinh-thuc-te}
 
-% Khả năng áp dụng vào doanh nghiệp.
+\subsection{Khả năng áp dụng}
 
+\begin{itemize}
+\item \textbf{Phù hợp với mô hình chuỗi:} Các cửa hàng dùng chung một mẫu thiết kế. Khi mở cửa hàng mới, chỉ cần thay tên thiết bị, khối địa chỉ, địa chỉ WAN, địa chỉ đường hầm, vùng OSPF, Router ID và khóa VPN.
+\item \textbf{Cửa hàng hoạt động độc lập với WAN ở mức mạng:} POS, KDS và máy in vẫn kết nối với nhau khi mất đường truyền.
+\item \textbf{Chi phí có thể kiểm soát:} Dùng TP-Link EAP650 tại cửa hàng giảm khoảng 12,944 tỷ đồng, tương đương 22,3\% chi phí phần cứng mạng so với dùng Access Point Cisco cho toàn chuỗi. Đổi lại, doanh nghiệp phải vận hành hai hệ thống quản lý Wi-Fi.
+\item \textbf{Có khả năng mở rộng:} Quỹ địa chỉ cho phép 3.072 cửa hàng, gấp khoảng ba lần quy mô 1.007 cửa hàng. Giới hạn thực tế nằm ở năng lực của router biên.
+\end{itemize}
+
+\subsection{Điều kiện trước khi triển khai}
+
+\begin{itemize}
+\item Khảo sát hiện trạng, số thiết bị và lưu lượng thực tế để thay thế các giả định ở Chương~\ref{ch:tong-quan}.
+\item Có địa chỉ IP public tĩnh tại trụ sở và từng cửa hàng.
+\item Có báo giá chính thức cho giấy phép, đường truyền, lắp đặt và bảo trì để tính TCO ba năm.
+\item Xác minh khả năng bán hàng ngoại tuyến của phần mềm POS khi mất WAN.
+\item Thử tải VPN và OSPF trên router C8235-E-G2 với phiên bản IOS XE hỗ trợ đủ số đường hầm.
+\end{itemize}
+
+\subsection{Lộ trình triển khai đề xuất}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Lộ trình triển khai theo giai đoạn}\label{tab:6-7}
+\begin{tabular}{|L{2.70cm}|L{5.80cm}|L{5.75cm}|}
+\hline
+\textbf{Giai đoạn} & \textbf{Nội dung} & \textbf{Điều kiện chuyển giai đoạn} \\ \hline
+1. Thử thiết bị & Dựng router biên và router cửa hàng thật; tạo tải VPN, OSPF; thử QoS khi nghẽn & CPU, bộ nhớ và thời gian hội tụ đạt yêu cầu; chốt cách chia vùng OSPF \\ \hline
+2. Thí điểm & Triển khai trụ sở và một số cửa hàng ở mỗi miền, gồm cả cửa hàng đông khách & Đạt YC10, YC11, YC16 và YC17 trên hệ thống thật \\ \hline
+3. Triển khai chính & Chuyển đổi 850 cửa hàng theo từng miền, từng đợt nhỏ, có phương án quay lại & Các cửa hàng đã chuyển hoạt động ổn định; giám sát đủ chỉ số \\ \hline
+4. Mở rộng & Bổ sung 157 cửa hàng theo mẫu chuẩn & Tải router biên còn trong ngưỡng cho phép \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Giới hạn của kết quả}
+
+Kết quả của đề tài chứng minh thiết kế hoạt động đúng về chức năng trong mô phỏng. Độ trễ, thông lượng và thời gian phục hồi không thể dùng làm cam kết cho hệ thống thật vì môi trường mô phỏng dùng liên kết ảo và phần mềm Linux. Đường truyền di động dự phòng cho cửa hàng trọng yếu là phương án tùy chọn, không thuộc phạm vi mô phỏng.

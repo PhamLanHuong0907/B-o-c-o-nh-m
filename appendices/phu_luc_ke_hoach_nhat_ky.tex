@@ -1,6 +1,142 @@
 \chapter{Cấu hình đầy đủ}
 \label{app:cau-hinh}
-% Dán cấu hình đầy đủ của từng thiết bị (dùng môi trường lstlisting).
+Phụ lục trình bày cấu hình các thiết bị trong mô hình Cisco Packet Tracer. Mật khẩu, chuỗi SNMP và khóa VPN được thay bằng ký hiệu trong dấu ngoặc nhọn. Các lệnh \texttt{enable}, \texttt{configure terminal}, \texttt{exit}, \texttt{end}, \texttt{write memory} và chú thích được lược bỏ. Trong ACL, các luật ICMP phục vụ kiểm thử không thuộc thiết kế.
+
+\newcommand{\cauhinh}[1]{{\singlespacing
+\begin{multicols}{2}
+\lstinputlisting[basicstyle=\ttfamily\scriptsize,numbers=none,xleftmargin=3pt,xrightmargin=3pt,aboveskip=2pt,belowskip=2pt]{appendices/cau_hinh/#1.txt}
+\end{multicols}}}
+
+\section{Cấu hình quản trị chung}
+
+Phần này áp dụng cho mọi router và switch của doanh nghiệp, không áp dụng cho router INTERNET.
+
+\cauhinh{chung}
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Khác biệt trong cấu hình quản trị chung}\label{tab:a-1}
+\begin{tabular}{|L{5.20cm}|L{9.30cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Lệnh khác hoặc bổ sung} \\ \hline
+Router EDGE1, EDGE2, CH-HN001, CH-DN001, CH-HCM001 & \texttt{no ip http server}; \texttt{no ip http secure-server}; giới hạn SNMP bằng ACL 20 (\texttt{RO 20}) \\ \hline
+Router CH-HN300 & Như trên, nhưng SNMP không gắn được ACL \\ \hline
+ACC1, ACC2 & \texttt{ip default-gateway 10.0.4.65} \\ \hline
+SRV-SW & \texttt{ip default-gateway 10.0.4.33} \\ \hline
+Switch cửa hàng & \texttt{ip default-gateway} là gateway VLAN 99 của cửa hàng (Bảng~\ref{tab:a-2}) \\ \hline
+\end{tabular}
+\end{table}
+
+\Needspace{9cm}\section{Lớp Core}
+
+\subsection*{CORE1}
+\cauhinh{CORE1}
+
+\Needspace{6cm}\subsection*{CORE2}
+\cauhinh{CORE2}
+
+\Needspace{9cm}\section{Lớp Distribution}
+
+Tệp mô phỏng dùng khi chạy KB7 thiếu các lệnh \texttt{priority 110} và \texttt{track} của DIST1. Cấu hình dưới đây là cấu hình đầy đủ theo thiết kế.
+
+\Needspace{6cm}\subsection*{DIST1}
+\cauhinh{DIST1}
+
+\Needspace{6cm}\subsection*{DIST2}
+\cauhinh{DIST2}
+
+\Needspace{9cm}\section{Lớp Access và switch máy chủ}
+
+\subsection*{ACC1}
+\cauhinh{ACC1}
+
+\Needspace{6cm}\subsection*{ACC2}
+\cauhinh{ACC2}
+
+\Needspace{6cm}\subsection*{SRV-SW}
+\cauhinh{SRV-SW}
+
+\Needspace{9cm}\section{Router biên}
+
+Packet Tracer không hỗ trợ đặt metric cho tuyến mặc định, nên chỉ EDGE2 quảng bá tuyến mặc định vào OSPF.
+
+\Needspace{6cm}\subsection*{EDGE1}
+\cauhinh{EDGE1}
+
+\Needspace{6cm}\subsection*{EDGE2}
+\cauhinh{EDGE2}
+
+\Needspace{9cm}\section{Router INTERNET}
+
+\cauhinh{INTERNET}
+
+\Needspace{9cm}\section{Cửa hàng}
+
+\subsection*{Router CH-HN001}
+\cauhinh{CH-HN001}
+
+\Needspace{6cm}\subsection*{QoS trên CH-HN001 (KB12)}
+\cauhinh{CH-HN001_QoS}
+
+\Needspace{6cm}\subsection*{Switch SW-HN001}
+\cauhinh{SW-HN001}
+
+\Needspace{6cm}\subsection*{Các cửa hàng khác}
+
+Cấu hình router và switch của các cửa hàng khác giống CH-HN001 và SW-HN001, chỉ thay các tham số trong Bảng~\ref{tab:a-2}. QoS chỉ được cấu hình trên CH-HN001.
+
+\begin{table}[H]
+\centering\singlespacing\footnotesize
+\caption{Tham số cấu hình của các cửa hàng}\label{tab:a-2}
+\begin{tabular}{|L{3.05cm}|L{2.55cm}|L{2.55cm}|L{2.55cm}|L{2.55cm}|}
+\hline
+\textbf{Tham số} & \textbf{CH-HN001} & \textbf{CH-DN001} & \textbf{CH-HCM001} & \textbf{CH-HN300} \\ \hline
+Khối địa chỉ & 10.16.0.0/24 & 10.20.0.0/24 & 10.24.0.0/24 & 10.17.43.0/24 \\ \hline
+Vùng OSPF & 1 & 2 & 3 & 1 \\ \hline
+Router ID & 2.1.0.1 & 2.2.0.1 & 2.3.0.1 & 2.1.1.44 \\ \hline
+IP WAN (/30) & 192.0.2.1 & 192.0.2.5 & 192.0.2.9 & 192.0.2.13 \\ \hline
+Next-hop ISP & 192.0.2.2 & 192.0.2.6 & 192.0.2.10 & 192.0.2.14 \\ \hline
+Tunnel0 (/30) & 10.250.0.2 & 10.250.32.2 & 10.250.64.2 & 10.250.4.174 \\ \hline
+Tunnel1 (/30) & 10.251.0.2 & 10.251.32.2 & 10.251.64.2 & 10.251.4.174 \\ \hline
+Gateway VLAN 99 & 10.16.0.73 & 10.20.0.73 & 10.24.0.73 & 10.17.43.73 \\ \hline
+IP switch & 10.16.0.74 & 10.20.0.74 & 10.24.0.74 & 10.17.43.74 \\ \hline
+\end{tabular}
+\end{table}
+
+Để khắc phục lỗi định tuyến của Packet Tracer trong KB5, mỗi cửa hàng có thêm một tuyến tĩnh dự phòng qua đầu EDGE2 của Tunnel1. Ví dụ tại CH-HN300:
+
+{\singlespacing
+\begin{lstlisting}[numbers=none,basicstyle=\ttfamily\footnotesize]
+ip route 10.0.0.0 255.255.0.0 10.251.4.173 200
+\end{lstlisting}
+}
+
+\Needspace{9cm}\section{Bổ sung cửa hàng CH-HN300 (KB11)}
+
+Đoạn sau được thêm vào EDGE1. Trên EDGE2, thay địa chỉ đường hầm bằng 10.251.4.173, mạng OSPF bằng 10.251.4.172 và địa chỉ public bằng 198.51.100.1. Do ACL có dòng chặn ở cuối, bốn luật mới phải đứng trước dòng này.
+
+\cauhinh{EDGE1_CH-HN300}
+
+Trên router INTERNET, cổng Gi6/0 được thêm với địa chỉ 192.0.2.14/30.
+
+\section{Môi trường container}
+
+Cấu hình của môi trường container được sinh tự động từ mã nguồn trong kho \texttt{highlands-wan-lab} của nhóm.
+
+\begin{table}[H]
+\centering\singlespacing\small
+\caption{Các tệp cấu hình của môi trường container}\label{tab:a-3}
+\begin{tabular}{|L{7.60cm}|L{6.90cm}|}
+\hline
+\textbf{Tệp} & \textbf{Nội dung} \\ \hline
+\texttt{highlands-wan.clab.yml} & Sơ đồ 40 nút và 48 liên kết \\ \hline
+\texttt{scripts/02\_configure\_lab.py} & Địa chỉ, OSPF, VRRP, IPsec, ACL, QoS và dịch vụ \\ \hline
+\texttt{scripts/03\_run\_kb1\_to\_kb7.py} & Chạy KB1--KB7 \\ \hline
+\texttt{scripts/04\_run\_kb8\_to\_kb11.py} & Chạy KB8--KB11 \\ \hline
+\texttt{scripts/05\_run\_kb12\_kb13\_and\_scale.py} & Chạy KB12, KB13 và KB14 \\ \hline
+\texttt{logs/} & Số liệu gốc của các kịch bản \\ \hline
+\end{tabular}
+\end{table}
 
 \chapter{Nhật ký họp nhóm}
 \label{app:nhat-ky-nhom}
